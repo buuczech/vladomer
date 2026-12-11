@@ -1,53 +1,65 @@
 {
-  "generatedAt": "2026-12-04T16:15:12.337Z",
+  "generatedAt": "2026-12-11T18:34:25.612Z",
   "items": [
     {
       "title": {
-        "cs": "Sněmovna schválila státní rozpočet se schodkem 386 miliard korun",
-        "en": "Parliament approved 2027 state budget with 386 billion deficit"
+        "cs": "Kybernetický útok vyřadil webové služby ministerstva vnitra",
+        "en": "Cyberattack disables ministry of interior web services"
       },
       "summary": {
-        "cs": "Poslanci 2. prosince schválili rozpočet na rok 2027 se zvýšeným schodkem, koalice odmítla všechny opoziční pozměňovací návrhy.",
-        "en": "Parliament approved 2027 budget with higher deficit on December 2, coalition rejected all opposition amendments."
+        "cs": "Ve čtvrtek 10. prosince ministerstvo vnitra čelilo závažnému kybernetickému útoku, kvůli kterému preventivně odstavilo své systémy, včetně eDokladů a Portálu občana.",
+        "en": "On Thursday December 10, the interior ministry faced a serious cyberattack, prompting it to preventively shut down its systems including eDocuments and Citizen Portal."
       },
-      "url": "https://ct24.ceskatelevize.cz/clanek/ekonomika/snemovna-schvaluje-statni-rozpocet-380140",
-      "date": "2026-12-02"
+      "url": "https://www.ceskenoviny.cz/zpravy/metnar-oznacil-kyberutok-za-velmi-razantni-odstavka-webu-je-preventivni/2913857",
+      "date": "2026-12-11"
     },
     {
       "title": {
-        "cs": "Prezident Pavel zintenzivnil kritiku ministra obrany Zůny",
-        "en": "President Pavel intensified criticism of Defense Minister Zůna"
+        "cs": "Ministr Klempíř odvolal ředitele Památníku Lidice, protestují stovky lidí",
+        "en": "Minister Klempíř removes Lidice Memorial director, hundreds protest"
       },
       "summary": {
-        "cs": "Pavel 3. prosince ostře kritizoval Zůnu z SPD za ponižující video, ztrátu respektu vojáků a oslabování obranyschopnosti.",
-        "en": "President Pavel on December 3 sharply criticized SPD's Zůna for humiliating video, loss of soldiers' respect, and weakening defense."
+        "cs": "Ministr kultury Oto Klempíř odvolal ředitele Památníku Lidice Eduarda Stehlíka, což vyvolalo demonstraci stovek lidí v pátek před ministerstvem kultury.",
+        "en": "Culture Minister Oto Klempir fired the director of Lidice Memorial Eduard Stehlík, triggering a Friday protest of hundreds at the culture ministry."
       },
-      "url": "https://denikn.cz/minuta/2278630",
-      "date": "2026-12-03"
+      "url": "https://seznamzpravy.cz/clanek/domaci-politika-oto-zabal-to-stovky-lidi-burcuji-proti-ministrovi-ne-kultury-322701",
+      "date": "2026-12-11"
     },
     {
       "title": {
-        "cs": "Havlíček se stane ministrem hospodářství od ledna",
-        "en": "Havlíček to become Economy Minister from January"
+        "cs": "Macinka neprodloužil funkci speciálního zmocněnce pro koordinaci politiky vůči Rusku",
+        "en": "Macinka did not extend special envoy for Russia policy coordination"
       },
       "summary": {
-        "cs": "Prezident Pavel pověřil 4. prosince Havlíčka řízením přejmenovaného ministerstva hospodářství od 1. ledna 2027.",
-        "en": "President Pavel on December 4 authorized Havlíček to lead renamed Economy Ministry from January 1, 2027."
+        "cs": "Ministr zahraničí Petr Macinka rozhodl, že neprodlouží mandát speciálního zmocněnce pro koordinaci politiky vůči Rusku, českému ministerstvu zahraničí tak chybí specializovaný člověk na tuto agendu.",
+        "en": "Foreign Minister Petr Macinka decided not to extend the mandate of the special envoy for Russia policy coordination, leaving Czech diplomacy without specialized personnel on this issue."
       },
-      "url": "https://m.echo24.cz/a/HMwHr/zpravy-domov-zmena-nazvu-ministerstva-havlicek-od-pristiho-roku-ministr-hospodarstvi",
-      "date": "2026-12-04"
+      "url": "https://www.irozhlas.cz/zpravy-domov/ministerstvo-zahranici-uz-nema-sveho-muze-proti-rusku-macinka-neprodlouzil_2612100500_hrk",
+      "date": "2026-12-10"
     },
     {
       "title": {
-        "cs": "Sněmovna schválila zpřísnění podmínek pro dočasnou ochranu Ukrajinců",
-        "en": "Parliament approved stricter conditions for Ukrainian temporary protection"
+        "cs": "Sněmovna schválila zákon o platformové práci pro kurýry a řidiče",
+        "en": "Parliament approves platform work law for couriers and drivers"
       },
       "summary": {
-        "cs": "Poslanci 4. prosince schválili vládní návrh zpřísňující podmínky dočasné ochrany uprchlíků z Ukrajiny v příštím roce.",
-        "en": "Parliament on December 4 approved government bill tightening conditions for Ukrainian refugees' temporary protection."
+        "cs": "Poslanecká sněmovna ve středu schválila zákon o platformové práci, který má zlepšit ochranu pracovníků pracujících přes digitální aplikace, zejména kurýrů a řidičů.",
+        "en": "Parliament approved on Wednesday a platform work law to improve protections for workers using digital apps, especially couriers and drivers."
       },
-      "url": "https://domaci.hn.cz/c1-67968990-podminky-docasne-ochrany-ukrajincu-v-cesku-se-zprisni-snemovna-to-schvalila",
-      "date": "2026-12-04"
+      "url": "https://novinky.cz/clanek/ekonomika-poslanci-schvalili-zakon-o-platformove-praci-40612947",
+      "date": "2026-12-11"
+    },
+    {
+      "title": {
+        "cs": "Ministerstvo vnitra přestalo vydávat zprávy o extremismu",
+        "en": "Interior ministry stops issuing extremism reports"
+      },
+      "summary": {
+        "cs": "Ministerstvo vnitra zastavilo vydávání tradičních zpráv o extremismu, které po téměř 30 let informovaly o hrozbách z extrémistických skupin, včetně koaličního partnera SPD.",
+        "en": "The Interior Ministry stopped issuing traditional extremism reports that for nearly 30 years documented threats from extremist groups, including coalition partner SPD."
+      },
+      "url": "https://ct24.ceskatelevize.cz/clanek/domaci/vnitro-nevyda-zpravu-o-extremismu-pisi-seznam-zpravy-380328",
+      "date": "2026-12-09"
     }
   ]
 }
