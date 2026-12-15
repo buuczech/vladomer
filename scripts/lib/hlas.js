@@ -12,8 +12,9 @@
  * nebo vypadne síť, reel se pořád dá vyrobit. Skript vždycky vypíše, kterým
  * hlasem mluvil, aby se schválená a vydaná verze nemohly lišit potichu.
  *
- * Reely se sestavují jen lokálně na Windows, takže tahle závislost nikde jinde
- * nevadí; runner video jen zveřejňuje, nikdy ho nekóduje.
+ * Systémový hlas umí jen Windows. Na GitHubu (přepočet a návrhy ke schválení,
+ * viz instagram-prepocet.yml a instagram-navrh.yml) se reel staví také, ale tam
+ * vždy s ElevenLabs — bez klíče sestavení skončí chybou, která to řekne.
  */
 import { writeFileSync, mkdtempSync, rmSync, existsSync } from "node:fs";
 import { execFileSync } from "node:child_process";
@@ -29,16 +30,19 @@ const SKRIPT = fileURLToPath(new URL("./hlas.ps1", import.meta.url));
 export const TEMPO = 1.2;
 
 /**
- * Namluví text. Vrací { cesta, kde, znaku, zPameti }.
+ * Namluví text. Vrací { cesta, kde, znaku, zPameti, otisk }.
  * `cil` je cesta bez přípony — tu určí až zvolený hlas (mp3 vs. wav).
  * Text má být hotová věta včetně interpunkce — čárky a tečky řídí pauzy.
+ * `volby` jdou do namluvOnline (schválené nahrávky); systémový hlas je nezná.
  */
-export async function namluv(text, cilBezPripony) {
-  if (dostupny()) {
-    const { cesta, zPameti, znaku } = await namluvOnline(text, `${cilBezPripony}.mp3`);
-    return { cesta, kde: "elevenlabs", zPameti, znaku };
+export async function namluv(text, cilBezPripony, volby = {}) {
+  /* Schválené nahrávky se hledají podle otisku a klíč k tomu potřeba není —
+     přepočet data na GitHubu tak nezávisí na tajemství, které nepoužije. */
+  if (dostupny() || volby.jenSchvalene) {
+    const { cesta, zPameti, znaku, otisk } = await namluvOnline(text, `${cilBezPripony}.mp3`, volby);
+    return { cesta, kde: "elevenlabs", zPameti, znaku, otisk };
   }
-  return { cesta: namluvWindows(text, `${cilBezPripony}.wav`), kde: "windows", zPameti: false, znaku: 0 };
+  return { cesta: namluvWindows(text, `${cilBezPripony}.wav`), kde: "windows", zPameti: false, znaku: 0, otisk: null };
 }
 
 /** Systémový hlas Windows. Vrací cestu k WAV. */

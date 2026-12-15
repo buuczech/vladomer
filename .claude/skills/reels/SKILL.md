@@ -147,6 +147,16 @@ najde, pozná podle `"typ": "reel"`, že jde o video, a **zveřejní ho jednou**
 Řekni uživateli, kdy to vyjde, a dodej, že běh startuje v 5 minut po celé
 a zpracování videa pak ještě chvíli trvá.
 
+Commitni i složku `ig-archive/reels/<jméno>.hlas/` — jsou v ní nahrávky vět,
+kterými schválený reel mluví. GitHub z nich reel přestaví, když se před
+vydáním posune jen datum, a zní pak stejně jako schválená verze.
+
+**Zapiš, co reel tvrdí**: `stav_k` a `tvrzeni`, stejně jako u skillu
+`prispevek` (tvar je ve skillu `prepocet`). Číslo, které je ve scéně typu
+`cislo` vidět velké, je skoro vždy pointa — `volne` k němu nepatří. Ověř:
+`node scripts/instagram/prepocet.js --zadani ig-posts/….json` má říct
+„v pořádku“.
+
 Zrušit nebo přesunout jde do té doby změnou nebo smazáním `publikovat_v`.
 Pole `publikovano` si píše automat — nesahej na něj; význam je stejný jako
 u skillu `prispevek`.

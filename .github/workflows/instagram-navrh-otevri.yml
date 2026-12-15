@@ -1,0 +1,105 @@
+name: Instagram — otevřít návrh
+
+# Agent, který denně v cloudu kontroluje naplánované příspěvky, svou úpravu
+# pushne jako větev. Tenhle běh z ní udělá pull request a pustí posouzení
+# (instagram-navrh.yml). Dva důvody, proč to nedělá agent sám:
+#
+#   - pull request otevřít nemusí umět, větev pushnout umí vždycky;
+#   - neví, co už na schválení čeká. Běží denně, takže by každý den otevřel
+#     nový návrh téhož, pokaždé jinými slovy. Tady se rozhoduje podle skutečně
+#     otevřených pull requestů (prepocet.js --rezim prijem): totéž už čeká →
+#     větev se zahodí; čekající návrh zestárl → nový ho nahradí.
+#
+# Pull request otevřený tokenem workflow nespouští další workflow, proto se
+# posouzení pouští výslovně — a z main, takže o sloučení vždycky rozhoduje kód
+# z main, ne z větve návrhu. Když pull request otevře člověk nebo agent sám,
+# spustí se posouzení samo a tenhle běh nic nedělá.
+
+on:
+  push:
+    branches: ["ccr-**", "claude/**", "ig/**"]
+    paths: ["ig-posts/**"]
+
+permissions:
+  contents: write           # smazání nadbytečné nebo nahrazené větve
+  pull-requests: write      # otevření a zavření pull requestu
+  actions: write            # spuštění posouzení
+
+concurrency:
+  group: instagram-navrh-otevri
+  cancel-in-progress: false
+
+jobs:
+  otevri:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        shell: bash
+    env:
+      GH_TOKEN: ${{ github.token }}
+      VETEV: ${{ github.ref_name }}
+      MAJITEL: ${{ github.repository_owner }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Rozhodnout
+        id: r
+        run: |
+          # Kdo umí pull request otevřít sám, stihne to; pak tu není co dělat.
+          sleep 40
+          vlastni=$(gh pr list --head "$VETEV" --base main --state open --json number --jq '.[0].number // empty')
+          if [ -n "$vlastni" ]; then
+            echo "K větvi už pull request #$vlastni existuje, posouzení se spustilo samo."
+            exit 0
+          fi
+          git fetch -q origin "+refs/heads/$VETEV:refs/remotes/navrh/nova"
+          gh pr list --base main --state open --limit 50 --json number,headRefName,files > "$RUNNER_TEMP/otevrene.json"
+          for n in $(jq -r '.[].number' "$RUNNER_TEMP/otevrene.json"); do
+            git fetch -q origin "+refs/pull/$n/head:refs/remotes/navrh/pr-$n"
+          done
+          node scripts/instagram/prepocet.js --rezim prijem --navrh refs/remotes/navrh/nova \
+            --jmeno "$VETEV" --otevrene "$RUNNER_TEMP/otevrene.json"
+
+      - name: Totéž už čeká
+        if: steps.r.outputs.ceka != ''
+        env:
+          CEKA: ${{ steps.r.outputs.ceka }}
+          PRIPOMENOUT: ${{ steps.r.outputs.pripomenout }}
+          ZA_HODIN: ${{ steps.r.outputs.za_hodin }}
+        run: |
+          git push -q origin --delete "$VETEV" || true
+          if [ "$PRIPOMENOUT" = "true" ]; then
+            gh pr comment "$CEKA" --body "@$MAJITEL — tenhle návrh pořád čeká na schválení a příspěvek vyjde za $ZA_HODIN h. Když ho nesloučíš, vyjde verze, která je teď v \`main\`."
+          fi
+
+      - name: Otevřít pull request a pustit posouzení
+        if: steps.r.outputs.otevrit == 'true'
+        env:
+          TITUL: ${{ steps.r.outputs.titul }}
+          NAHRADIT: ${{ steps.r.outputs.nahradit }}
+        run: |
+          {
+            echo "Návrh od automatické kontroly naplánovaných příspěvků."
+            echo
+            echo "Posouzení (mechanický přepočet, nebo změna významu) a náhled přijdou za pár minut v komentáři."
+            echo "Schválíš sloučením. Když to nesloučíš, vyjde verze, která je teď v \`main\`."
+            echo
+            echo "Co k úpravě napsal agent:"
+            echo
+            # Do bloku kódu: ať v cizím textu nefungují zmínky ani odkazy.
+            echo '~~~~'
+            git log --format='%B' main..refs/remotes/navrh/nova | sed 's/^~~~/ ~~~/' | head -c 4000
+            echo '~~~~'
+          } > "$RUNNER_TEMP/telo.md"
+          gh pr create --head "$VETEV" --base main --title "$TITUL" --body-file "$RUNNER_TEMP/telo.md"
+          cislo=$(gh pr list --head "$VETEV" --base main --state open --json number --jq '.[0].number')
+          for n in $NAHRADIT; do
+            gh pr close "$n" --delete-branch --comment "Nahrazeno novějším návrhem #$cislo — data se mezitím znovu pohnula."
+          done
+          gh workflow run instagram-navrh.yml --ref main -f cislo="$cislo"

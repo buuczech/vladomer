@@ -8,6 +8,7 @@
  *   node scripts/instagram/adhoc.js --zadani … --rezim publish         zveřejní
  *   … --bez-publikace                                                  zkouška
  *   node scripts/instagram/adhoc.js --rezim naplanovane                najde, co je na čase
+ *   node scripts/instagram/adhoc.js --zadani … --rezim rozvrzeni       změří sazbu, nic nezapíše
  *
  * Režim „naplanovane" je společný pro carousely i reely — hlídá celou složku
  * ig-posts/ a u nalezeného zadání jen řekne, o jaký druh jde. Vlastní reel
@@ -34,7 +35,7 @@ import { writeFileSync, readFileSync, existsSync, mkdirSync, readdirSync } from 
 import { join, basename } from "node:path";
 import { fileURLToPath } from "node:url";
 import { render } from "../lib/nastaveni.js";
-import { SIRKA, VYSKA, vykresli, publikujCarousel, surovaAdresa } from "../lib/instagram.js";
+import { SIRKA, VYSKA, vykresli, rozvrzeni, publikujCarousel, surovaAdresa } from "../lib/instagram.js";
 import { zkontrolujCarousel, zkontroluj as zkontrolujCokoli } from "../lib/zadani.js";
 
 const KOREN = fileURLToPath(new URL("../../", import.meta.url));
@@ -123,6 +124,13 @@ function build() {
   console.log("--- popisek ---\n" + z.popisek + "\n--- konec popisku ---");
 }
 
+/* Změří sazbu každého slidu a vypíše ji jako JSON. Nic nezapisuje; slouží
+   prepocet.js k porovnání schválené verze s přepočítanou. */
+function zmer() {
+  const z = nactiZadani();
+  console.log(JSON.stringify(slidyHtml(z).map((h) => rozvrzeni(h))));
+}
+
 async function publish() {
   const z = nactiZadani();
   const zaklad = zakladJmena();
@@ -208,10 +216,11 @@ function zaznamenej(id) {
 }
 
 async function main() {
-  if (!["build", "publish", "naplanovane"].includes(REZIM)) {
-    throw new Error(`neznámý režim „${REZIM}“. Použij build, publish nebo naplanovane.`);
+  if (!["build", "publish", "naplanovane", "rozvrzeni"].includes(REZIM)) {
+    throw new Error(`neznámý režim „${REZIM}“. Použij build, publish, naplanovane nebo rozvrzeni.`);
   }
   if (REZIM === "naplanovane") return naplanovane();
+  if (REZIM === "rozvrzeni") return zmer();
   if (REZIM === "publish" && (!process.env.IG_ACCESS_TOKEN || !process.env.IG_USER_ID)) {
     throw new Error("chybí IG_ACCESS_TOKEN nebo IG_USER_ID — publikuje se z GitHub Actions, ne lokálně");
   }

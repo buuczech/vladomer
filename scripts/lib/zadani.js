@@ -9,8 +9,13 @@
  * pravidel, která by se rozešla s tou, podle které se doopravdy kreslí.
  *
  * Zadání bez pole „typ" je carousel; historické soubory tak fungují dál.
+ *
+ * Naplánovaný příspěvek s čísly z dat má navíc „stav_k“ a „tvrzeni“ — co
+ * o datech tvrdí. Tvar hlídá lib/tvrzeni.js; tady se jen volá, aby se vadné
+ * tvrzení poznalo při sestavení, ne až ve chvíli, kdy má přepočet rozhodnout.
  */
 import { MAX_SLIDU } from "./instagram.js";
+import { zkontrolujTvrzeni } from "./tvrzeni.js";
 
 export const PROLNUTI = 0.5;     // prolnutí mezi scénami reelu, ve vteřinách
 export const MIN_DELKA = 3;      // Instagram bere reel od tří vteřin
@@ -48,6 +53,7 @@ export function zkontrolujCarousel(z) {
   if (celkem > MAX_SLIDU) {
     chyby.push(`celkem ${celkem} slidů, Instagram jich v carouselu unese nejvýš ${MAX_SLIDU}`);
   }
+  chyby.push(...zkontrolujTvrzeni(z));
   chyba(chyby);
 }
 
@@ -57,6 +63,12 @@ export function zkontrolujReel(z) {
   if (!Array.isArray(z.sceny) || z.sceny.length < 2) chyby.push("chybí „sceny“ (aspoň dvě)");
   if (z.hudba !== undefined && typeof z.hudba !== "string") {
     chyby.push("„hudba“ musí být „auto“, „zadna“, nebo jméno souboru ve scripts/nastaveni/hudba/");
+  }
+  /* Jen holé jméno souboru. Zadání teď může přijít i v pull requestu a
+     vykresluje se na GitHubu; cesta s lomítkem by ffmpegu podstrčila
+     libovolný soubor z runneru. */
+  if (typeof z.hudba === "string" && !/^[A-Za-z0-9._-]+$/.test(z.hudba)) {
+    chyby.push("„hudba“ smí být jen jméno souboru bez cesty (písmena, číslice, tečka, pomlčka)");
   }
 
   (z.sceny || []).forEach((s, i) => {
@@ -92,6 +104,7 @@ export function zkontrolujReel(z) {
   if (delka < MIN_DELKA) chyby.push(`celkem ${delka} s, Instagram bere reel od ${MIN_DELKA} s`);
   if (delka > MAX_DELKA) chyby.push(`celkem ${delka} s, tenhle automat dělá reely nejvýš ${MAX_DELKA} s`);
 
+  chyby.push(...zkontrolujTvrzeni(z));
   chyba(chyby);
 }
 

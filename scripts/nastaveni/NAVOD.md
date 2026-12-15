@@ -133,3 +133,15 @@ Na co si dát pozor:
   se víc házet sem a tam.
 - Všechny prompty se zobrazují na webu v sekci „Použité prompty" — po změně
   se na ně tam podívej, jestli dávají smysl i pro čtenáře.
+
+## Instagram: hlas a písmo
+
+- `hlas.txt` — kterým hlasem mluví reely. Je tam jen číslo hlasu z veřejné
+  knihovny ElevenLabs, žádné tajemství. **Klíč k ElevenLabs sem nepatří** —
+  tenhle soubor je veřejný; klíč je v `.env.local` na tvém počítači
+  a v tajemstvích repozitáře na GitHubu.
+- `pismo/` — písmo, kterým se kreslí příspěvky a reely. Smí tam být **jeden**
+  soubor (`.ttf`, variabilní). Když tam není žádný, kreslí se písmem počítače,
+  na kterém to běží — u tebe Segoe UI, na GitHubu jiné, a stejný text se pak
+  zalomí jinak. Výměna písma změní vzhled všech dalších příspěvků, takže si
+  před ní nech vykreslit vzorek.

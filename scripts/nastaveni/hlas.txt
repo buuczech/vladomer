@@ -1,0 +1,13 @@
+# Hlas, kterým mluví reely. Jedno nastavení na řádek, „#“ uvozuje poznámku.
+#
+# Proč je to tady a ne jen v počítači: reel se dá sestavit doma i na GitHubu
+# a obojí musí mluvit stejným hlasem. Schválené nahrávky se navíc hledají podle
+# otisku z textu A hlasu — s jiným hlasem by je program nenašel a namluvil by
+# všechno znovu, jinak, než jak jsi to slyšel.
+#
+# Klíč k ElevenLabs sem NEPATŘÍ. Ten je v .env.local (doma) a v GitHub Actions
+# secrets (na GitHubu). Tenhle soubor je veřejný.
+#
+# ID hlasu je z knihovny ElevenLabs (shared-voices?language=cs), ne tajemství.
+
+ELEVENLABS_VOICE_ID = pt8Kvp57SW3o4WuGqWZG

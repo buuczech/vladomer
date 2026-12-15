@@ -13,3 +13,6 @@ scripts/nastaveni/** text eol=lf
 # nestalo (blob v HEAD je pořád původní), stačilo by ale jedno „git add“.
 # „binary“ = -text -diff: žádná normalizace a žádný textový diff.
 scripts/nastaveni/hudba/** binary
+
+# Totéž písmo pro příspěvky na Instagram: jeden binární soubor.
+scripts/nastaveni/pismo/** binary

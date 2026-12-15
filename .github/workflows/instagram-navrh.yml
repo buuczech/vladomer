@@ -1,0 +1,235 @@
+name: Instagram — návrh ke schválení
+
+# Úprava naplánovaného příspěvku nebo nový příspěvek přichází jako pull request,
+# který mění zadání v ig-posts/. Tenhle běh ho:
+#
+#   1. posoudí (scripts/instagram/prepocet.js --rezim navrh, pravidla
+#      v scripts/lib/tvrzeni.js),
+#   2. vykreslí — obrázky nebo video uloží do větve návrhu, takže po sloučení
+#      vyjde přesně to, co je v náhledu,
+#   3. okomentuje s náhledem a
+#   4. buď sloučí sám (mechanický přepočet: liší se jen čísla, která se pohnula
+#      v datech, a sazba zůstala stejná), nebo označí majitele. Schválení je
+#      sloučení pull requestu — jde to z mobilní aplikace GitHubu.
+#
+# BEZPEČNOST. Běží přes pull_request_target, tedy s kódem z main, s tajemstvími
+# a s právem zápisu. Proto platí tři věci a žádná se nesmí rozvolnit:
+#   - Z návrhu se čtou jen soubory ig-posts/*.json, a to jako data. Žádný kód
+#     z větve návrhu se nespouští a větev se nikdy necheckoutuje do místa,
+#     odkud se něco pouští. Návrh, který mění cokoli jiného, se neposuzuje.
+#   - Návrhy z forků se přeskakují úplně (podmínka u jobu). Repozitář je veřejný.
+#   - Slučuje se jen commit, který tenhle běh sám viděl (--match-head-commit).
+#
+# Slučovat sám smí, jen když je v nastavení repozitáře proměnná
+# IG_BEZ_SCHVALENI = 1. Bez ní mechanický přepočet jen označí a nechá na tobě.
+
+on:
+  pull_request_target:
+    types: [opened, synchronize, reopened]
+    branches: [main]
+    paths:
+      - "ig-posts/**"
+  workflow_dispatch:
+    inputs:
+      cislo:
+        description: "číslo pull requestu, který se má posoudit znovu"
+        required: true
+        type: string
+
+permissions:
+  contents: write           # vykreslené soubory do větve návrhu, sloučení
+  pull-requests: write      # komentář, žádost o schválení, sloučení
+
+concurrency:
+  group: instagram-navrh-${{ github.event.pull_request.number || inputs.cislo }}
+  cancel-in-progress: true
+
+jobs:
+  navrh:
+    if: github.event_name == 'workflow_dispatch' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    # Výslovně bash: jen tak platí pipefail a chyba před „| tee“ neprojde potichu.
+    defaults:
+      run:
+        shell: bash
+    env:
+      GH_TOKEN: ${{ github.token }}
+      BEZ_SCHVALENI: ${{ vars.IG_BEZ_SCHVALENI }}
+      CISLO: ${{ github.event.pull_request.number || inputs.cislo }}
+      MAJITEL: ${{ github.repository_owner }}
+      REPO: ${{ github.repository }}
+    steps:
+      # Vždycky main. Výchozí ref u pull_request_target je také základ, ale
+      # tady to má být vidět na první pohled.
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Načíst návrh
+        id: pr
+        run: |
+          [[ "$CISLO" =~ ^[0-9]+$ ]] || { echo "Číslo pull requestu není číslo."; exit 1; }
+          gh pr view "$CISLO" --json headRefName,headRefOid,baseRefName,isCrossRepository,state > "$RUNNER_TEMP/pr.json"
+          if [ "$(jq -r .isCrossRepository "$RUNNER_TEMP/pr.json")" != "false" ] \
+            || [ "$(jq -r .baseRefName "$RUNNER_TEMP/pr.json")" != "main" ] \
+            || [ "$(jq -r .state "$RUNNER_TEMP/pr.json")" != "OPEN" ]; then
+            echo "Návrh je z forku, nemíří do main, nebo už není otevřený — přeskakuje se."
+            echo "preskocit=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          git fetch -q origin "+refs/pull/$CISLO/head:refs/remotes/navrh/hlava"
+          echo "hlava=$(git rev-parse refs/remotes/navrh/hlava)" >> "$GITHUB_OUTPUT"
+
+      # Zapíše zadání z návrhu do pracovní kopie (jen ta, která prošla kontrolou
+      # tvaru) a řekne, co z toho je reel a co carousel.
+      - name: Posoudit
+        id: posudek
+        if: steps.pr.outputs.preskocit != 'true'
+        run: >
+          node scripts/instagram/prepocet.js --rezim navrh --zaklad main
+          --navrh refs/remotes/navrh/hlava
+          --komentar "$RUNNER_TEMP/komentar.md" --prehled "$RUNNER_TEMP/prehled.json"
+
+      - name: Vykreslit carousely
+        if: steps.posudek.outputs.carousely != ''
+        env:
+          SOUBORY: ${{ steps.posudek.outputs.carousely }}
+        run: |
+          for f in $SOUBORY; do
+            z=$(basename "$f" .json)
+            rm -f "ig-archive/adhoc/$z-"*.jpg      # ať nezůstanou obrázky navíc, když slidů ubylo
+            node scripts/instagram/adhoc.js --zadani "$f" 2>&1 | tee -a "$RUNNER_TEMP/sestaveni.log"
+          done
+
+      # Nové nebo změněné věty tu namluví ElevenLabs — proto klíč, a jen v tomhle
+      # kroku. Nezměněné se vezmou ze schválených nahrávek, které k reelu patří.
+      # Bez klíče se zkusí vystačit s nimi: když se změnilo jen číslo na obrazovce
+      # a mluvené slovo ne, stačí to.
+      - name: Sestavit reely
+        if: steps.posudek.outputs.reely != ''
+        env:
+          SOUBORY: ${{ steps.posudek.outputs.reely }}
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+        run: |
+          command -v ffmpeg >/dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg; }
+          VOLBY=""
+          if [ -z "$ELEVENLABS_API_KEY" ]; then
+            echo "V secrets repozitáře není ELEVENLABS_API_KEY — reel se sestaví jen ze schválených nahrávek. Nová věta bez klíče namluvit nejde." | tee -a "$RUNNER_TEMP/sestaveni.log"
+            VOLBY="--jen-schvaleny-hlas"
+          fi
+          for f in $SOUBORY; do
+            z=$(basename "$f" .json)
+            node scripts/instagram/reel.js --zadani "$f" $VOLBY 2>&1 | tee -a "$RUNNER_TEMP/sestaveni.log"
+            # Náhled do komentáře: snímek každých pět vteřin vedle sebe.
+            ffmpeg -nostdin -loglevel error -y -i "ig-archive/reels/$z.mp4" \
+              -vf "fps=1/5,scale=270:-1,tile=6x1" -frames:v 1 "ig-archive/reels/$z.nahled.jpg"
+          done
+
+      # Vykreslené soubory patří do větve návrhu: po sloučení pak v main leží
+      # přesně to, co je v náhledu, a plánovač to vydá bajt po bajtu. Větev se
+      # otevírá jen jako místo pro commit; nic se z ní nespouští.
+      - name: Uložit vykreslené do návrhu
+        id: uloz
+        if: steps.posudek.outputs.v_rozsahu == 'true' && steps.posudek.outputs.vadne != 'true'
+        env:
+          REELY: ${{ steps.posudek.outputs.reely }}
+          CAROUSELY: ${{ steps.posudek.outputs.carousely }}
+        run: |
+          VETEV=$(jq -r .headRefName "$RUNNER_TEMP/pr.json")
+          # Do dlouhodobých větví se nezapisuje a po sloučení se nemažou.
+          case "$VETEV" in main|dev|DEV2) echo "Návrh nesmí být z větve $VETEV."; exit 1 ;; esac
+          WT="$RUNNER_TEMP/wt"
+          git worktree add -q --detach "$WT" refs/remotes/navrh/hlava
+          for f in $REELY; do
+            z=$(basename "$f" .json)
+            mkdir -p "$WT/ig-archive/reels"
+            rm -rf "$WT/ig-archive/reels/$z.hlas"
+            cp "ig-archive/reels/$z.mp4" "ig-archive/reels/$z.txt" "ig-archive/reels/$z.nahled.jpg" "$WT/ig-archive/reels/"
+            if [ -d "ig-archive/reels/$z.hlas" ]; then cp -r "ig-archive/reels/$z.hlas" "$WT/ig-archive/reels/"; fi
+          done
+          for f in $CAROUSELY; do
+            z=$(basename "$f" .json)
+            mkdir -p "$WT/ig-archive/adhoc"
+            rm -f "$WT/ig-archive/adhoc/$z-"*.jpg
+            cp "ig-archive/adhoc/$z-"*.jpg "ig-archive/adhoc/$z.txt" "$WT/ig-archive/adhoc/"
+          done
+          cd "$WT"
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A ig-archive
+          if git diff --cached --quiet; then
+            echo "Vykreslené soubory už ve větvi jsou."
+          else
+            git commit -qm "chore: vykreslení návrhu [skip ci]"
+            git push -q origin "HEAD:refs/heads/$VETEV"
+          fi
+          echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
+      - name: Komentář a rozhodnutí
+        if: always() && steps.pr.outputs.preskocit != 'true'
+        env:
+          SHA: ${{ steps.uloz.outputs.sha }}
+          V_ROZSAHU: ${{ steps.posudek.outputs.v_rozsahu }}
+          MECHANICKA: ${{ steps.posudek.outputs.mechanicka }}
+          VADNE: ${{ steps.posudek.outputs.vadne }}
+          STAV: ${{ job.status }}
+        run: |
+          K="$RUNNER_TEMP/komentar.md"
+          [ -f "$K" ] || printf '## Návrh úpravy příspěvků na Instagramu\n\n' > "$K"
+
+          if [ -n "$SHA" ] && [ -f "$RUNNER_TEMP/prehled.json" ]; then
+            RAW="https://raw.githubusercontent.com/$REPO/$SHA"
+            {
+              echo "### Náhled"
+              echo
+              jq -r --arg raw "$RAW" --arg blob "https://github.com/$REPO/blob/$SHA" '.soubory[] | select(.vadne | not) |
+                if .druh == "reel" then
+                  "**\(.zaklad)** — video se zvukem: [přehrát na GitHubu](\($blob)/ig-archive/reels/\(.zaklad).mp4) · [stáhnout](\($raw)/ig-archive/reels/\(.zaklad).mp4)\n\n![náhled](\($raw)/ig-archive/reels/\(.zaklad).nahled.jpg)\n"
+                else
+                  "**\(.zaklad)**\n\n" + ([range(1; .obrazku + 1) as $i | "![slide \($i)](\($raw)/ig-archive/adhoc/\(.zaklad)-\($i).jpg)"] | join("\n")) + "\n"
+                end' "$RUNNER_TEMP/prehled.json"
+            } >> "$K"
+          fi
+
+          slouceno=false
+          if [ "$STAV" != "success" ]; then
+            {
+              echo "### Nepodařilo se to vykreslit"
+              echo
+              echo "@$MAJITEL — běh skončil chybou, takže není co schvalovat. Poslední řádky:"
+              echo
+              echo '```'
+              tail -n 15 "$RUNNER_TEMP/sestaveni.log" 2>/dev/null || echo "(bez výpisu — podívej se do logu běhu)"
+              echo '```'
+            } >> "$K"
+          elif [ "$V_ROZSAHU" != "true" ] || [ "$VADNE" = "true" ]; then
+            :   # důvod už v komentáři je
+          elif [ "$MECHANICKA" = "true" ] && [ "$BEZ_SCHVALENI" = "1" ]; then
+            for pokus in 1 2 3 4; do
+              if gh pr merge "$CISLO" --squash --match-head-commit "$SHA" --delete-branch \
+                   --subject "chore: přepočet naplánovaných příspěvků (#$CISLO) [skip ci]" \
+                   --body "Mechanický přepočet, ověřený scripts/instagram/prepocet.js. Sloučeno bez schvalování."; then
+                slouceno=true; break
+              fi
+              sleep 8
+            done
+            if [ "$slouceno" = "true" ]; then
+              printf '\n### Sloučeno\n\nMechanický přepočet, sloučil se sám. Vyjde v naplánovaný čas.\n' >> "$K"
+            else
+              printf '\n### Ke schválení\n\n@%s — přepočet je mechanický, ale sloučit se ho nepodařilo. Slouč ho prosím ručně.\n' "$MAJITEL" >> "$K"
+            fi
+          elif [ "$MECHANICKA" = "true" ]; then
+            printf '\n### Ke schválení\n\n@%s — přepočet je mechanický. Samo se nic neslučuje, dokud není zapnuté `IG_BEZ_SCHVALENI`; schválíš sloučením (Merge).\n' "$MAJITEL" >> "$K"
+          else
+            printf '\n### Ke schválení\n\n@%s — schválíš sloučením (Merge). Když to do času vydání nesloučíš, vyjde verze, která je teď v `main` (u nového příspěvku nic).\n' "$MAJITEL" >> "$K"
+          fi
+
+          gh pr comment "$CISLO" --body-file "$K"
+          if [ "$slouceno" != "true" ] && [ "$V_ROZSAHU" = "true" ]; then
+            gh pr edit "$CISLO" --add-reviewer "$MAJITEL" 2>/dev/null \
+              || gh pr edit "$CISLO" --add-assignee "$MAJITEL" 2>/dev/null || true
+          fi

@@ -7,10 +7,11 @@
  * Chování téhle publikace se ladilo proti ostrému API a každá zvláštnost tu
  * je z konkrétního důvodu; komentáře u nich říkají jakého.
  */
-import { writeFileSync, readFileSync, existsSync, mkdtempSync, rmSync } from "node:fs";
+import { writeFileSync, readFileSync, existsSync, mkdtempSync, rmSync, readdirSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import { fileURLToPath, pathToFileURL } from "node:url";
 
 /* Instagram doporučuje pro příspěvky a carousely 3:4; čtverec 1080×1080 byl
    výchozí do roku 2026. Na výšku zabere v mřížce profilu i ve feedu víc
@@ -37,6 +38,52 @@ export function chrome() {
   throw new Error("Chrome nenalezen — nastav CHROME_PATH");
 }
 
+/* --- písmo --------------------------------------------------------------- */
+
+/* Šablony uvádějí jako první písmo „Vladomer Pismo“. To jméno samo nic
+   neznamená — přiřadí se mu soubor ze scripts/nastaveni/pismo/, když tam
+   nějaký je. Bez něj prohlížeč jméno nenajde a sáhne po dalším v řadě, tedy
+   po tom, co má systém: Segoe UI na Windows, DejaVu na runneru. Přesně kvůli
+   tomuhle rozdílu se dřív nic schváleného nesmělo kreslit na GitHubu.
+
+   Jeden soubor, variabilní písmo (všechny tloušťky v jednom). Šablony chtějí
+   tloušťky 560 a 820, které pevné řezy neumějí. IG_PISMO umí soubor přebít —
+   na vyzkoušení jiného písma bez zásahu do repozitáře. */
+const PISMO_DIR = fileURLToPath(new URL("../nastaveni/pismo/", import.meta.url));
+
+export function pismo() {
+  if (process.env.IG_PISMO) {
+    if (!existsSync(process.env.IG_PISMO)) throw new Error(`IG_PISMO ukazuje na soubor, který není: ${process.env.IG_PISMO}`);
+    return process.env.IG_PISMO;
+  }
+  if (!existsSync(PISMO_DIR)) return null;
+  const soubory = readdirSync(PISMO_DIR).filter((f) => /\.(ttf|otf|woff2)$/i.test(f)).sort();
+  if (soubory.length > 1) {
+    throw new Error(`ve scripts/nastaveni/pismo/ je víc písem (${soubory.join(", ")}) — nech tam jedno, jinak není jasné, kterým se kreslí`);
+  }
+  return soubory.length ? join(PISMO_DIR, soubory[0]) : null;
+}
+
+/* Přepínače Chromu, které dávají smysl jen s přibaleným písmem — bez něj se
+   nepřidává nic, aby se páteční automat ani nic schváleného nekreslilo jinak
+   než dosud. --virtual-time-budget: snímek až po načtení písma ze souboru,
+   jinak by se občas vyfotil text v náhradním písmu. --font-render-hinting=none:
+   na Linuxu jinak hinting zaokrouhlí šířky znaků a řádek se zalomí jinde než
+   na Windows; tam přepínač nic nedělá. */
+function proPismo(cekat) {
+  if (!pismo()) return [];
+  return cekat ? ["--font-render-hinting=none", `--virtual-time-budget=${cekat}`] : ["--font-render-hinting=none"];
+}
+
+function sPismem(html) {
+  const p = pismo();
+  if (!p) return html;
+  if (!html.includes("<head>")) throw new Error("šablona nemá <head>, písmo není kam vložit");
+  const styl = `<style>@font-face{font-family:"Vladomer Pismo";src:url("${pathToFileURL(p).href}");`
+    + "font-weight:100 900;font-style:normal;font-display:block}</style>";
+  return html.replace("<head>", `<head>${styl}`);
+}
+
 /* Instagram u image_url přijímá JPEG; PNG odmítne. Chrome odvodí formát
    z přípony .jpg (ověřeno: vrací FF D8 FF). Kontrola magických bajtů je tu
    proto, že na tohle chování se nedá spolehnout napříč verzemi — a poslat PNG
@@ -45,10 +92,11 @@ export function vykresli(html, cil, sirka = SIRKA, vyska = VYSKA) {
   const dir = mkdtempSync(join(tmpdir(), "vm-ig-"));
   try {
     const f = join(dir, "slide.html");
-    writeFileSync(f, html, "utf8");
+    writeFileSync(f, sPismem(html), "utf8");
     execFileSync(chrome(), [
       "--headless", "--disable-gpu", "--hide-scrollbars", "--no-sandbox",
       "--force-device-scale-factor=1", `--window-size=${sirka},${vyska}`,
+      ...proPismo(3000),
       `--screenshot=${cil}`, `file://${f.replace(/\\/g, "/")}`,
     ], { stdio: "ignore", timeout: 60000 });
     const raw = readFileSync(cil);
@@ -57,6 +105,73 @@ export function vykresli(html, cil, sirka = SIRKA, vyska = VYSKA) {
         + "Instagram by ho odmítl; tahle verze Chromu neodvozuje formát z přípony");
     }
     return raw.length;
+  } finally { rmSync(dir, { recursive: true, force: true }); }
+}
+
+/* --- rozvržení ----------------------------------------------------------- */
+
+/* Skript, který se vloží do stránky a změří ji. U každého prvku s vlastním
+   textem si poznamená, jak vysoko je a jak je vysoký — šířku ne, ta se u
+   vystředěného čísla mění s každou číslicí. Když se po přepočtu věta zalomí
+   na další řádek, výška bloku se změní a otisk nesedí.
+
+   Přetečení se hledá dvojí: text, který vyčnívá z plochy obrázku, a flexový
+   obal, do kterého se obsah nevešel (u reelu je to bezpečná zóna). Obyčejné
+   bloky se na přetečení neptáme: nadpis s řádkováním 1,05 má písmena vyšší
+   než řádek a hlásil by se pořád. */
+const MERENI = `<script>
+(function () {
+  function mer() {
+    var koren = document.body.firstElementChild, K = koren.getBoundingClientRect();
+    var radky = [], preteka = [], vse = koren.querySelectorAll("*");
+    for (var i = 0; i < vse.length; i++) {
+      var e = vse[i];
+      if (e.closest("svg")) continue;
+      var maText = false;
+      for (var n = e.firstChild; n; n = n.nextSibling) if (n.nodeType === 3 && n.textContent.trim()) maText = true;
+      var r = e.getBoundingClientRect();
+      if (maText) {
+        radky.push(Math.round(r.top) + ":" + Math.round(r.height));
+        if (r.top < K.top - 1 || r.bottom > K.bottom + 1 || r.left < K.left - 1 || r.right > K.right + 1) {
+          preteka.push("mimo-plochu@" + Math.round(r.top));
+        }
+      }
+      if (e.clientHeight > 0 && getComputedStyle(e).display.indexOf("flex") >= 0
+        && (e.scrollHeight > e.clientHeight + 2 || e.scrollWidth > e.clientWidth + 2)) {
+        preteka.push("nevejde-se@" + Math.round(r.top));
+      }
+    }
+    document.body.setAttribute("data-rozvrzeni", radky.join(";"));
+    document.body.setAttribute("data-preteka", preteka.join(";"));
+  }
+  (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(mer);
+})();
+</script>`;
+
+/**
+ * Změří, jak se stránka rozložila: { otisk, preteka }.
+ *
+ * Stejný otisk před přepočtem a po něm znamená, že se žádný řádek nezalomil
+ * jinak. Na tom stojí přepočet bez schvalování — obrázek, který nikdo neviděl,
+ * smí ven jen tehdy, když se od schváleného liší číslicemi, ne sazbou. Proto
+ * se porovnávají dvě měření z téhož stroje, nikdy měření z runneru s měřením
+ * z Windows.
+ */
+export function rozvrzeni(html, sirka = SIRKA, vyska = VYSKA) {
+  if (!html.includes("</body>")) throw new Error("šablona nemá </body>, měření není kam vložit");
+  const dir = mkdtempSync(join(tmpdir(), "vm-ig-"));
+  try {
+    const f = join(dir, "slide.html");
+    writeFileSync(f, sPismem(html).replace("</body>", `${MERENI}</body>`), "utf8");
+    const dom = execFileSync(chrome(), [
+      "--headless", "--disable-gpu", "--hide-scrollbars", "--no-sandbox",
+      "--force-device-scale-factor=1", `--window-size=${sirka},${vyska}`,
+      "--virtual-time-budget=5000", ...proPismo(0), "--dump-dom", `file://${f.replace(/\\/g, "/")}`,
+    ], { encoding: "utf8", timeout: 60000, maxBuffer: 32 * 1024 * 1024, stdio: ["ignore", "pipe", "ignore"] });
+    const m = dom.match(/data-rozvrzeni="([^"]*)"/);
+    const p = dom.match(/data-preteka="([^"]*)"/);
+    if (!m || !p) throw new Error("měření rozvržení nedoběhlo — Chrome nevrátil změřenou stránku");
+    return { otisk: m[1], preteka: p[1] ? p[1].split(";") : [] };
   } finally { rmSync(dir, { recursive: true, force: true }); }
 }
 

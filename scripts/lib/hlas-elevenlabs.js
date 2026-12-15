@@ -11,6 +11,11 @@
  *
  * KLÍČ SE NIKDY NEUKLÁDÁ DO REPOZITÁŘE. Čte se z prostředí, nebo z .env.local,
  * který .gitignore vylučuje. Do .env nepatří — ten je commitnutý.
+ *
+ * Volba hlasu naopak v repozitáři je (scripts/nastaveni/hlas.txt): reel se
+ * staví doma i na GitHubu a obojí musí mluvit stejně. Prostředí a .env.local
+ * ji umí přebít — pak ale nahrávky z domova a z GitHubu nebudou mít stejný
+ * otisk a schválené podání se nenajde.
  */
 import { readFileSync, writeFileSync, existsSync, mkdirSync } from "node:fs";
 import { createHash } from "node:crypto";
@@ -55,7 +60,28 @@ function zProstredi(jmeno) {
       }
     }
   }
-  return envLocal[jmeno] || "";
+  return envLocal[jmeno] || zNastaveni(jmeno);
+}
+
+/* Veřejné nastavení hlasu. Klíč se odtud nikdy nečte — kdyby ho tam někdo
+   zapsal, je to únik, a program to má říct, ne ho potichu použít. */
+let nastaveniHlasu = null;
+function zNastaveni(jmeno) {
+  if (nastaveniHlasu === null) {
+    nastaveniHlasu = {};
+    const f = join(KOREN, "scripts", "nastaveni", "hlas.txt");
+    if (existsSync(f)) {
+      for (const radek of readFileSync(f, "utf8").split("\n")) {
+        const m = radek.replace(/#.*$/, "").trim().match(/^([A-Z0-9_]+)\s*=\s*(.+)$/);
+        if (m) nastaveniHlasu[m[1]] = m[2].trim();
+      }
+    }
+    if (nastaveniHlasu.ELEVENLABS_API_KEY) {
+      throw new Error("scripts/nastaveni/hlas.txt obsahuje ELEVENLABS_API_KEY — ten soubor je veřejný. "
+        + "Klíč smaž, v ElevenLabs ho zneplatni a nový dej do .env.local.");
+    }
+  }
+  return jmeno === "ELEVENLABS_API_KEY" ? "" : (nastaveniHlasu[jmeno] || "");
 }
 
 export const klic = () => zProstredi("ELEVENLABS_API_KEY");
@@ -121,10 +147,16 @@ export async function zbyvaKreditu() {
 }
 
 /**
- * Namluví text do MP3. Vrací { cesta, zPameti, znaku }.
+ * Namluví text do MP3. Vrací { cesta, zPameti, znaku, otisk }.
  * Stejný text se stejným nastavením se podruhé nekupuje.
+ *
+ * `schvalene` je složka s nahrávkami, které patří k už sestavenému reelu
+ * (ig-archive/reels/<jméno>.hlas/, v repozitáři). Paměť výš je jen v počítači,
+ * kde reel vznikl; na GitHubu je prázdná. Bez téhle složky by tam přepočet
+ * data namluvil celý reel znovu a ven by šlo podání, které nikdo neslyšel.
+ * `jenSchvalene` to vynucuje: co ve složce ani v paměti není, se nekoupí.
  */
-export async function namluvOnline(text, cil) {
+export async function namluvOnline(text, cil, { schvalene = null, jenSchvalene = false } = {}) {
   const model = zProstredi("ELEVENLABS_MODEL") || VYCHOZI_MODEL;
   const hlas = await vyberHlas();
   const otisk = createHash("sha256")
@@ -134,9 +166,16 @@ export async function namluvOnline(text, cil) {
   mkdirSync(PAMET, { recursive: true });
   const ulozene = join(PAMET, `${otisk}.mp3`);
 
+  const zArchivu = schvalene ? join(schvalene, `${otisk}.mp3`) : null;
+  if (!existsSync(ulozene) && zArchivu && existsSync(zArchivu)) writeFileSync(ulozene, readFileSync(zArchivu));
+
   if (existsSync(ulozene)) {
     writeFileSync(cil, readFileSync(ulozene));
-    return { cesta: cil, zPameti: true, znaku: 0 };
+    return { cesta: cil, zPameti: true, znaku: 0, otisk };
+  }
+  if (jenSchvalene) {
+    throw new Error(`schválená nahrávka věty „${text.slice(0, 40)}…“ chybí — `
+      + "přepočet bez schválení nesmí namluvit nic nového");
   }
 
   const res = await zavolej(`text-to-speech/${hlas}?output_format=mp3_44100_128`, {
@@ -149,5 +188,5 @@ export async function namluvOnline(text, cil) {
   if (zvuk.length < 1000) throw new Error(`ElevenLabs vrátil ${zvuk.length} bajtů — to není nahrávka`);
   writeFileSync(ulozene, zvuk);
   writeFileSync(cil, zvuk);
-  return { cesta: cil, zPameti: false, znaku: text.length };
+  return { cesta: cil, zPameti: false, znaku: text.length, otisk };
 }

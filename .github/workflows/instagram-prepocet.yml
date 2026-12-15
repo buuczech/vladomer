@@ -1,0 +1,157 @@
+name: Instagram — přepočet naplánovaných
+
+# Naplánovaný příspěvek se schvaluje týdny předem a mezitím proběhne několik
+# pátečních hodnocení. Tenhle běh hlídá, aby nevyšel se starým datem:
+#
+#   1. Kde všechna tvrzení příspěvku pořád platí a zestárlo jen „stav k“,
+#      posune datum, příspěvek překreslí a commitne. Bez schvalování — nic se
+#      nezměnilo, jen den, ke kterému to platí. Pravidla jsou v
+#      scripts/lib/tvrzeni.js a hlídá je scripts/dev/test-prepocet.js.
+#   2. Kde se pohnula čísla nebo význam, sám nic nepřepisuje. To dělá agent
+#      v cloudu a posílá jako pull request (viz instagram-navrh.yml).
+#   3. Hlídka: co má do dvou dnů vyjít a není v pořádku, na to založí issue
+#      a označí majitele. Kdyby agent mlčel, dozvíš se to odtud.
+#
+# Model se tu nevolá a nic se nepublikuje. Reel se přestavuje výhradně ze
+# schválených nahrávek (ig-archive/reels/<jméno>.hlas/), takže ani klíč
+# k ElevenLabs tu není potřeba.
+#
+# Přepisovat smí, jen když je v nastavení repozitáře proměnná
+# IG_BEZ_SCHVALENI = 1 (Settings → Secrets and variables → Actions → Variables).
+# Bez ní jen vypíše, co by udělal — hlídka běží vždycky.
+
+on:
+  workflow_run:
+    workflows: ["Deploy Vládoměr"]    # hned po pátečním hodnocení
+    types: [completed]
+  schedule:
+    - cron: "47 7,19 * * *"           # a dvakrát denně pro jistotu (UTC)
+  workflow_dispatch:
+
+permissions:
+  contents: write           # commit přepočítaného příspěvku
+  issues: write             # hlídka
+  pull-requests: read       # hlídka se dívá, jestli už na opravu nečeká návrh
+
+concurrency:
+  group: instagram-prepocet
+  cancel-in-progress: false
+
+jobs:
+  prepocet:
+    runs-on: ubuntu-latest
+    # Výslovně bash: jen tak platí pipefail a chyba před rourou neprojde potichu.
+    defaults:
+      run:
+        shell: bash
+    env:
+      GH_TOKEN: ${{ github.token }}
+      BEZ_SCHVALENI: ${{ vars.IG_BEZ_SCHVALENI }}
+      MAJITEL: ${{ github.repository_owner }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      # Posun data. Před zápisem si skript sám ověří, že výsledek projde
+      # posudkem i kontrolou sazby; co neprojde, nechá být a vypíše proč.
+      - name: Posunout datum
+        id: datum
+        run: node scripts/instagram/prepocet.js --rezim datum ${{ env.BEZ_SCHVALENI == '1' && '--zapis' || '' }}
+
+      - name: Překreslit carousely
+        if: env.BEZ_SCHVALENI == '1' && steps.datum.outputs.carousely != ''
+        env:
+          SOUBORY: ${{ steps.datum.outputs.carousely }}
+        run: |
+          for f in $SOUBORY; do
+            z=$(basename "$f" .json)
+            if node scripts/instagram/adhoc.js --zadani "$f"; then
+              echo "Překresleno: $f"
+            else
+              echo "::warning::Překreslení $f selhalo, vrací se schválená verze."
+              git checkout -- "$f" "ig-archive/adhoc/$z.txt" || true
+              git ls-files "ig-archive/adhoc/$z-*.jpg" | xargs -r git checkout -- || true
+            fi
+          done
+
+      # --jen-schvaleny-hlas: mluví se jen nahrávkami, které k reelu už patří.
+      # Chybějící nahrávka znamená, že reel vznikl před zavedením téhle složky
+      # nebo jiným hlasem; pak se nepřestaví a ozve se hlídka.
+      - name: Přestavět reely
+        if: env.BEZ_SCHVALENI == '1' && steps.datum.outputs.reely != ''
+        env:
+          SOUBORY: ${{ steps.datum.outputs.reely }}
+        run: |
+          command -v ffmpeg >/dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg; }
+          for f in $SOUBORY; do
+            z=$(basename "$f" .json)
+            if node scripts/instagram/reel.js --zadani "$f" --jen-schvaleny-hlas; then
+              echo "Přestavěno: $f"
+            else
+              echo "::warning::Přestavění $f selhalo, vrací se schválená verze."
+              git checkout -- "$f" || true
+              git checkout -- "ig-archive/reels/$z.mp4" "ig-archive/reels/$z.txt" || true
+              git checkout -- "ig-archive/reels/$z.hlas" || true
+            fi
+          done
+
+      - name: Uložit
+        if: env.BEZ_SCHVALENI == '1' && steps.datum.outputs.pocet != '0'
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add ig-posts ig-archive
+          if git diff --cached --quiet; then echo "Není co uložit."; exit 0; fi
+          git commit -m "chore: přepočet data u naplánovaných příspěvků [skip ci]"
+          # Mezitím mohl pushnout hodinový plánovač; plain pull, nikdy --rebase.
+          git push || { git pull --no-rebase --no-edit && git push; }
+
+      # Hlídka běží, i když kroky výš selžou — právě tehdy je potřeba nejvíc.
+      - name: Hlídka
+        if: always()
+        run: |
+          node scripts/instagram/prepocet.js --rezim hlidka --hodin 48 --json > "$RUNNER_TEMP/hlidka.json"
+          cat "$RUNNER_TEMP/hlidka.json"
+          gh label create ig-hlidka --color B60205 --description "Naplánovaný příspěvek, který vyjde se starými údaji" 2>/dev/null || true
+
+          # Zadání, na jejichž opravu už čeká otevřený pull request.
+          gh pr list --state open --json files --jq '.[].files[].path' > "$RUNNER_TEMP/v-navrzich.txt" || true
+          # Co hlídka hlásí teď.
+          jq -r '.prispevky[].soubor' "$RUNNER_TEMP/hlidka.json" > "$RUNNER_TEMP/hlasene.txt"
+          # Issue, která už otevřená jsou. Do souboru, ne rourou do grep -q: ten by
+          # po první shodě skončil, gh by dostal SIGPIPE a s pipefail by shoda
+          # vypadala jako neshoda — a issue by se založilo podruhé.
+          gh issue list --state open --label ig-hlidka --json number,title --jq '.[] | "\(.number)\t\(.title)"' > "$RUNNER_TEMP/issues.txt"
+          cut -f2- "$RUNNER_TEMP/issues.txt" > "$RUNNER_TEMP/tituly.txt"
+
+          # Zavřít issue, která už neplatí (příspěvek je v pořádku nebo vyšel).
+          while IFS=$'\t' read -r cislo titul; do
+            soubor=${titul#Instagram: }; soubor=${soubor% čeká na přepočet}
+            if ! grep -qxF "$soubor" "$RUNNER_TEMP/hlasene.txt"; then
+              gh issue close "$cislo" --comment "Už to neplatí: příspěvek je v pořádku, nebo vyšel."
+            fi
+          done < "$RUNNER_TEMP/issues.txt"
+
+          jq -c '.prispevky[]' "$RUNNER_TEMP/hlidka.json" | while read -r p; do
+            soubor=$(jq -r .soubor <<<"$p")
+            titul="Instagram: $soubor čeká na přepočet"
+            if grep -qxF "$soubor" "$RUNNER_TEMP/v-navrzich.txt"; then
+              echo "$soubor: na opravu už čeká pull request, issue se nezakládá."; continue
+            fi
+            if grep -qxF "$titul" "$RUNNER_TEMP/tituly.txt"; then
+              echo "$soubor: issue už existuje."; continue
+            fi
+            {
+              echo "@$MAJITEL — příspěvek \`$soubor\` vyjde za $(jq -r .zaHodin <<<"$p") h a není v pořádku."
+              echo
+              echo "Stav: **$(jq -r .stav <<<"$p")**"
+              echo
+              jq -r '.duvody[] | "- " + .' <<<"$p"
+              echo
+              echo "Když se do vydání nic nezmění, vyjde verze, která je teď v \`main\`."
+              echo "Zrušit nebo odložit vydání jde smazáním nebo změnou \`publikovat_v\` v zadání."
+            } > "$RUNNER_TEMP/telo.md"
+            gh issue create --title "$titul" --label ig-hlidka --body-file "$RUNNER_TEMP/telo.md"
+          done

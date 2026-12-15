@@ -78,6 +78,26 @@ nastane čas, a **zveřejní ho jednou**. Řekni uživateli, kdy to vyjde, a dod
 **Zrušit nebo přesunout** naplánovaný příspěvek jde do té doby změnou nebo
 smazáním `publikovat_v` v zadání (a commitem). Potom už ne.
 
+**Zapiš, co příspěvek tvrdí.** Naplánovaný příspěvek vyjde za dny až týdny
+a data se mezitím pohnou. Do zadání proto patří `stav_k` (den dat, tedy
+`lastUpdated` z `evaluations.json`) a `tvrzeni` — každé číslo a každý stav
+bodu, o který se text opírá. Tvar popisuje skill `prepocet`; nejdůležitější
+je rozlišit pointu od čísla pro úplnost (`"volne": true`). Před commitem ověř:
+
+```
+node scripts/instagram/prepocet.js --zadani ig-posts/….json
+```
+
+Má vyjít „v pořádku“. Podle `tvrzeni` pak automat pozná, jestli stačí posunout
+datum (udělá sám), přepsat vedlejší číslo (bez schvalování), nebo jestli se
+změnil smysl příspěvku — to pošle majiteli ke schválení jako pull request.
+Zadání bez `tvrzeni` nikdo nehlídá a dva dny před vydáním na něj hlídka
+založí issue.
+
+Když naplánovaný příspěvek upravuješ ty a majitel u toho je a změnu viděl,
+commitni ji do `main` jako dosud. V běhu bez obsluhy do `main` nikdy —
+postup je ve skillu `prepocet`.
+
 Automat si do zadání zapisuje pole `publikovano` — nesahej na něj. Když v něm
 je `pokus` bez `id`, znamená to, že se zveřejnění nepovedlo; příspěvek se sám
 znovu nezkusí, protože duplicita na profilu je horší než nevydaný příspěvek.

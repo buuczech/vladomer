@@ -3,6 +3,8 @@
  *   node scripts/instagram/reel.js --zadani ig-posts/…json              sestaví
  *   node scripts/instagram/reel.js --zadani … --rezim publish           zveřejní
  *   … --bez-publikace                                                   zkouška
+ *   node scripts/instagram/reel.js --zadani … --rezim rozvrzeni         změří sazbu, nic nezapíše
+ *   … --jen-schvaleny-hlas                                              nic nového nenamluví
  *
  * Reel není animace po snímcích. Každá scéna je jedna obrazovka 1080×1920
  * vykreslená Chromem; pohyb (pomalé najetí, prolínání) dělá ffmpeg. Vypadá to
@@ -43,7 +45,7 @@ import { join, basename } from "node:path";
 import { fileURLToPath } from "node:url";
 import { render } from "../lib/nastaveni.js";
 import {
-  REEL_SIRKA, REEL_VYSKA, vykresli, publikujReel, surovaAdresa,
+  REEL_SIRKA, REEL_VYSKA, vykresli, rozvrzeni, publikujReel, surovaAdresa,
 } from "../lib/instagram.js";
 import { PROLNUTI, MAX_DELKA, zkontrolujReel } from "../lib/zadani.js";
 import { namluv } from "../lib/hlas.js";
@@ -75,6 +77,9 @@ const arg = (jm, vych) => {
 const ZADANI = arg("zadani", "");
 const REZIM = arg("rezim", "build");
 const BEZ_PUBLIKACE = process.argv.includes("--bez-publikace");
+/* Přepočet bez schválení: mluvit smí jen nahrávkami, které už k reelu patří.
+   Nová věta znamená nové podání, a to má někdo slyšet dřív, než půjde ven. */
+const JEN_SCHVALENY_HLAS = process.argv.includes("--jen-schvaleny-hlas");
 
 const esc = (s) => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;")
   .replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -327,6 +332,20 @@ function sestavVideo({ snimky, delky, hudbaSoubor, namluveno, zacatky, celkem, c
   ]);
 }
 
+/* Nahrávky, kterými reel mluví, se ukládají vedle videa a commitují s ním.
+   Kdo reel přestaví jinde — GitHub při přepočtu data —, najde je tam a reel
+   zní stejně jako ten schválený. Složka vždy odpovídá poslednímu sestavení:
+   věty, které už v reelu nejsou, z ní zmizí. Systémový hlas otisk nemá a
+   neukládá se; takový reel se jinde než na Windows přestavět nedá. */
+function ulozHlasy(hlasDir, namluveno) {
+  const pouzite = namluveno.filter((n) => n && n.otisk);
+  if (!pouzite.length) return;
+  mkdirSync(hlasDir, { recursive: true });
+  const chci = new Set(pouzite.map((n) => `${n.otisk}.mp3`));
+  for (const f of readdirSync(hlasDir)) if (!chci.has(f)) rmSync(join(hlasDir, f));
+  for (const n of pouzite) writeFileSync(join(hlasDir, `${n.otisk}.mp3`), readFileSync(n.soubor));
+}
+
 /** Ověří, co vzniklo — ať se vada pozná tady, ne až na Instagramu. */
 function zkontrolujVideo(cesta, ocekavanaDelka) {
   // Obojí v jednom -show_entries: druhý přepínač by ten první v některých
@@ -372,6 +391,7 @@ async function build() {
   const zaklad = zakladJmena();
   mkdirSync(ARCHIV, { recursive: true });
 
+  const hlasDir = join(ARCHIV, `${zaklad}.hlas`);
   const dir = mkdtempSync(join(tmpdir(), "vm-reel-"));
   try {
     /* Nejdřív hlas: jeho délka určuje, jak dlouho scéna vydrží na plátně. */
@@ -381,11 +401,12 @@ async function build() {
     let kde = null;
     for (const [i, s] of z.sceny.entries()) {
       if (!s.komentar) { namluveno.push(null); continue; }
-      const v = await namluv(s.komentar, join(dir, `hlas-${String(i + 1).padStart(2, "0")}`));
+      const v = await namluv(s.komentar, join(dir, `hlas-${String(i + 1).padStart(2, "0")}`),
+        { schvalene: hlasDir, jenSchvalene: JEN_SCHVALENY_HLAS });
       znakuCelkem += v.znaku;
       if (v.zPameti) zPameti++;
       kde = v.kde;
-      namluveno.push({ soubor: v.cesta, delka: delkaZvuku(v.cesta) });
+      namluveno.push({ soubor: v.cesta, delka: delkaZvuku(v.cesta), otisk: v.otisk });
     }
     if (kde) {
       console.log(`Hlas: ${kde === "elevenlabs" ? "ElevenLabs" : "systémový (Microsoft Jakub)"}`
@@ -438,6 +459,7 @@ async function build() {
     const cil = join(ARCHIV, `${zaklad}.mp4`);
     sestavVideo({ snimky, delky, hudbaSoubor, namluveno, zacatky, celkem, cil });
     const delka = zkontrolujVideo(cil, celkem);
+    ulozHlasy(hlasDir, namluveno);
     const mb = (readFileSync(cil).length / 1048576).toFixed(1);
     const zvuk = `${hudbaPopis}, ${namluveno.filter(Boolean).length}× komentář`;
     console.log(`\nVideo: ig-archive/reels/${zaklad}.mp4 (${mb} MB, ${delka} s, `
@@ -485,10 +507,18 @@ async function publish() {
   if (id) zaznamenej(id);
 }
 
+/* Změří sazbu každé scény a vypíše ji jako JSON. Nic nezapisuje a nemluví;
+   slouží prepocet.js k porovnání schválené verze s přepočítanou. */
+function zmer() {
+  const z = nactiZadani();
+  console.log(JSON.stringify(z.sceny.map((s) => rozvrzeni(scenaHtml(s), REEL_SIRKA, REEL_VYSKA))));
+}
+
 async function main() {
-  if (!["build", "publish"].includes(REZIM)) {
-    throw new Error(`neznámý režim „${REZIM}“. Použij build nebo publish.`);
+  if (!["build", "publish", "rozvrzeni"].includes(REZIM)) {
+    throw new Error(`neznámý režim „${REZIM}“. Použij build, publish nebo rozvrzeni.`);
   }
+  if (REZIM === "rozvrzeni") return zmer();
   if (REZIM === "publish" && (!process.env.IG_ACCESS_TOKEN || !process.env.IG_USER_ID)) {
     throw new Error("chybí IG_ACCESS_TOKEN nebo IG_USER_ID — publikuje se z GitHub Actions, ne lokálně");
   }
