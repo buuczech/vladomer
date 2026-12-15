@@ -234,7 +234,12 @@ function posudek() {
 /* --- návrh v pull requestu ----------------------------------------------- */
 
 const git = (...args) => execFileSync("git", args, { cwd: KOREN, encoding: "utf8", maxBuffer: 64 * 1024 * 1024 });
-const gitNeboNic = (...args) => { try { return git(...args); } catch { return null; } };
+// Tichá varianta: „soubor v té větvi není“ je odpověď, ne chyba k vypsání.
+const gitNeboNic = (...args) => {
+  try {
+    return execFileSync("git", args, { cwd: KOREN, encoding: "utf8", maxBuffer: 64 * 1024 * 1024, stdio: ["ignore", "pipe", "ignore"] });
+  } catch { return null; }
+};
 const kdyCS = (iso) => new Date(iso).toLocaleString("cs-CZ", {
   timeZone: "Europe/Prague", day: "numeric", month: "numeric", year: "numeric", hour: "2-digit", minute: "2-digit",
 });
@@ -470,7 +475,10 @@ function prijem() {
     } catch { /* vadné zadání posoudí až režim navrh */ }
   }
   const zaklady = zmenena.map((c) => basename(c, ".json"));
-  const titul = `Instagram: ${zaklady.length === 1 ? zaklady[0] : `${zaklady.length} příspěvky`} — přepočet na data k ${s.den}`;
+  // Nové zadání není přepočet; ať je to z oznámení v telefonu poznat hned.
+  const jenNove = zmenena.every((c) => gitNeboNic("cat-file", "-e", `${zaklad}:${c}`) === null);
+  const ceho = zaklady.length === 1 ? zaklady[0] : `${zaklady.length} příspěvky`;
+  const titul = jenNove ? `Instagram: nový příspěvek ${ceho}` : `Instagram: ${ceho} — přepočet na data k ${s.den}`;
   console.log(ceka
     ? `Nadbytečné: totéž už čeká v pull requestu #${ceka} a na dnešních datech to platí.`
     : `Otevřít pull request „${titul}“${nahradit.length ? `; nahradí #${nahradit.join(", #")}` : ""}.`);
