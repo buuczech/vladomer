@@ -234,7 +234,12 @@ function posudek() {
 /* --- návrh v pull requestu ----------------------------------------------- */
 
 const git = (...args) => execFileSync("git", args, { cwd: KOREN, encoding: "utf8", maxBuffer: 64 * 1024 * 1024 });
-const gitNeboNic = (...args) => { try { return git(...args); } catch { return null; } };
+// Tichá varianta: „soubor v té větvi není“ je odpověď, ne chyba k vypsání.
+const gitNeboNic = (...args) => {
+  try {
+    return execFileSync("git", args, { cwd: KOREN, encoding: "utf8", maxBuffer: 64 * 1024 * 1024, stdio: ["ignore", "pipe", "ignore"] });
+  } catch { return null; }
+};
 const kdyCS = (iso) => new Date(iso).toLocaleString("cs-CZ", {
   timeZone: "Europe/Prague", day: "numeric", month: "numeric", year: "numeric", hour: "2-digit", minute: "2-digit",
 });
