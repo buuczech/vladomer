@@ -1,0 +1,36 @@
+{
+  "typ": "reel",
+  "hudba": "tichy.mp3",
+  "stav_k": "2026-12-12",
+  "tvrzeni": [
+    {
+      "pocet": "fulfilled",
+      "je": 10
+    },
+    {
+      "pocet": "vse",
+      "je": 143
+    }
+  ],
+  "popisek": "ZKOUŠKA, neslučovat. Ověřuje, že GitHub umí sestavit reel i s hlasem. Nemá čas vydání, takže nikdy nevyjde.\n\nSplněných slibů je 10 ze 143. Stav k 12. 12. 2026.\n\n#vladomer",
+  "sceny": [
+    {
+      "typ": "cislo",
+      "nadpis": "ZKOUŠKA · NESLUČOVAT",
+      "cislo": "10",
+      "jednotka": "",
+      "barva": "neutral",
+      "popis": "splněných slibů ze 143",
+      "dovetek": "Stav k 12. 12. 2026",
+      "komentar": "Zkouška hlasu z GitHubu.",
+      "trvani": 3
+    },
+    {
+      "typ": "text",
+      "titulek": "Tenhle reel nikdy nevyjde",
+      "podtitulek": "Zkouška sestavení na GitHubu",
+      "komentar": "",
+      "trvani": 3
+    }
+  ]
+}
