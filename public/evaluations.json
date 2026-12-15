@@ -2415,45 +2415,37 @@
     },
     "10.4": {
       "status": "fulfilled",
-      "evidence": "Zákon č. 35/2026 Sb., vyhlášen 17. 3. 2026; Senát schválil 29. 7. 2026; Sněmovna schválila 8. 7. 2026",
-      "evidenceDate": "2026-03-17",
+      "evidence": "Zákon č. 152/2026 Sb., kterým se mění zákon č. 117/1995 Sb., o státní sociální podpoře, ze dne 29. července 2026, vyhlášen ve Sbírce zákonů 26. srpna 2026; zvyšuje rodičovský příspěvek na 400 000 Kč pro děti narozené od 1. ledna 2027",
+      "evidenceDate": "2026-08-26",
       "unverifiable": false,
       "comment": {
-        "cs": "Ano, splněno: Rodičovský příspěvek se zvýšil na 400 000 Kč (z 350 000 Kč) pro děti narozené od 1. ledna 2027. Sněmovna schválila novelu 8. července 2026 (158 ze 162 poslanců), Senát 29. července 2026 (64 ze 76 senátorů). Zákon byl vyhlášen 17. března 2026 jako součást zákona č. 35/2026 Sb. Zvýšení se týká pouze nově narozených dětí od 1. 1. 2027.",
-        "en": "Yes, fulfilled: Parental allowance increased to 400,000 CZK (from 350,000 CZK) for children born from January 1, 2027. Parliament approved the amendment on July 8, 2026 (158 of 162 deputies), Senate on July 29, 2026 (64 of 76 senators). The law was published on March 17, 2026 as part of Act No. 35/2026 Sb. The increase applies only to newly born children from January 1, 2027."
+        "cs": "Splněno. Zákon č. 152/2026 Sb. prošel celým legislativním procesem a vyšel ve Sbírce zákonů 26. srpna 2026. Rodičovský příspěvek vzroste na 400 000 Kč (u vícerčat na 800 000 Kč) pro děti narozené nebo převzaté do péče od 1. ledna 2027; stávajících příjemců se zvýšení netýká. Doklad opraven ručně 15. 12. 2026 podle e-Sbírky — týdenní běh ho dvakrát zaměnil za zákon č. 35/2026 Sb., který se rodičovského příspěvku netýká.",
+        "en": "Fulfilled. Act No. 152/2026 Coll. completed the full legislative process and was published in the Collection of Laws on 26 August 2026. Parental allowance rises to CZK 400,000 (CZK 800,000 for multiple births) for children born or taken into care from 1 January 2027; current recipients are not affected. Evidence corrected by hand on 15 December 2026 from the e-Collection — the weekly run twice replaced it with Act No. 35/2026 Coll., which does not concern parental allowance."
       },
       "change": {
-        "cs": "Beze změny.",
-        "en": "No change."
+        "cs": "Ruční oprava dokladu: slib plní zákon č. 152/2026 Sb., ne č. 35/2026 Sb., který uvedl běh z 12. 12. 2026.",
+        "en": "Manual correction of the evidence: the promise is fulfilled by Act No. 152/2026 Coll., not by No. 35/2026 Coll., which the run of 12 December 2026 cited."
       },
       "sources": [
         {
-          "url": "https://e-sbirka.gov.cz/sb/2026/35",
-          "title": "35/2026 Sb. — Zákon, kterým se mění zákon č. 151/2025 Sb., o dávce státní sociální pomoci, ve znění zákona č. 360/2025 Sb., zákon č. 110/2006 Sb., o životním a existenčním minimu, ve znění pozdějších "
-        },
-        {
-          "url": "https://www.e15.cz/finexpert/prispevky-a-davky/rodicovsky-prispevek-stoupne-na-400-tisic-korun-senat-novelu-schvalil-a-zada-automatickou-valorizaci-1434616",
-          "title": "e15.cz - Rodičovský příspěvek stoupne na 400 tisíc korun. Senát novelu schválil a žádá automatickou valorizaci"
-        },
-        {
-          "url": "https://www.denik.cz/cesko/rodicovska-vzroste-na-400-tisic-korun-automatickou-valorizaci-poslanci-odmitli/",
-          "title": "Rodičovská vzroste na 400 tisíc korun. Automatickou valorizaci poslanci odmítli"
+          "url": "https://e-sbirka.gov.cz/sb/2026/152",
+          "title": "152/2026 Sb. — Zákon, kterým se mění zákon č. 117/1995 Sb., o státní sociální podpoře, ve znění pozdějších předpisů, a zákon č. 151/2025 Sb., o dávce státní sociální pomoci, ve znění pozdějších předpi"
         }
       ],
       "previousStatus": "fulfilled",
-      "updatedAt": "2026-12-12T00:38:45.454Z",
+      "updatedAt": "2026-12-15T09:33:35.486Z",
       "sbirka": {
         "overene": [
           {
-            "kod": "35/2026",
-            "nazev": "Zákon, kterým se mění zákon č. 151/2025 Sb., o dávce státní sociální pomoci, ve znění zákona č. 360/2025 Sb., zákon č. 110/2006 Sb., o životním a existenčním minimu, ve znění pozdějších předpisů, a další související zákony",
-            "vyhlaseno": "2026-03-17",
-            "url": "https://e-sbirka.gov.cz/sb/2026/35"
+            "kod": "152/2026",
+            "nazev": "Zákon, kterým se mění zákon č. 117/1995 Sb., o státní sociální podpoře, ve znění pozdějších předpisů, a zákon č. 151/2025 Sb., o dávce státní sociální pomoci, ve znění pozdějších předpisů",
+            "vyhlaseno": "2026-08-26",
+            "url": "https://e-sbirka.gov.cz/sb/2026/152"
           }
         ],
         "neexistujici": []
       },
-      "overeno": "2026-12-12T00:37:43.525Z"
+      "overeno": "2026-12-15T09:33:35.486Z"
     },
     "10.5": {
       "status": "partial",

@@ -116,6 +116,22 @@ export function hlavniPredpis(overene) {
   return overene.reduce((a, b) => (!a || b.vyhlaseno > a.vyhlaseno ? b : a), null);
 }
 
+/**
+ * Značka předpisu, o který se opírá doklad záznamu („152/2026"), nebo null.
+ * Pro bránu přechodů: ta podle ní pozná, že se pod stavem „splněno" vyměnil
+ * zákon. S rejstříkem se čte z textu dokladu (ručně opravený záznam pole
+ * `sbirka` nemá); bez rejstříku z toho, co si záznam o ověření nese z běhu,
+ * který ho zapsal — při výpadku e-Sbírky tak minulý předpis nezmizí.
+ */
+export function kodHlavnihoPredpisu(zaznam, predpisy = null) {
+  if (!zaznam) return null;
+  const overene = predpisy
+    ? overZnacky(zaznam.evidence, predpisy).overene
+    : (zaznam.sbirka && zaznam.sbirka.overene) || [];
+  const hlavni = hlavniPredpis(overene);
+  return hlavni ? hlavni.kod : null;
+}
+
 const DATUM_CS = (d) => `${Number(d.slice(8, 10))}. ${Number(d.slice(5, 7))}. ${d.slice(0, 4)}`;
 
 /**

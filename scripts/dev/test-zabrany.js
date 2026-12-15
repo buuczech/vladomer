@@ -113,6 +113,17 @@ const CT24_DENIKREFERENDUM = [
   { url: "https://ct24.ceskatelevize.cz/clanek/domaci/kulturni-instituce-372142" },
   { url: "https://denikreferendum.cz/clanek/238472-platy-vkulture-jsouzalostne" },
 ];
+/* Zdroje bodu 10.4 z listopadu a prosince 2026, jak je nese audit.json: odkaz
+   do e-Sbírky doplnil program sám — k tomu číslu, které model napsal. */
+const E_SBIRKA_152 = [
+  { url: "https://e-sbirka.gov.cz/sb/2026/152" },
+  { url: "https://www.e15.cz/finexpert/prispevky-a-davky/rodicovsky-prispevek-stoupne-na-400-tisic-korun-senat-novelu-schvalil-a-zada-automatickou-valorizaci-1434616" },
+];
+const E_SBIRKA_35 = [
+  { url: "https://e-sbirka.gov.cz/sb/2026/35" },
+  { url: "https://www.e15.cz/finexpert/prispevky-a-davky/rodicovsky-prispevek-stoupne-na-400-tisic-korun-senat-novelu-schvalil-a-zada-automatickou-valorizaci-1434616" },
+  { url: "https://www.denik.cz/cesko/rodicovska-vzroste-na-400-tisic-korun-automatickou-valorizaci-poslanci-odmitli/" },
+];
 const SBIRKA = [
   /* --- doslovné doklady bodu 10.4, tři po sobě jdoucí běhy ------------------
      Ukazují celý rozsah pravidla na jediné položce: v jednom týdnu novela
@@ -207,6 +218,93 @@ const SBIRKA = [
     proc: "bez předaných zdrojů se nová kontrola vůbec nespouští (starší data)",
     dukaz: "Zákon č. 270/2026 Sb., vyhlášen 26. května 2026",
     datum: "2026-05-26", zdroje: null, ceka: null,
+  },
+
+  /* --- kroky datované po vyhlášení: doslovné doklady bodu 10.4 --------------
+     Šest běhů od 6. 11. do 12. 12. 2026, stav celou dobu „splněno“. Dva z nich
+     si odporují vlastními daty a právě ty musí spadnout; ostatní čtyři musí
+     projít, včetně toho z 27. 11., který cituje CIZÍ zákon (35/2026 je novela
+     zákona o dávce státní sociální pomoci) — z jeho textu se to poznat nedá
+     a laťka to poznat nemá. Ten zadrží brána, viz test-prechody.js. */
+  {
+    proc: "10.4 z 12. 12. — vyhlášení čtyři měsíce před schválením ve Sněmovně",
+    dukaz: "Zákon č. 35/2026 Sb., vyhlášen 17. 3. 2026; Senát schválil 29. 7. 2026; "
+      + "Sněmovna schválila 8. 7. 2026",
+    datum: "2026-03-17", zdroje: E_SBIRKA_35, ceka: "kroky-po-vyhlaseni",
+  },
+  {
+    proc: "10.4 z 11. 12. — podpis prezidenta čtyři dny po vyhlášení",
+    dukaz: "Zákon č. 152/2026 Sb., vyhlášen 26. 8. 2026; podpis prezidenta 30. 8. 2026",
+    datum: "2026-08-26", zdroje: E_SBIRKA_152, ceka: "kroky-po-vyhlaseni",
+  },
+  {
+    proc: "10.4 z 27. 11. — cizí zákon bez vnitřního rozporu laťkou projde (chytá brána)",
+    dukaz: "Zákon č. 35/2026 Sb., vyhlášen 17. 3. 2026",
+    datum: "2026-03-17", zdroje: E_SBIRKA_35, ceka: null,
+  },
+  {
+    proc: "10.4 z 6. 11. — samotné číslo a den vyhlášení projde",
+    dukaz: "Zákon č. 152/2026 Sb., vyhlášen 26. 8. 2026",
+    datum: "2026-08-26", zdroje: E_SBIRKA_152, ceka: null,
+  },
+  {
+    proc: "10.4 z 13. a 20. 11. — s názvem novelizovaného zákona projde",
+    dukaz: "Zákon č. 152/2026 Sb., kterým se mění zákon č. 117/1995 Sb., o státní "
+      + "sociální podpoře, vyhlášen 26. 8. 2026",
+    datum: "2026-08-26", zdroje: E_SBIRKA_152, ceka: null,
+  },
+  {
+    proc: "10.4 ze 4. 12. — měsíc slovem projde",
+    dukaz: "Zákon č. 152/2026 Sb., vyhlášen 26. srpna 2026",
+    datum: "2026-08-26", zdroje: E_SBIRKA_152, ceka: null,
+  },
+  /* Co pravidlo srazit NESMÍ. Vesměs starší doklady téhož bodu: kroky ve
+     správném pořadí, účinnost po vyhlášení, podpis v den vyhlášení. */
+  {
+    proc: "10.4 ze 14. 10. (ruční oprava) — den zákona před vyhlášením, účinnost po něm",
+    dukaz: "Zákon č. 152/2026 Sb., kterým se mění zákon č. 117/1995 Sb., o státní "
+      + "sociální podpoře, ze dne 29. července 2026, vyhlášen ve Sbírce zákonů "
+      + "26. srpna 2026; zvyšuje rodičovský příspěvek na 400 000 Kč pro děti "
+      + "narozené od 1. ledna 2027",
+    datum: "2026-08-26", zdroje: E_SBIRKA_152, ceka: null,
+  },
+  {
+    proc: "10.4 z 28. 8. — komory před vyhlášením, platnost od ledna po něm",
+    dukaz: "Zákon č. 270/2026 Sb., vyhlášen 14. srpna 2026, který zvyšuje rodičovský "
+      + "příspěvek na 400 000 Kč od 1. ledna 2027 pro děti narozené od tohoto data. "
+      + "Zákon prošel Sněmovnou (8. července 2026), Senátem (29. července 2026) "
+      + "a byl podepsán prezidentem Petrem Pavlem.",
+    datum: "2026-08-14", zdroje: UREDNI, ceka: null,
+  },
+  {
+    proc: "10.4 z 2. 10. — podpis ve stejný den jako vyhlášení ještě rozpor není",
+    dukaz: "Zákon č. 360/2025 Sb., kterým se mění zákon č. 117/1995 Sb., o státní "
+      + "sociální podpoře, vyhlášen 18. srpna 2026; prezident Petr Pavel podepsal "
+      + "novelu 18. srpna 2026",
+    datum: "2026-08-18", zdroje: UREDNI, ceka: null,
+  },
+  {
+    proc: "10.4 z 21. 8. (celý) — bez dne vyhlášení se kroky nemají s čím poměřit",
+    dukaz: "Zákon č. 233/2026 Sb., kterým se mění zákon č. 117/1995 Sb., o státní "
+      + "sociální podpoře, podepsaný prezidentem Petrem Pavlem dne 17. srpna 2026. "
+      + "Rodičovský příspěvek vzroste od 1. ledna 2027 na 400 000 Kč (z 350 000 Kč). "
+      + "Sněmovna schválila novelu 8. července 2026 (158:0), Senát 29. července 2026 (64:76).",
+    datum: "2026-08-17", zdroje: UREDNI, ceka: null,
+  },
+  /* Tyhle dva doklady v auditní stopě nejsou; jsou sestavené proti hotovému
+     pravidlu. Datum za „účinnou od“ není den hlasování a krok vlády po
+     vyhlášení je v pořádku — prováděcí nařízení se vydává až potom. */
+  {
+    proc: "sestavený: „Senát schválil novelu účinnou od…“ nese účinnost, ne hlasování",
+    dukaz: "Zákon č. 152/2026 Sb., vyhlášen 26. 8. 2026; Senát schválil novelu "
+      + "účinnou od 1. 1. 2027",
+    datum: "2026-08-26", zdroje: E_SBIRKA_152, ceka: null,
+  },
+  {
+    proc: "sestavený: krok vlády po vyhlášení rozpor není",
+    dukaz: "Zákon č. 152/2026 Sb., vyhlášen 26. 8. 2026; vláda 15. 9. 2026 vydala "
+      + "prováděcí nařízení",
+    datum: "2026-08-26", zdroje: E_SBIRKA_152, ceka: null,
   },
 ];
 

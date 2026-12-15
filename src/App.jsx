@@ -128,6 +128,10 @@ const T = {
       cs: "doklad cituje číslo předpisu, který podle e-Sbírky ve Sbírce zákonů neexistuje.",
       en: "the evidence cites an instrument number that, according to the e-Collection, does not exist in the Collection of Laws.",
     },
+    "kroky-po-vyhlaseni": {
+      cs: "doklad datuje hlasování komory nebo podpis prezidenta až po vyhlášení zákona, o který se opírá. Takové pořadí není možné, doklad tedy ten zákon nepopisuje.",
+      en: "the evidence dates a chamber vote or the president's signature after the promulgation of the law it rests on. That order is impossible, so the evidence does not describe that law.",
+    },
   },
   searchPlaceholder: { cs: "Hledat v bodech programu…", en: "Search the programme…" },
   filterAll: { cs: "Vše", en: "All" },

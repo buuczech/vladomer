@@ -10,7 +10,7 @@
 import { readFileSync } from "node:fs";
 import {
   predpisyZOdpovedi, nactiRejstrik, overZnacky, hlavniPredpis, opravDatumVyhlaseni, tabulkaRejstriku, popisProOverovatele,
-  druhPredpisu, nactiZneni,
+  druhPredpisu, nactiZneni, kodHlavnihoPredpisu,
 } from "../lib/sbirka.js";
 import { duvodDegradace } from "../lib/dukaz.js";
 
@@ -158,6 +158,45 @@ const stejne = (a, b) => JSON.stringify(a) === JSON.stringify(b);
     "předpis předchozí vlády srazí datum (s oficiálním datem z e-Sbírky to funguje vždy)");
   over(duvodDegradace("partial", fake, "2026-09-22", { ...z, zdroje: mf, rejstrik: predpisy }) === null,
     "„částečně“ s neexistujícím číslem stav nesráží (vypíše se jen v logu)");
+
+  /* Existující číslo, které se bodu netýká. 35/2026 Sb. ve fixtuře není (tu
+     čte i stránka Použité prompty), tak se sem přidává zvlášť — řádek je
+     opsaný z e-Sbírky 15. 12. 2026. Doklady jsou doslovné, z audit.json. */
+  const s35 = new Map(predpisy).set("35/2026", {
+    kod: "35/2026", druh: "zákon", vyhlaseno: "2026-03-17", url: "https://e-sbirka.gov.cz/sb/2026/35",
+    nazev: "Zákon, kterým se mění zákon č. 151/2025 Sb., o dávce státní sociální pomoci, ve znění zákona "
+      + "č. 360/2025 Sb., zákon č. 110/2006 Sb., o životním a existenčním minimu, ve znění pozdějších předpisů, "
+      + "a další související zákony",
+  });
+  const r = (rejstrik) => ({ ...z, zdroje: mf, rejstrik });
+  over(duvodDegradace("fulfilled",
+    "Zákon č. 35/2026 Sb., vyhlášen 17. 3. 2026; Senát schválil 29. 7. 2026; Sněmovna schválila 8. 7. 2026",
+    "2026-03-17", r(s35)) === "kroky-po-vyhlaseni",
+    "10.4 z 12. 12.: 35/2026 existuje, ale komory o něm hlasovaly až po jeho vyhlášení → kroky-po-vyhlaseni");
+  over(duvodDegradace("fulfilled", "Zákon č. 152/2026 Sb., vyhlášen 26. 8. 2026; podpis prezidenta 30. 8. 2026",
+    "2026-08-26", r(predpisy)) === "kroky-po-vyhlaseni",
+    "10.4 z 11. 12.: správný zákon, ale podpis prezidenta po úředním dni vyhlášení → kroky-po-vyhlaseni");
+  over(duvodDegradace("fulfilled", "Zákon č. 152/2026 Sb., vyhlášen 1. 9. 2026; podpis prezidenta 30. 8. 2026",
+    "2026-08-26", r(predpisy)) === "kroky-po-vyhlaseni",
+    "měří se ÚŘEDNÍM dnem vyhlášení (26. 8.), ne tím, který doklad uvádí sám");
+  over(duvodDegradace("fulfilled", "Zákon č. 35/2026 Sb., vyhlášen 17. 3. 2026", "2026-03-17", r(s35)) === null,
+    "10.4 z 27. 11.: cizí zákon bez vnitřního rozporu laťka nepozná (zadrží ho brána jako změnu předpisu)");
+  over(duvodDegradace("fulfilled",
+    "Nařízení vlády č. 16/2026 Sb., které schválila vláda 22. 1. 2026; valorizace účinná od 1. 4. 2026; "
+      + "Sněmovna 3. 3. 2026 projednala zprávu", "2026-02-10", r(predpisy)) === null,
+    "sestavený (doklad 14.1 ze 7. 8. + věta o Sněmovně): nařízení vlády komorami neprochází, rozpor to není");
+}
+
+// --- předpis, o který se záznam opírá (pro bránu přechodů) ---
+{
+  over(kodHlavnihoPredpisu({ evidence: "Zákon č. 152/2026 Sb., kterým se mění zákon č. 151/2025 Sb., vyhlášen 26. 8. 2026" }, predpisy) === "152/2026",
+    "hlavní předpis se čte z textu dokladu: novela, ne zákon, který mění");
+  over(kodHlavnihoPredpisu({ evidence: "Potravinový ombudsman jmenován 26.2.2026" }, predpisy) === null
+      && kodHlavnihoPredpisu({ evidence: "novela zákona č. 117/1995 Sb., schválená 8. 7. 2026" }, predpisy) === null,
+    "doklad bez předpisu z let rejstříku žádný hlavní předpis nemá");
+  over(kodHlavnihoPredpisu({ evidence: "x", sbirka: { overene: [predpisy.get("152/2026")] } }, null) === "152/2026"
+      && kodHlavnihoPredpisu({ evidence: "Zákon č. 152/2026 Sb." }, null) === null && kodHlavnihoPredpisu(null, predpisy) === null,
+    "bez rejstříku se bere, co si záznam nese z běhu; bez obojího null");
 }
 
 console.log(spadlo ? `\n${spadlo} selhání z ${kontrol} kontrol.` : `\nVšech ${kontrol} kontrol prošlo.`);

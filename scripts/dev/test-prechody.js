@@ -247,6 +247,79 @@ overStary("plný audit: přechod do splněno se starším dokladem jde k ověře
     navrh: { status: "fulfilled", evidenceDate: "2026-01-01", change: { cs: "x" } } },
   { akce: "overit", duvod: "zapadka", varovani: true });
 
+/* Doklad pod „splněno“. Bod 10.4 od 20. 11. do 12. 12. 2026: stav celou dobu
+   „splněno", doklad se čtyřikrát přepsal a dvakrát na cizí zákon. Brána to
+   pouštěla jako „stav-drzi", protože se dívala jen na stav. Značky předpisů
+   a „minulý záznam obstojí" počítá volající (evaluate.js); tady jsou tak, jak
+   vycházejí z doslovných dokladů v audit.json a z rejstříku e-Sbírky. */
+function overDoklad(proc, vstup, ceka) {
+  dalsichKontrol++;
+  const r = posudPrechod({ overovatProstredni: true, drzetStaryDoklad: true, ...vstup });
+  const potize = [];
+  if (r.akce !== ceka.akce) potize.push(`akce: čekáno ${ceka.akce}, vyšlo ${r.akce}`);
+  if (r.duvod !== ceka.duvod) potize.push(`důvod: čekáno ${ceka.duvod}, vyšlo ${r.duvod}`);
+  if (potize.length) spadlo++;
+  console.log(`${potize.length ? "CHYBA" : "ok  "} ${proc}`);
+  potize.forEach((t) => console.log(`      ${t}`));
+}
+const splneno = (evidence) => ({ status: "fulfilled", evidence, evidenceDate: "2026-08-26", change: { cs: "Beze změny." } });
+const Z152 = splneno("Zákon č. 152/2026 Sb., kterým se mění zákon č. 117/1995 Sb., o státní sociální podpoře, vyhlášen 26. 8. 2026");
+
+overDoklad("10.4 z 27. 11. (delta): splněno → splněno, ale 152/2026 vyměněn za 35/2026 → drží se",
+  { ...delta, minuly: Z152, minulyObstoji: true, predpisMinuly: "152/2026", predpisNavrhu: "35/2026",
+    navrh: { ...splneno("Zákon č. 35/2026 Sb., vyhlášen 17. 3. 2026"), evidenceDate: "2026-03-17" } },
+  { akce: "drzet", duvod: "zmena-predpisu" });
+overDoklad("totéž v plném auditu → drží se taky (audit hledá zmeškané události, ne jiný zákon)",
+  { plnyAudit: true, minuly: Z152, minulyObstoji: true, predpisMinuly: "152/2026", predpisNavrhu: "35/2026",
+    navrh: { ...splneno("Zákon č. 35/2026 Sb., vyhlášen 17. 3. 2026"), evidenceDate: "2026-03-17" } },
+  { akce: "drzet", duvod: "zmena-predpisu" });
+overDoklad("10.4 ze 4. 12.: stejný zákon jinými slovy → projde jako dosud",
+  { plnyAudit: true, minuly: Z152, minulyObstoji: true, predpisMinuly: "152/2026", predpisNavrhu: "152/2026",
+    navrh: splneno("Zákon č. 152/2026 Sb., vyhlášen 26. srpna 2026") },
+  { akce: "prijmout", duvod: "stav-drzi" });
+overDoklad("10.4 z 11. 12.: správný zákon, ale podpis po vyhlášení — zábrana srazila NOVÝ text → drží se minulý",
+  { ...delta, minuly: Z152, minulyObstoji: true, predpisMinuly: "152/2026", predpisNavrhu: "152/2026",
+    navrh: { status: "partial", evidenceMissing: "kroky-po-vyhlaseni", evidenceDate: "2026-08-26",
+      evidence: "Zákon č. 152/2026 Sb., vyhlášen 26. 8. 2026; podpis prezidenta 30. 8. 2026" } },
+  { akce: "drzet", duvod: "novy-doklad-neobstal" });
+overDoklad("10.4 z 12. 12.: cizí zákon a vyhlášení před hlasováním Sněmovny → drží se minulý",
+  { ...delta, minuly: Z152, minulyObstoji: true, predpisMinuly: "152/2026", predpisNavrhu: "35/2026",
+    navrh: { status: "partial", evidenceMissing: "kroky-po-vyhlaseni", evidenceDate: "2026-03-17",
+      evidence: "Zákon č. 35/2026 Sb., vyhlášen 17. 3. 2026; Senát schválil 29. 7. 2026; Sněmovna schválila 8. 7. 2026" } },
+  { akce: "drzet", duvod: "novy-doklad-neobstal" });
+overDoklad("minulý záznam laťkou neprojde ani sám (6.2, 14.4) → kódová zábrana projde jako dosud",
+  { plnyAudit: true, minuly: { status: "fulfilled" }, minulyObstoji: false,
+    navrh: { status: "in_progress", evidenceMissing: "not-through-process", change: { cs: "" } } },
+  { akce: "prijmout", duvod: "kodova-zabrana" });
+overDoklad("minulý záznam laťkou neprojde → výměna předpisu ho smí nahradit (web se opraví sám)",
+  { ...delta, minulyObstoji: false, predpisMinuly: "35/2026", predpisNavrhu: "152/2026",
+    minuly: splneno("Zákon č. 35/2026 Sb., vyhlášen 17. 3. 2026; Senát schválil 29. 7. 2026; Sněmovna schválila 8. 7. 2026"),
+    navrh: splneno("Zákon č. 152/2026 Sb., vyhlášen 26. 8. 2026") },
+  { akce: "prijmout", duvod: "stav-drzi" });
+overDoklad("17.4 z 16. 10.: nelegislativní „splněno“ nově přibralo nařízení 89/2026 → drží se",
+  { plnyAudit: true, minulyObstoji: true, predpisMinuly: null, predpisNavrhu: "89/2026",
+    minuly: splneno("Vláda fakticky zrušila samostatnou funkci ministra pro vědu"),
+    navrh: splneno("Vláda fakticky zrušila samostatnou funkci ministra pro vědu; nařízení vlády č. 89/2026 Sb.") },
+  { akce: "drzet", duvod: "zmena-predpisu" });
+overDoklad("17.4 z 30. 10.: doklad o předpis přišel, žádný nový nepřibyl → projde",
+  { ...delta, minulyObstoji: true, predpisMinuly: "89/2026", predpisNavrhu: null,
+    minuly: splneno("Vláda fakticky zrušila samostatnou funkci ministra pro vědu; nařízení vlády č. 89/2026 Sb."),
+    navrh: splneno("Vláda fakticky zrušila samostatnou funkci ministra pro vědu") },
+  { akce: "prijmout", duvod: "stav-drzi" });
+overDoklad("doložený odchod ze „splněno“ jde k ověření jako dosud",
+  { plnyAudit: true, minuly: Z152, minulyObstoji: true, predpisMinuly: "152/2026", predpisNavrhu: null,
+    navrh: { status: "broken", evidenceDate: "2026-12-01", change: { cs: "Sněmovna zvýšení zrušila." } } },
+  { akce: "overit", duvod: "zapadka" });
+overDoklad("na „porušeno“ se pravidlo schválně nevztahuje: sražené obvinění projde jako dosud",
+  { ...delta, minulyObstoji: true,
+    minuly: { status: "broken", evidence: "Usnesení vlády č. 11 ze dne 16. 12. 2025 (odmítnutí ETS2)", evidenceDate: "2025-12-16" },
+    navrh: { status: "declared", evidenceMissing: "broken-no-evidence", change: { cs: "Beze změny." } } },
+  { akce: "prijmout", duvod: "kodova-zabrana" });
+overDoklad("mimo západku se nic nemění: sražené „splněno“ u bodu, který byl „probíhá“, projde",
+  { ...delta, minuly: { status: "in_progress" }, minulyObstoji: false,
+    navrh: { status: "partial", evidenceMissing: "kroky-po-vyhlaseni", evidenceDate: "2026-08-26" } },
+  { akce: "prijmout", duvod: "kodova-zabrana" });
+
 /* Den vstupu do dosavadního stavu ze snímků historie. 17.3 po ruční opravě
    18. 9. 2026: snímek téhož dne nese zase „částečně", řada tedy začíná 14. 8. */
 {
