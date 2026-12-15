@@ -37102,6 +37102,28 @@
         "https://mpo.gov.cz/assets/cz/podnikani/digitalni-ekonomika/2025/10/Implementacni-plan-Digitalni-Cesko-2026.pdf"
       ],
       "model": "claude-haiku-4-5-20251001"
+    },
+    {
+      "id": "10.4",
+      "date": "2026-12-15",
+      "status": "fulfilled",
+      "evidence": "Zákon č. 152/2026 Sb., kterým se mění zákon č. 117/1995 Sb., o státní sociální podpoře, ze dne 29. července 2026, vyhlášen ve Sbírce zákonů 26. srpna 2026; zvyšuje rodičovský příspěvek na 400 000 Kč pro děti narozené od 1. ledna 2027",
+      "evidence_date": "2026-08-26",
+      "unverifiable": false,
+      "comment_cs": "Splněno. Zákon č. 152/2026 Sb. prošel celým legislativním procesem a vyšel ve Sbírce zákonů 26. srpna 2026. Rodičovský příspěvek vzroste na 400 000 Kč (u vícerčat na 800 000 Kč) pro děti narozené nebo převzaté do péče od 1. ledna 2027; stávajících příjemců se zvýšení netýká. Doklad opraven ručně 15. 12. 2026 podle e-Sbírky — týdenní běh ho dvakrát zaměnil za zákon č. 35/2026 Sb., který se rodičovského příspěvku netýká.",
+      "comment_en": "Fulfilled. Act No. 152/2026 Coll. completed the full legislative process and was published in the Collection of Laws on 26 August 2026. Parental allowance rises to CZK 400,000 (CZK 800,000 for multiple births) for children born or taken into care from 1 January 2027; current recipients are not affected. Evidence corrected by hand on 15 December 2026 from the e-Collection — the weekly run twice replaced it with Act No. 35/2026 Coll., which does not concern parental allowance.",
+      "change_cs": "Ruční oprava dokladu: slib plní zákon č. 152/2026 Sb., ne č. 35/2026 Sb., který uvedl běh z 12. 12. 2026.",
+      "change_en": "Manual correction of the evidence: the promise is fulfilled by Act No. 152/2026 Coll., not by No. 35/2026 Coll., which the run of 12 December 2026 cited.",
+      "sources": [
+        "https://e-sbirka.gov.cz/sb/2026/152"
+      ],
+      "model": "ruční oprava",
+      "oprava": {
+        "puvodni_zaznam": "2026-12-12",
+        "puvodni_status": "fulfilled",
+        "duvod": "Stav „splněno“ je správně, doklad ne. Běhy z 27. 11. a 12. 12. 2026 opřely splnění o zákon č. 35/2026 Sb. (novela zákona o dávce státní sociální pomoci, vyhlášena 17. 3. 2026), ve kterém rodičovský příspěvek není, a běh z 11. 12. uvedl podpis prezidenta až po vyhlášení. Zvýšení na 400 000 Kč je v čl. I zákona č. 152/2026 Sb., vyhlášeného 26. 8. 2026; znění ověřeno v e-Sbírce. Vrací se doklad z ruční opravy ze 14. 10. 2026.",
+        "rucni_doklad": true
+      }
     }
   ]
 }
