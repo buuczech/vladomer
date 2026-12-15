@@ -27,6 +27,10 @@ on:
   schedule:
     - cron: "47 7,19 * * *"           # a dvakrát denně pro jistotu (UTC)
   workflow_dispatch:
+    inputs:
+      hlidka_hodin:
+        description: "Hlídka: jak daleko dopředu se dívat, v hodinách (běžně 48)"
+        default: "48"
 
 permissions:
   contents: write           # commit přepočítaného příspěvku
@@ -111,8 +115,12 @@ jobs:
       # Hlídka běží, i když kroky výš selžou — právě tehdy je potřeba nejvíc.
       - name: Hlídka
         if: always()
+        env:
+          # Vyplněné jen při ručním spuštění. Přes proměnnou, ne vložením do skriptu.
+          HODIN: ${{ inputs.hlidka_hodin }}
         run: |
-          node scripts/instagram/prepocet.js --rezim hlidka --hodin 48 --json > "$RUNNER_TEMP/hlidka.json"
+          [[ "$HODIN" =~ ^[0-9]+$ ]] || HODIN=48
+          node scripts/instagram/prepocet.js --rezim hlidka --hodin "$HODIN" --json > "$RUNNER_TEMP/hlidka.json"
           cat "$RUNNER_TEMP/hlidka.json"
           gh label create ig-hlidka --color B60205 --description "Naplánovaný příspěvek, který vyjde se starými údaji" 2>/dev/null || true
 
@@ -143,15 +151,7 @@ jobs:
             if grep -qxF "$titul" "$RUNNER_TEMP/tituly.txt"; then
               echo "$soubor: issue už existuje."; continue
             fi
-            {
-              echo "@$MAJITEL — příspěvek \`$soubor\` vyjde za $(jq -r .zaHodin <<<"$p") h a není v pořádku."
-              echo
-              echo "Stav: **$(jq -r .stav <<<"$p")**"
-              echo
-              jq -r '.duvody[] | "- " + .' <<<"$p"
-              echo
-              echo "Když se do vydání nic nezmění, vyjde verze, která je teď v \`main\`."
-              echo "Zrušit nebo odložit vydání jde smazáním nebo změnou \`publikovat_v\` v zadání."
-            } > "$RUNNER_TEMP/telo.md"
+            # Co majiteli napsat (co se stane samo a co může udělat), skládá prepocet.js.
+            jq -r .issue.telo <<<"$p" > "$RUNNER_TEMP/telo.md"
             gh issue create --title "$titul" --label ig-hlidka --body-file "$RUNNER_TEMP/telo.md"
           done

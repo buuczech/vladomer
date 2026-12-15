@@ -124,10 +124,9 @@ jobs:
           fi
           for f in $SOUBORY; do
             z=$(basename "$f" .json)
-            node scripts/instagram/reel.js --zadani "$f" $VOLBY 2>&1 | tee -a "$RUNNER_TEMP/sestaveni.log"
-            # Náhled do komentáře: snímek každých pět vteřin vedle sebe.
-            ffmpeg -nostdin -loglevel error -y -i "ig-archive/reels/$z.mp4" \
-              -vf "fps=1/5,scale=270:-1,tile=6x1" -frames:v 1 "ig-archive/reels/$z.nahled.jpg"
+            # --nahled: přehled do komentáře, jeden snímek z každé scény. Skládá ho
+            # reel.js, protože jen on ví, kdy která scéna začíná.
+            node scripts/instagram/reel.js --zadani "$f" --nahled $VOLBY 2>&1 | tee -a "$RUNNER_TEMP/sestaveni.log"
           done
 
       # Vykreslené soubory patří do větve návrhu: po sloučení pak v main leží

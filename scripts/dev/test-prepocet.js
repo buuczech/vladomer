@@ -20,6 +20,7 @@
 import { readFileSync } from "node:fs";
 import {
   stavDat, hodnota, zarad, posunDatum, posud, rozloz, texty, mapujTexty, zkontrolujTvrzeni,
+  issueHlidky, titulHlidky,
 } from "../lib/tvrzeni.js";
 
 const FIX = JSON.parse(readFileSync(new URL("./fixtury/prepocet.json", import.meta.url), "utf8"));
@@ -224,6 +225,33 @@ vadna("totéž dvakrát", { stav_k: "2026-12-12", tvrzeni: [{ pocet: "fulfilled"
 vadna("chybí den dat", { tvrzeni: [{ pocet: "fulfilled", je: 10 }] }, "„stav_k“ musí být");
 vadna("den dat bez tvrzení", { stav_k: "2026-12-12" }, "chybí „tvrzeni“");
 vadna("překlep v názvu pole", { stav_k: "2026-12-12", tvrzeni: [{ pocet: "fulfilled", je: 10, volné: true }] }, "neznámé pole");
+
+/* --- hlídka: co se napíše majiteli --------------------------------------- */
+
+{
+  const p = {
+    soubor: "2026-12-15-reel-rok-vlady.json", stav: "zmena-vyznamu", stav_k: "2026-12-12",
+    duvody: ["splněno: zadání říká 10, data 11"], publikovat_v: "2026-12-16T18:00:00+01:00", zaHodin: 26.4,
+  };
+  const i = issueHlidky(p, { majitel: "nekdo", repo: "nekdo/vladomer" });
+  // Workflow issue zavírá podle titulu; tvar se nesmí rozejít.
+  over("titul issue má tvar, který workflow čte zpátky", i.titul, "Instagram: 2026-12-15-reel-rok-vlady.json čeká na přepočet");
+  over("titul issue jde odjinud složit stejně", titulHlidky(p.soubor), i.titul);
+  over("issue osloví majitele a řekne kdy, v pražském čase",
+    i.telo.startsWith("@nekdo — příspěvek `2026-12-15-reel-rok-vlady.json` má vyjít 16. 12. 2026 v 18:00 (za 26 h)"), true);
+  over("issue řekne, co vyjde, když se neudělá nic", i.telo.includes("s údaji ke dni 12. 12. 2026"), true);
+  over("změnu významu umí přepsat cloudová úloha", i.telo.includes("claude.ai/code/routines"), true);
+  over("issue vede rovnou na úpravu zadání",
+    i.telo.includes("https://github.com/nekdo/vladomer/edit/main/ig-posts/2026-12-15-reel-rok-vlady.json"), true);
+  over("issue vypíše důvody", i.telo.includes("- splněno: zadání říká 10, data 11"), true);
+
+  // Posun data dělá GitHub sám; když selhal, cloudová úloha nepomůže a issue to nesmí slibovat.
+  const d = issueHlidky({ ...p, stav: "jen-datum", duvody: [] }, { majitel: "nekdo", repo: "nekdo/vladomer" });
+  over("u neposunutého data issue neposílá na cloudovou úlohu", d.telo.includes("claude.ai/code/routines"), false);
+  // Letní čas a vzdálený termín.
+  const l = issueHlidky({ ...p, publikovat_v: "2027-07-05T18:00:00+02:00", zaHodin: 4850 });
+  over("letní čas a dny místo hodin", l.telo.startsWith("Příspěvek `2026-12-15-reel-rok-vlady.json` má vyjít 5. 7. 2027 v 18:00 (za 202 dní)"), true);
+}
 
 console.log(spadlo ? `\n${spadlo} selhání z ${celkem}.` : `\nVšech ${celkem} kontrol prošlo.`);
 process.exitCode = spadlo ? 1 : 0;

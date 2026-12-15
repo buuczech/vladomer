@@ -504,3 +504,70 @@ export function posud(pred, po, stav) {
 
   return { mechanicka: duvody.length === 0, duvody };
 }
+
+/* --- hlídka: co napsat majiteli ------------------------------------------ */
+
+/* Issue, které hlídka zakládá, čte majitel na telefonu, z notifikace a bez
+   kontextu. Musí proto samo říct, co se stane, když neudělá nic, a co udělat
+   může. První verze oznámila jen stav a nechala ho hádat. Text vzniká tady,
+   ne ve workflow, aby šel zkoušet (test-prepocet.js).
+
+   Tvar titulu čte workflow zpátky, když issue zavírá — měnit jen na obou
+   místech (instagram-prepocet.yml, krok Hlídka). */
+export const titulHlidky = (soubor) => `Instagram: ${soubor} čeká na přepočet`;
+
+/* Jméno cloudové úlohy, jak ho majitel vidí v seznamu na claude.ai. Odkaz vede
+   na seznam, ne na úlohu: repozitář je veřejný a její id do něj nepatří. */
+const ULOHA_PREPOCTU = "Vládoměr: přepočet naplánovaných příspěvků";
+const SEZNAM_ULOH = "https://claude.ai/code/routines";
+
+const CO_NESEDI = {
+  "jen-datum": "zestárlo jen datum „stav k“ a samo se neposunulo",
+  "volna-cisla": "pohnula se čísla, která příspěvek uvádí jen na okraj",
+  "zmena-vyznamu": "změnilo se číslo nebo stav, na kterém příspěvek stojí",
+  "bez-tvrzeni": "zadání neříká, která čísla hlídat, takže ho program neumí ověřit",
+  "rucni-kontrola": "zadání si žádá ruční kontrolu",
+  "vadne-zadani": "zadání je vadné",
+};
+/* Tohle umí přepsat cloudová úloha. Zbytek ne: posun data dělá GitHub sám
+   a když se mu nepovedl, nepovede se ani jí. */
+const PREPISE_ULOHA = new Set(["volna-cisla", "zmena-vyznamu"]);
+
+function kdyVyjde(iso) {
+  const kdy = new Date(iso);
+  if (Number.isNaN(kdy.getTime())) return null;
+  const c = Object.fromEntries(new Intl.DateTimeFormat("cs-CZ", {
+    timeZone: "Europe/Prague", day: "numeric", month: "numeric", year: "numeric",
+    hour: "2-digit", minute: "2-digit", hourCycle: "h23",
+  }).formatToParts(kdy).map((x) => [x.type, x.value]));
+  return `${c.day}. ${c.month}. ${c.year} v ${c.hour}:${c.minute}`;
+}
+
+const zaJakDlouho = (h) => (h >= 72 ? `za ${Math.round(h / 24)} dní` : `za ${Math.round(h)} h`);
+
+/**
+ * Titul a tělo issue pro jeden příspěvek, který hlídka hlásí.
+ * `p` je položka z přehledu (soubor, stav, duvody, publikovat_v, zaHodin, stav_k).
+ */
+export function issueHlidky(p, { majitel = "", repo = "" } = {}) {
+  const kdy = p.publikovat_v ? kdyVyjde(p.publikovat_v) : null;
+  const cas = kdy ? `má vyjít ${kdy} (${zaJakDlouho(p.zaHodin ?? 0)})` : "má brzy vyjít";
+  const r = [];
+  r.push(`${majitel ? `@${majitel} — příspěvek` : "Příspěvek"} \`${p.soubor}\` ${cas} a není v pořádku.`, "");
+  r.push(`**Co nesedí:** ${CO_NESEDI[p.stav] ?? p.stav}`, "");
+  for (const d of p.duvody ?? []) r.push(`- ${d}`);
+  if ((p.duvody ?? []).length) r.push("");
+
+  r.push("**Co s tím — stačí jedna z možností:**", "");
+  r.push("1. **Nechat být.** Vyjde verze, která je teď v `main`"
+    + (p.stav_k ? `, s údaji ke dni ${datumCS(p.stav_k)}. Je datovaná, takže pravdivá; jen není čerstvá.` : "."));
+  r.push(PREPISE_ULOHA.has(p.stav)
+    ? `2. **Nechat přepočítat.** Na [claude.ai/code/routines](${SEZNAM_ULOH}) spusť úlohu „${ULOHA_PREPOCTU}“ (Run now). `
+      + "Do několika minut přijde pull request s náhledem; sloučením (Merge) ho schválíš."
+    : "2. **Nechat opravit.** Tohle cloudová úloha sama nespraví. Napiš Claudovi do session Vládoměru — stačí poslat odkaz na tohle issue.");
+  r.push("3. **Odložit vydání.** "
+    + (repo ? `[Otevři zadání](https://github.com/${repo}/edit/main/ig-posts/${p.soubor})` : `Otevři \`ig-posts/${p.soubor}\``)
+    + " a posuň čas v řádku `publikovat_v`. Do nového času se to stihne opravit v klidu.");
+  r.push("", "Tohle issue se zavře samo, jakmile příspěvek sedí, nebo vyjde.");
+  return { titul: titulHlidky(p.soubor), telo: r.join("\n") + "\n" };
+}

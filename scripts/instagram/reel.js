@@ -5,6 +5,7 @@
  *   … --bez-publikace                                                   zkouška
  *   node scripts/instagram/reel.js --zadani … --rezim rozvrzeni         změří sazbu, nic nezapíše
  *   … --jen-schvaleny-hlas                                              nic nového nenamluví
+ *   … --nahled                                                          uloží vedle videa přehled scén
  *
  * Reel není animace po snímcích. Každá scéna je jedna obrazovka 1080×1920
  * vykreslená Chromem; pohyb (pomalé najetí, prolínání) dělá ffmpeg. Vypadá to
@@ -80,6 +81,7 @@ const BEZ_PUBLIKACE = process.argv.includes("--bez-publikace");
 /* Přepočet bez schválení: mluvit smí jen nahrávkami, které už k reelu patří.
    Nová věta znamená nové podání, a to má někdo slyšet dřív, než půjde ven. */
 const JEN_SCHVALENY_HLAS = process.argv.includes("--jen-schvaleny-hlas");
+const NAHLED = process.argv.includes("--nahled");
 
 const esc = (s) => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;")
   .replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -346,6 +348,38 @@ function ulozHlasy(hlasDir, namluveno) {
   for (const n of pouzite) writeFileSync(join(hlasDir, `${n.otisk}.mp3`), readFileSync(n.soubor));
 }
 
+/* Přehled scén ke schvalování: jeden snímek z každé scény, vedle sebe. Bere se
+   z HOTOVÉHO videa, ne ze snímků scén, ať je vidět i to, co udělalo najetí.
+
+   Dřív ho skládal workflow sám, snímkem každých pět vteřin do šesti políček.
+   Krátký reel pak měl jedno políčko a zbytek černý, reel nad půl minuty se
+   nevešel a snímek často padl do prolínání dvou scén. Časy scén zná jen tenhle
+   skript — délku scény určuje komentář, ne „trvani“ v zadání —, proto náhled
+   vzniká tady. Snímek je ze středu úseku, kdy je scéna na obrazovce sama. */
+const NAHLED_SIRKA = 270;
+const NAHLED_SLOUPCU = 6;
+
+function stredyScen(zacatky, delky) {
+  const posledni = delky.length - 1;
+  return delky.map((d, i) => {
+    const od = zacatky[i] + (i > 0 ? PROLNUTI : 0);
+    const po = zacatky[i] + d - (i < posledni ? PROLNUTI : 0);
+    return po > od ? (od + po) / 2 : zacatky[i] + d / 2;
+  });
+}
+
+function ulozNahled(video, stredy, cil) {
+  const radku = Math.ceil(stredy.length / NAHLED_SLOUPCU);
+  const sloupcu = Math.ceil(stredy.length / radku);
+  const vstupy = stredy.flatMap((t) => ["-ss", t.toFixed(3), "-i", video]);
+  const filtr = stredy.map((_, i) => `[${i}:v]trim=end_frame=1,setpts=PTS-STARTPTS[n${i}]`).join(";")
+    + ";" + stredy.map((_, i) => `[n${i}]`).join("")
+    + `concat=n=${stredy.length}:v=1:a=0,scale=${NAHLED_SIRKA}:-2,tile=${sloupcu}x${radku}[v]`;
+  ff(["-nostdin", "-loglevel", "error", "-y", ...vstupy,
+    "-filter_complex", filtr, "-map", "[v]", "-frames:v", "1", "-q:v", "3", cil], 120000);
+  return { sloupcu, radku };
+}
+
 /** Ověří, co vzniklo — ať se vada pozná tady, ne až na Instagramu. */
 function zkontrolujVideo(cesta, ocekavanaDelka) {
   // Obojí v jednom -show_entries: druhý přepínač by ten první v některých
@@ -464,6 +498,10 @@ async function build() {
     const zvuk = `${hudbaPopis}, ${namluveno.filter(Boolean).length}× komentář`;
     console.log(`\nVideo: ig-archive/reels/${zaklad}.mp4 (${mb} MB, ${delka} s, `
       + `${REEL_SIRKA}×${REEL_VYSKA}, H.264 + AAC — ${zvuk})`);
+    if (NAHLED) {
+      const m = ulozNahled(cil, stredyScen(zacatky, delky), join(ARCHIV, `${zaklad}.nahled.jpg`));
+      console.log(`Náhled: ig-archive/reels/${zaklad}.nahled.jpg (${delky.length} scén, ${m.sloupcu}×${m.radku})`);
+    }
   } finally { rmSync(dir, { recursive: true, force: true }); }
 
   writeFileSync(join(ARCHIV, `${zaklad}.txt`), z.popisek, "utf8");

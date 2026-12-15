@@ -27,7 +27,7 @@ import { execFileSync } from "node:child_process";
 import { tmpdir } from "node:os";
 import { join, basename, relative } from "node:path";
 import { fileURLToPath } from "node:url";
-import { stavDat, zarad, posunDatum, posud, popis, texty, rozloz } from "../lib/tvrzeni.js";
+import { stavDat, zarad, posunDatum, posud, popis, texty, rozloz, issueHlidky } from "../lib/tvrzeni.js";
 import { zkontroluj } from "../lib/zadani.js";
 
 const KOREN = fileURLToPath(new URL("../../", import.meta.url));
@@ -503,8 +503,10 @@ function hlidka() {
   const hodin = Number(arg("hodin", "48"));
   const polozky = cekajici()
     .filter((c) => c.zaHodin <= hodin)
-    .map(({ cesta, z, zaHodin }) => prehled(cesta, z, zaHodin, s))
-    .filter((p) => p.stav !== "v-poradku");
+    .map(({ cesta, z, zaHodin }) => ({ ...prehled(cesta, z, zaHodin, s), stav_k: z.stav_k ?? null }))
+    .filter((p) => p.stav !== "v-poradku")
+    // Co majiteli napsat, skládá knihovna; workflow už jen issue založí.
+    .map((p) => ({ ...p, issue: issueHlidky(p, { majitel: process.env.MAJITEL, repo: process.env.GITHUB_REPOSITORY }) }));
   vypis(polozky, s, `Do ${hodin} h nevychází nic, co by nebylo v pořádku.`);
   vystup({ pocet: polozky.length });
 }
