@@ -10,7 +10,7 @@
  * musí dát přepočítat i data, která už jsou na webu. Dvě kopie pravidla by se
  * rozešly a nikdo by si toho nevšiml.
  */
-import { overZnacky } from "./sbirka.js";
+import { overZnacky, hlavniPredpis } from "./sbirka.js";
 
 const MESICE = ["ledna", "února", "března", "dubna", "května", "června",
   "července", "srpna", "září", "října", "listopadu", "prosince"];
@@ -41,10 +41,10 @@ export function dataUcinnosti(dukaz) {
   return out;
 }
 
-/** Všechna data v textu, oba zápisy. Bez ohledu na to, co znamenají. */
-export function vsechnaData(text) {
+/* Každé datum v textu i s místem, kde stojí, v pořadí, jak jdou za sebou. */
+function datySPolohou(text) {
   const t = String(text);
-  const out = new Set();
+  const out = [];
   const vzory = [
     /(\d{1,2})\s*\.\s*(\d{1,2})\s*\.\s*(\d{4})/gu,
     /(\d{1,2})\s*\.\s*(\p{L}+)\s+(\d{4})/gu,
@@ -54,10 +54,90 @@ export function vsechnaData(text) {
       const den = Number(m[1]);
       const mesic = /^\d+$/.test(m[2]) ? Number(m[2]) : MESICE.indexOf(m[2].toLowerCase()) + 1;
       if (!mesic || mesic > 12 || den > 31) continue;
-      out.add(`${m[3]}-${String(mesic).padStart(2, "0")}-${String(den).padStart(2, "0")}`);
+      out.push({
+        iso: `${m[3]}-${String(mesic).padStart(2, "0")}-${String(den).padStart(2, "0")}`,
+        od: m.index, po: m.index + m[0].length,
+      });
     }
   }
-  return out;
+  return out.sort((a, b) => a.od - b.od);
+}
+
+/** Všechna data v textu, oba zápisy. Bez ohledu na to, co znamenají. */
+export function vsechnaData(text) {
+  return new Set(datySPolohou(text).map((d) => d.iso));
+}
+
+/* Co datum v dokladu znamená, se pozná podle posledního z těchto slov v úseku
+ * mezi předchozím datem a jím. Zajímají nás tři druhy: vyhlášení, jednání
+ * komory a podpis prezidenta. Čtvrtý („dál“) je tu jen proto, aby je přebil:
+ * „Senát schválil novelu účinnou od 1. 1. 2027“ nese datum účinnosti, ne datum
+ * hlasování, a kdyby se četlo jako hlasování, vyšlo by po vyhlášení.
+ */
+const DRUHY_DATA = [
+  ["vyhlaseni", /vyhlášen\p{L}*/giu],
+  ["komora", /Sněmovn\p{L}*|Senát\p{L}*/giu],
+  ["podpis", /podpis\p{L}*|podeps\p{L}*/giu],
+  ["dal", /účinn\p{L}*|nabyt\p{L}*|nabyl\p{L}*|nabýv\p{L}*|plat\p{L}*/giu],
+];
+/* Mezi slovem a datem smí stát jen pár slov téže věty („podepsaný prezidentem
+   Petrem Pavlem dne“). Čárka, středník nebo spojka znamenají novou větu
+   a datum už patří jí; předložka „od/do/k/po“ těsně před datem znamená lhůtu
+   nebo účinnost, ne den, kdy se krok stal. */
+const NOVA_VETA = /[,;]|\s(?:a|i|ale|nebo|přičemž)\s/u;
+const LHUTA = /(?<!\p{L})(?:od|ode|do|k|ke|po)\s+(?:dne\s+)?$/iu;
+const NEJDELSI_MEZERA = 60;
+
+/**
+ * Kroky, které doklad sám datuje AŽ PO vyhlášení předpisu, o který se opírá.
+ *
+ * Zákon se vyhlašuje poslední: nejdřív ho schválí Sněmovna, pak ho projedná
+ * Senát, pak ho podepíše prezident a teprve potom vyjde ve Sbírce (čl. 50–52
+ * Ústavy). Doklad, který datuje hlasování komory nebo podpis prezidenta po
+ * vyhlášení, tedy popisuje něco, co se stát nemohlo — a v praxi to znamená
+ * jedno ze dvou: model přiřadil ke skutečnému legislativnímu procesu číslo
+ * JINÉHO předpisu, nebo si některé datum domyslel. Bod 10.4 udělal 11.–12. 12.
+ * 2026 obojí dva dny po sobě: „Zákon č. 152/2026 Sb., vyhlášen 26. 8. 2026;
+ * podpis prezidenta 30. 8. 2026“ a „Zákon č. 35/2026 Sb., vyhlášen 17. 3. 2026;
+ * Senát schválil 29. 7. 2026; Sněmovna schválila 8. 7. 2026“. Obě čísla ve
+ * Sbírce existují, takže kontrola existence mlčela; 35/2026 je ale novela
+ * zákona o dávce státní sociální pomoci a rodičovský příspěvek v ní není.
+ *
+ * Proti čemu se měří: proti úřednímu datu vyhlášení z e-Sbírky, když ho
+ * volající zná, jinak proti dni, který doklad sám uvádí za slovem „vyhlášen“
+ * (při více takových proti nejpozdějšímu). Obojí je ta mírnější volba — pravidlo
+ * se má ozvat jen tam, kde rozpor nejde vyložit jinak.
+ *
+ * Co schválně nechytá: datum, u kterého nestojí Sněmovna, Senát ani podpis
+ * („vláda 15. 9. 2026 vydala prováděcí nařízení“ po vyhlášení být může),
+ * a krok psaný až ZA datem („17. 8. 2026 podepsal prezident“). Druhé je
+ * mezera, ne záměr: čte se jen pořadí slovo → datum, které model píše.
+ *
+ * @param vyhlaseno  úřední datum vyhlášení (RRRR-MM-DD), nebo null
+ * @returns [{ krok, datum, vyhlaseno }] — prázdné pole = žádný rozpor
+ */
+export function krokyPoVyhlaseni(dukaz, vyhlaseno = null) {
+  const t = String(dukaz || "");
+  const kroky = [], vyhlaseni = [];
+  let predchozi = 0;
+  for (const d of datySPolohou(t)) {
+    const usek = t.slice(predchozi, d.od);
+    predchozi = d.po;
+    let posledni = null;
+    for (const [druh, re] of DRUHY_DATA) {
+      for (const m of usek.matchAll(re)) {
+        if (!posledni || m.index > posledni.od) posledni = { druh, slovo: m[0], od: m.index, po: m.index + m[0].length };
+      }
+    }
+    if (!posledni || posledni.druh === "dal") continue;
+    const mezera = usek.slice(posledni.po);
+    if (mezera.length > NEJDELSI_MEZERA || NOVA_VETA.test(mezera) || LHUTA.test(mezera)) continue;
+    if (posledni.druh === "vyhlaseni") vyhlaseni.push(d.iso);
+    else kroky.push({ krok: posledni.slovo, datum: d.iso });
+  }
+  const v = vyhlaseno || vyhlaseni.sort().at(-1) || null;
+  if (!v) return [];
+  return kroky.filter((k) => k.datum > v).map((k) => ({ ...k, vyhlaseno: v }));
 }
 
 /* Chytá záměnu data účinnosti za datum činu: „č. 270/2025 Sb., účinný od
@@ -215,7 +295,13 @@ export const CIL_DEGRADACE = {
   "broken-no-evidence": "declared",
   "sbirka-bez-uredniho-zdroje": "partial",
   "neexistujici-predpis": "partial",
+  "kroky-po-vyhlaseni": "partial",
 };
+
+/* Jen zákon prochází komorami a podpisem. Nařízení vlády ani vyhláška ne, takže
+   hlasování zmíněné u nich patří k jinému předpisu a nedá se s jejich
+   vyhlášením poměřovat. */
+const PROCHAZI_KOMORAMI = new Set(["zákon", "ústavní zákon"]);
 
 /**
  * Vrátí důvod, proč stav neobstál, nebo null. Kam se stav posune, říká
@@ -268,13 +354,28 @@ export function duvodDegradace(stav, dukaz, datum, { minDelkaDokladu, nastup, la
      samo o sobě, takže pak už není potřeba odkaz na pramen mezi zdroji.
      Jestli se předpis slibu TÝKÁ, kód nepozná — to čte ověřovatel s oficiálním
      názvem v ruce. Data už venku se kontrolují bez rejstříku jako dřív. */
+  /* „Existuje“ ale ještě neznamená „je to ten pravý“. Bod 10.4 dostal 27. 11.
+     a 12. 12. 2026 doklad na zákoně č. 35/2026 Sb. — skutečném, jen o dávce
+     státní sociální pomoci — a tahle větev ho pustila, protože se ptala jen na
+     existenci. Téma předpisu kód neposoudí, vlastní rozpor dokladu ano: když
+     doklad datuje hlasování komory nebo podpis prezidenta až po vyhlášení
+     zákona, o který se opírá, nepopisuje ten zákon (krokyPoVyhlaseni výš).
+     S rejstříkem se měří úředním datem vyhlášení, bez něj dnem, který doklad
+     uvádí sám — proto pravidlo dosáhne i na data, která už jsou venku. */
   if (rejstrik) {
     const { overene, neexistujici } = overZnacky(dukaz, rejstrik);
     if (neexistujici.length) return "neexistujici-predpis";
-    if (overene.length) return null;
+    if (overene.length) {
+      const hlavni = hlavniPredpis(overene);
+      if (PROCHAZI_KOMORAMI.has(hlavni.druh) && krokyPoVyhlaseni(dukaz, hlavni.vyhlaseno).length) {
+        return "kroky-po-vyhlaseni";
+      }
+      return null;
+    }
   }
   if (zdroje && tvrdiSbirku(dukaz, datum) && !maPramenSbirky(zdroje, PRAMENY_SBIRKY)) {
     return "sbirka-bez-uredniho-zdroje";
   }
+  if (krokyPoVyhlaseni(dukaz).length) return "kroky-po-vyhlaseni";
   return null;
 }
