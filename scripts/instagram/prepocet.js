@@ -470,7 +470,10 @@ function prijem() {
     } catch { /* vadné zadání posoudí až režim navrh */ }
   }
   const zaklady = zmenena.map((c) => basename(c, ".json"));
-  const titul = `Instagram: ${zaklady.length === 1 ? zaklady[0] : `${zaklady.length} příspěvky`} — přepočet na data k ${s.den}`;
+  // Nové zadání není přepočet; ať je to z oznámení v telefonu poznat hned.
+  const jenNove = zmenena.every((c) => gitNeboNic("cat-file", "-e", `${zaklad}:${c}`) === null);
+  const ceho = zaklady.length === 1 ? zaklady[0] : `${zaklady.length} příspěvky`;
+  const titul = jenNove ? `Instagram: nový příspěvek ${ceho}` : `Instagram: ${ceho} — přepočet na data k ${s.den}`;
   console.log(ceka
     ? `Nadbytečné: totéž už čeká v pull requestu #${ceka} a na dnešních datech to platí.`
     : `Otevřít pull request „${titul}“${nahradit.length ? `; nahradí #${nahradit.join(", #")}` : ""}.`);
