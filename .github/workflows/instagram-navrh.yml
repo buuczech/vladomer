@@ -12,27 +12,30 @@ name: Instagram — návrh ke schválení
 #      v datech, a sazba zůstala stejná), nebo označí majitele. Schválení je
 #      sloučení pull requestu — jde to z mobilní aplikace GitHubu.
 #
-# BEZPEČNOST. Běží přes pull_request_target, tedy s kódem z main, s tajemstvími
-# a s právem zápisu. Proto platí tři věci a žádná se nesmí rozvolnit:
+# Spouští se jen přes workflow_dispatch, a to z instagram-navrh-otevri.yml po
+# každém pushi do větve návrhu. Spouštěč pull_request_target tu být nemůže:
+# GitHub ho na veřejných repozitářích ve výchozím nastavení blokuje a běh pak
+# skončí jako „startup failure“ bez jediného jobu a bez logu (15. 12. 2026;
+# důvod je vidět jen v anotaci na stránce běhu). Takhle je to i těsnější —
+# push do větve tohoto repozitáře z forku udělat nejde, takže cizí pull request
+# nespustí vůbec nic.
+#
+# BEZPEČNOST. Běží z main, s tajemstvím a s právem zápisu. Proto platí tři
+# věci a žádná se nesmí rozvolnit:
 #   - Z návrhu se čtou jen soubory ig-posts/*.json, a to jako data. Žádný kód
 #     z větve návrhu se nespouští a větev se nikdy necheckoutuje do místa,
 #     odkud se něco pouští. Návrh, který mění cokoli jiného, se neposuzuje.
-#   - Návrhy z forků se přeskakují úplně (podmínka u jobu). Repozitář je veřejný.
+#   - Návrhy z forků se přeskakují (krok „Načíst návrh“).
 #   - Slučuje se jen commit, který tenhle běh sám viděl (--match-head-commit).
 #
 # Slučovat sám smí, jen když je v nastavení repozitáře proměnná
 # IG_BEZ_SCHVALENI = 1. Bez ní mechanický přepočet jen označí a nechá na tobě.
 
 on:
-  pull_request_target:
-    types: [opened, synchronize, reopened]
-    branches: [main]
-    paths:
-      - "ig-posts/**"
   workflow_dispatch:
     inputs:
       cislo:
-        description: "číslo pull requestu, který se má posoudit znovu"
+        description: "číslo pull requestu, který se má posoudit"
         required: true
         type: string
 
@@ -41,12 +44,11 @@ permissions:
   pull-requests: write      # komentář, žádost o schválení, sloučení
 
 concurrency:
-  group: instagram-navrh-${{ github.event.pull_request.number || inputs.cislo }}
+  group: instagram-navrh-${{ inputs.cislo }}
   cancel-in-progress: true
 
 jobs:
   navrh:
-    if: github.event_name == 'workflow_dispatch' || github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
     # Výslovně bash: jen tak platí pipefail a chyba před „| tee“ neprojde potichu.
     defaults:
@@ -55,12 +57,11 @@ jobs:
     env:
       GH_TOKEN: ${{ github.token }}
       BEZ_SCHVALENI: ${{ vars.IG_BEZ_SCHVALENI }}
-      CISLO: ${{ github.event.pull_request.number || inputs.cislo }}
+      CISLO: ${{ inputs.cislo }}
       MAJITEL: ${{ github.repository_owner }}
       REPO: ${{ github.repository }}
     steps:
-      # Vždycky main. Výchozí ref u pull_request_target je také základ, ale
-      # tady to má být vidět na první pohled.
+      # Vždycky main, ať se běh spustí odkudkoli.
       - uses: actions/checkout@v4
         with:
           ref: main

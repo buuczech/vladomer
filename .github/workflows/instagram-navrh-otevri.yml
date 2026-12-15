@@ -10,10 +10,15 @@ name: Instagram — otevřít návrh
 #     otevřených pull requestů (prepocet.js --rezim prijem): totéž už čeká →
 #     větev se zahodí; čekající návrh zestárl → nový ho nahradí.
 #
-# Pull request otevřený tokenem workflow nespouští další workflow, proto se
-# posouzení pouští výslovně — a z main, takže o sloučení vždycky rozhoduje kód
-# z main, ne z větve návrhu. Když pull request otevře člověk nebo agent sám,
-# spustí se posouzení samo a tenhle běh nic nedělá.
+# Posouzení se pouští výslovně a z main, takže o sloučení vždycky rozhoduje
+# kód z main, ne z větve návrhu. Jinou cestou se nespustí: spouštěč
+# pull_request_target GitHub na veřejných repozitářích blokuje. Platí to i pro
+# pull request, který otevřel člověk — posoudí se po pushi do jeho větve, a ta
+# se proto musí jmenovat ig/…, claude/… nebo ccr-….
+#
+# Pozor: běh na push bere tenhle soubor z pushnuté větve, ne z main. Větev
+# založená před změnou tohoto souboru poběží podle staré verze, dokud se do
+# ní main nesloučí.
 
 on:
   push:
@@ -51,11 +56,12 @@ jobs:
       - name: Rozhodnout
         id: r
         run: |
-          # Kdo umí pull request otevřít sám, stihne to; pak tu není co dělat.
-          sleep 40
+          # Kdo umí pull request otevřít sám, stihne to; pak se jen posoudí.
+          sleep 30
           vlastni=$(gh pr list --head "$VETEV" --base main --state open --json number --jq '.[0].number // empty')
           if [ -n "$vlastni" ]; then
-            echo "K větvi už pull request #$vlastni existuje, posouzení se spustilo samo."
+            echo "K větvi už pull request #$vlastni existuje — posoudí se znovu."
+            echo "existujici=$vlastni" >> "$GITHUB_OUTPUT"
             exit 0
           fi
           git fetch -q origin "+refs/heads/$VETEV:refs/remotes/navrh/nova"
@@ -65,6 +71,12 @@ jobs:
           done
           node scripts/instagram/prepocet.js --rezim prijem --navrh refs/remotes/navrh/nova \
             --jmeno "$VETEV" --otevrene "$RUNNER_TEMP/otevrene.json"
+
+      - name: Posoudit existující pull request znovu
+        if: steps.r.outputs.existujici != ''
+        env:
+          CISLO: ${{ steps.r.outputs.existujici }}
+        run: gh workflow run instagram-navrh.yml --ref main -f cislo="$CISLO"
 
       - name: Totéž už čeká
         if: steps.r.outputs.ceka != ''
