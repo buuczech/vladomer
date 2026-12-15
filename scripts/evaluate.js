@@ -32,7 +32,7 @@ import { duvodDegradace, CIL_DEGRADACE } from "./lib/dukaz.js";
 import { posudPrechod, stavOd as spocitejStavOd } from "./lib/prechody.js";
 import { parsujDeltaOdpoved, planKapitoly, prenesNeprehodnocene } from "./lib/delta.js";
 import { parsujHodnoceni, vyrezy } from "./lib/odpoved.js";
-import { nactiRejstrik, overZnacky, hlavniPredpis, opravDatumVyhlaseni, tabulkaRejstriku, popisProOverovatele, nactiZneni } from "./lib/sbirka.js";
+import { nactiRejstrik, overZnacky, hlavniPredpis, kodHlavnihoPredpisu, opravDatumVyhlaseni, tabulkaRejstriku, popisProOverovatele, nactiZneni } from "./lib/sbirka.js";
 
 /* Prompty, čísla a seznamy zdrojů žijí ve scripts/nastaveni/, aby se daly
    upravovat bez zásahu do JavaScriptu. Špatná úprava tam zastaví běh českou
@@ -259,8 +259,9 @@ async function evaluateChapter(ch, prevEvals, snapshots, body) {
 
   const out = {};
   let kept = 0;
-  const demoted = { "no-evidence": 0, "no-date": 0, "predates-term": 0, "date-mismatch": 0,
-    "not-through-process": 0, "broken-no-evidence": 0, "sbirka-bez-uredniho-zdroje": 0, "neexistujici-predpis": 0 };
+  /* Z klíčů CIL_DEGRADACE, ne výčtem: nový důvod v lib/dukaz.js by tu jinak
+     chyběl a jeho počet by v logu vyšel jako NaN. */
+  const demoted = Object.fromEntries(Object.keys(CIL_DEGRADACE).map((k) => [k, 0]));
   const sbirka = { overeno: 0, neexistujici: [], datum: [], text: [] };
   for (const r of parsed) {
     if (!r || !r.id || !VALID_IDS.has(r.id)) continue;
@@ -706,6 +707,13 @@ async function main() {
         const r = await withBackoff(() => evaluateChapter(ch, prevEvals, snapshots, skupina));
         for (const [id, navrh] of Object.entries(r.evals)) {
           const minuly = prevEvals[id];
+          /* Doklad pod „splněno" (lib/prechody.js). Minulý záznam se měří
+             DNEŠNÍ laťkou, stejným voláním jako návrh: chrání se jen záznam,
+             který by dnes prošel sám. */
+          const bylSplnen = Boolean(minuly) && minuly.status === "fulfilled";
+          const minulyObstoji = bylSplnen && !duvodDegradace(minuly.status, minuly.evidence || "", minuly.evidenceDate || "",
+            { minDelkaDokladu: EVIDENCE_MIN, nastup: DATES.tookOffice, latkaPoruseno: LATKA_PORUSENO,
+              zdroje: minuly.sources || [], rejstrik: REJSTRIK });
           const verdikt = posudPrechod({
             minuly, navrh,
             udalost: plan.udalosti ? plan.udalosti[id] || null : null,
@@ -714,6 +722,9 @@ async function main() {
             // Den vstupu do dosavadního stavu — ze snímků PŘED tímto během.
             stavOd: minuly ? spocitejStavOd(id, minuly.status, snapshots) : null,
             drzetStaryDoklad: DRZET_STARY_DOKLAD,
+            minulyObstoji,
+            predpisMinuly: bylSplnen ? kodHlavnihoPredpisu(minuly, REJSTRIK) : null,
+            predpisNavrhu: kodHlavnihoPredpisu(navrh, REJSTRIK),
           });
           if (verdikt.akce === "drzet") {
             // Minulý záznam se drží CELÝ — nový komentář by argumentoval

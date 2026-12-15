@@ -28,6 +28,31 @@
  * a dva týdny po sobě ho ve stejném běhu jednou uplatnil a jednou ne: 18. 9.
  * 2026 zamítl 15.4 a pustil 17.3 i 10.2, 25. 9. zamítl 9.7 a pustil 2.11.
  *
+ * A před nimi všemi stojí DOKLAD POD „SPLNĚNO". Brána dřív hlídala jen pohyb
+ * stavu, takže bod, který zůstal „splněno", jí prošel s jakkoli přepsaným
+ * dokladem — a ověřovatel, jediný, kdo čte, čeho se citovaný zákon týká, se
+ * k němu nedostal vůbec. Bod 10.4 tak 27. 11. a 12. 12. 2026 vyměnil ověřený
+ * zákon č. 152/2026 Sb. za 35/2026 Sb. (skutečný, ale o dávce státní sociální
+ * pomoci) a web to týden a pak znovu ukazoval jako doklad zvýšení rodičovského
+ * příspěvku. Dvě pravidla, obě jen když minulý záznam sám dnešní laťkou projde:
+ *
+ *   a) NOVÝ DOKLAD NEOBSTÁL. Kódová zábrana soudí nový text, ne starý záznam.
+ *      Když model dál tvrdí „splněno" a jen ho tentokrát doložil hůř, o světě
+ *      to nic neříká a bod drží, co měl. Zábrana projde jen tam, kde laťkou
+ *      neprojde ani minulý záznam — to je případ 6.2 a 14.4, kdy se pravidlo
+ *      zpřísnilo a staré „splněno" mu nevyhovělo.
+ *
+ *   b) ZMĚNA PŘEDPISU. Stav drží „splněno", ale doklad se nově opírá o jiný
+ *      předpis ze Sbírky než minule. Výměna zákona pod splněným slibem je
+ *      stejně silné tvrzení jako vstup do „splněno" a tou samou cestou
+ *      (ověřením) neprošla, tak se nepřijme. Doklad, který o předpis přijde
+ *      nebo ho jen jinak popíše, se tím neřeší.
+ *
+ * Na „porušeno" se to schválně nevztahuje, i když západka je jinak symetrická.
+ * Laťka je tam jen délka dokladu, takže „minulý záznam obstojí" skoro nic
+ * neznamená, a přehrání auditní stopy ukázalo případ, kdy by pravidlo podrželo
+ * obvinění, které bylo špatně (7.2, ETS2). Bez dat se to rozšiřovat nemá.
+ *
  * Brána NIKDY nemění text ani nezvyšuje stav sama — jen rozhoduje, zda se
  * návrh přijme, ověří, nebo zda bod podrží minulý záznam celý (i s komentářem:
  * nový komentář by argumentoval pro stav, který neprošel).
@@ -69,6 +94,12 @@ export function stavOd(id, status, snapshots) {
  * @param plnyAudit  běh bez delta scanu — událost se dokládá jinak
  * @param stavOd  den, odkdy bod drží dosavadní stav (stavOd() výš), nebo null
  * @param drzetStaryDoklad  delta běh drží přechod opřený o starší doklad
+ * @param minulyObstoji  minulý záznam projde DNEŠNÍ laťkou na doklad (počítá
+ *   volající přes duvodDegradace). Bez něj se doklad pod „splněno" nehlídá.
+ * @param predpisMinuly  značka předpisu, o který se opírá minulý záznam
+ *   („152/2026"), nebo null
+ * @param predpisNavrhu  totéž pro návrh; null = návrh žádný ověřený předpis
+ *   necituje, nebo se rejstřík nenačetl
  * @returns { akce: "prijmout" | "overit" | "drzet", duvod, varovani?, detail? }
  *   varovani = přechod neprošel pravidlem o starém dokladu, ale nezadržel se
  *   (plný audit, nebo vypnuté pravidlo) — volající ho vypíše ke kontrole.
@@ -76,8 +107,24 @@ export function stavOd(id, status, snapshots) {
 export function posudPrechod({
   minuly, navrh, udalost = null, plnyAudit = false, overovatProstredni = false,
   stavOd = null, drzetStaryDoklad = false,
+  minulyObstoji = false, predpisMinuly = null, predpisNavrhu = null,
 }) {
   if (!minuly) return { akce: "prijmout", duvod: "novy-bod" };
+
+  /* Doklad pod „splněno" (viz hlavička). Stojí PŘED otázkou, jestli se mění
+     stav: případ (b) stav nemění vůbec a případ (a) ho mění jen proto, že
+     zábrana srazila nový text. */
+  if (minuly.status === "fulfilled" && minulyObstoji) {
+    if (navrh.evidenceMissing) {
+      return { akce: "drzet", duvod: "novy-doklad-neobstal", detail: navrh.evidenceMissing };
+    }
+    if (navrh.status === "fulfilled" && predpisNavrhu && predpisNavrhu !== predpisMinuly) {
+      return {
+        akce: "drzet", duvod: "zmena-predpisu",
+        detail: `${predpisMinuly ? `${predpisMinuly} Sb.` : "bez předpisu"} → ${predpisNavrhu} Sb.`,
+      };
+    }
+  }
 
   const meniStav = minuly.status !== navrh.status
     || Boolean(minuly.unverifiable) !== Boolean(navrh.unverifiable);
