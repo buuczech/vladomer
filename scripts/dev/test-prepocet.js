@@ -229,28 +229,32 @@ vadna("překlep v názvu pole", { stav_k: "2026-12-12", tvrzeni: [{ pocet: "fulf
 /* --- hlídka: co se napíše majiteli --------------------------------------- */
 
 {
+  // Tvar položky je opsaný z výpisu hlídky na GitHubu (běh z 16. 12. 2026);
+  // jen čas vydání je přiblížený, ať je vidět i údaj v hodinách.
   const p = {
-    soubor: "2026-12-15-reel-rok-vlady.json", stav: "zmena-vyznamu", stav_k: "2026-12-12",
-    duvody: ["splněno: zadání říká 10, data 11"], publikovat_v: "2026-12-16T18:00:00+01:00", zaHodin: 26.4,
+    soubor: "ig-posts/2099-01-05-zkouska-hlidka.json", druh: "carousel", stav: "zmena-vyznamu",
+    duvody: ["počet fulfilled: příspěvek říká 9, data 10"],
+    publikovat_v: "2026-12-16T18:00:00+01:00", zaHodin: 26.4, zamceno: false, stav_k: "2026-12-05",
   };
   const i = issueHlidky(p, { majitel: "nekdo", repo: "nekdo/vladomer" });
   // Workflow issue zavírá podle titulu; tvar se nesmí rozejít.
-  over("titul issue má tvar, který workflow čte zpátky", i.titul, "Instagram: 2026-12-15-reel-rok-vlady.json čeká na přepočet");
+  over("titul issue má tvar, který workflow čte zpátky", i.titul, "Instagram: ig-posts/2099-01-05-zkouska-hlidka.json čeká na přepočet");
   over("titul issue jde odjinud složit stejně", titulHlidky(p.soubor), i.titul);
   over("issue osloví majitele a řekne kdy, v pražském čase",
-    i.telo.startsWith("@nekdo — příspěvek `2026-12-15-reel-rok-vlady.json` má vyjít 16. 12. 2026 v 18:00 (za 26 h)"), true);
-  over("issue řekne, co vyjde, když se neudělá nic", i.telo.includes("s údaji ke dni 12. 12. 2026"), true);
+    i.telo.startsWith("@nekdo — příspěvek `2099-01-05-zkouska-hlidka.json` má vyjít 16. 12. 2026 v 18:00 (za 26 h)"), true);
+  over("issue řekne, co vyjde, když se neudělá nic", i.telo.includes("s údaji ke dni 5. 12. 2026"), true);
   over("změnu významu umí přepsat cloudová úloha", i.telo.includes("claude.ai/code/routines"), true);
   over("issue vede rovnou na úpravu zadání",
-    i.telo.includes("https://github.com/nekdo/vladomer/edit/main/ig-posts/2026-12-15-reel-rok-vlady.json"), true);
-  over("issue vypíše důvody", i.telo.includes("- splněno: zadání říká 10, data 11"), true);
+    i.telo.includes("(https://github.com/nekdo/vladomer/edit/main/ig-posts/2099-01-05-zkouska-hlidka.json)"), true);
+  over("odkaz na zadání nezdvojuje složku", i.telo.includes("ig-posts/ig-posts"), false);
+  over("issue vypíše důvody", i.telo.includes("- počet fulfilled: příspěvek říká 9, data 10"), true);
 
   // Posun data dělá GitHub sám; když selhal, cloudová úloha nepomůže a issue to nesmí slibovat.
   const d = issueHlidky({ ...p, stav: "jen-datum", duvody: [] }, { majitel: "nekdo", repo: "nekdo/vladomer" });
   over("u neposunutého data issue neposílá na cloudovou úlohu", d.telo.includes("claude.ai/code/routines"), false);
   // Letní čas a vzdálený termín.
   const l = issueHlidky({ ...p, publikovat_v: "2027-07-05T18:00:00+02:00", zaHodin: 4850 });
-  over("letní čas a dny místo hodin", l.telo.startsWith("Příspěvek `2026-12-15-reel-rok-vlady.json` má vyjít 5. 7. 2027 v 18:00 (za 202 dní)"), true);
+  over("letní čas a dny místo hodin", l.telo.startsWith("Příspěvek `2099-01-05-zkouska-hlidka.json` má vyjít 5. 7. 2027 v 18:00 (za 202 dní)"), true);
 }
 
 console.log(spadlo ? `\n${spadlo} selhání z ${celkem}.` : `\nVšech ${celkem} kontrol prošlo.`);

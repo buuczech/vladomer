@@ -548,12 +548,20 @@ const zaJakDlouho = (h) => (h >= 72 ? `za ${Math.round(h / 24)} dní` : `za ${Ma
 /**
  * Titul a tělo issue pro jeden příspěvek, který hlídka hlásí.
  * `p` je položka z přehledu (soubor, stav, duvody, publikovat_v, zaHodin, stav_k).
+ *
+ * `p.soubor` je cesta od kořene repozitáře („ig-posts/….json“), ne holé jméno —
+ * hlídka ji tak porovnává se soubory v pull requestech. První verze tohohle
+ * textu počítala s holým jménem a odkaz na úpravu vedl do „ig-posts/ig-posts/“;
+ * offline kontrola prošla, protože měla vymyšlený vstup. Ukázala to až zkouška
+ * na GitHubu, a fixtura v testu je proto opsaná z jejího výpisu.
  */
 export function issueHlidky(p, { majitel = "", repo = "" } = {}) {
   const kdy = p.publikovat_v ? kdyVyjde(p.publikovat_v) : null;
   const cas = kdy ? `má vyjít ${kdy} (${zaJakDlouho(p.zaHodin ?? 0)})` : "má brzy vyjít";
   const r = [];
-  r.push(`${majitel ? `@${majitel} — příspěvek` : "Příspěvek"} \`${p.soubor}\` ${cas} a není v pořádku.`, "");
+  const cesta = p.soubor.includes("/") ? p.soubor : `ig-posts/${p.soubor}`;
+  const jmeno = cesta.split("/").pop();
+  r.push(`${majitel ? `@${majitel} — příspěvek` : "Příspěvek"} \`${jmeno}\` ${cas} a není v pořádku.`, "");
   r.push(`**Co nesedí:** ${CO_NESEDI[p.stav] ?? p.stav}`, "");
   for (const d of p.duvody ?? []) r.push(`- ${d}`);
   if ((p.duvody ?? []).length) r.push("");
@@ -566,7 +574,7 @@ export function issueHlidky(p, { majitel = "", repo = "" } = {}) {
       + "Do několika minut přijde pull request s náhledem; sloučením (Merge) ho schválíš."
     : "2. **Nechat opravit.** Tohle cloudová úloha sama nespraví. Napiš Claudovi do session Vládoměru — stačí poslat odkaz na tohle issue.");
   r.push("3. **Odložit vydání.** "
-    + (repo ? `[Otevři zadání](https://github.com/${repo}/edit/main/ig-posts/${p.soubor})` : `Otevři \`ig-posts/${p.soubor}\``)
+    + (repo ? `[Otevři zadání](https://github.com/${repo}/edit/main/${cesta})` : `Otevři \`${cesta}\``)
     + " a posuň čas v řádku `publikovat_v`. Do nového času se to stihne opravit v klidu.");
   r.push("", "Tohle issue se zavře samo, jakmile příspěvek sedí, nebo vyjde.");
   return { titul: titulHlidky(p.soubor), telo: r.join("\n") + "\n" };
