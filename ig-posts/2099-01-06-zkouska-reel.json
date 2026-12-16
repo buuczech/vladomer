@@ -2,7 +2,7 @@
   "typ": "reel",
   "hudba": "tichy.mp3",
   "publikovat_v": "2099-01-06T18:00:00+01:00",
-  "stav_k": "2026-12-05",
+  "stav_k": "2026-12-12",
   "tvrzeni": [
     {
       "pocet": "fulfilled",
@@ -13,7 +13,7 @@
       "je": 143
     }
   ],
-  "popisek": "ZKOUŠKA, nikdy nevyjde. Ověřuje náhled po scénách a přestavění reelu se schváleným hlasem.\n\nSplněných slibů je 10 ze 143. Stav k 5. 12. 2026.\n\n#vladomer",
+  "popisek": "ZKOUŠKA, nikdy nevyjde. Ověřuje náhled po scénách a přestavění reelu se schváleným hlasem.\n\nSplněných slibů je 10 ze 143. Stav k 12. 12. 2026.\n\n#vladomer",
   "sceny": [
     {
       "typ": "cislo",
@@ -22,7 +22,7 @@
       "jednotka": "",
       "barva": "neutral",
       "popis": "splněných slibů ze 143",
-      "dovetek": "Stav k 5. 12. 2026",
+      "dovetek": "Stav k 12. 12. 2026",
       "komentar": "Zkouška hlasu z GitHubu.",
       "trvani": 3
     },
@@ -51,7 +51,7 @@
       "jednotka": "",
       "barva": "neutral",
       "popis": "slibů v programu",
-      "dovetek": "Stav k 5. 12. 2026",
+      "dovetek": "Stav k 12. 12. 2026",
       "komentar": "",
       "trvani": 3
     }
