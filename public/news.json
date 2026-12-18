@@ -1,41 +1,41 @@
 {
-  "generatedAt": "2026-12-12T00:48:29.751Z",
+  "generatedAt": "2026-12-18T14:09:05.619Z",
   "items": [
     {
       "title": {
-        "cs": "Sněmovna schválila snížení podpor v nezaměstnanosti a novelu zákoníku práce",
-        "en": "Parliament approved reduced unemployment benefits and labor law amendment"
+        "cs": "Poslanci schválili snížení počtu vojáků pro východní křídlo NATO",
+        "en": "Parliament approves reduced troop deployment to NATO's eastern flank"
       },
       "summary": {
-        "cs": "Poslanci schválili snížení podpor v nezaměstnanosti a nový zákon o platformové práci, s koaliční úpravou cílící na zranitelnější skupiny.",
-        "en": "Lawmakers approved reduced unemployment benefits and a new platform work law with coalition adjustments targeting vulnerable groups."
+        "cs": "Sněmovna posvětila plán, podle kterého Česko nasadí do Polska a pobaltských zemí max. 1600 vojáků místo dosavadních 2000.",
+        "en": "Parliament approved the military plan to deploy maximum 1600 soldiers to NATO eastern flank instead of previous 2000."
       },
-      "url": "https://ct24.ceskatelevize.cz/clanek/media/souhrn-zasadni-udalosti-stredy-9-prosince-380342",
-      "date": "2026-12-09"
+      "url": "https://denikn.cz/minuta/2291647",
+      "date": "2026-12-15"
     },
     {
       "title": {
-        "cs": "Havlíček oznamuje investici Hyundai v Nošovicích za 21 miliard korun",
-        "en": "Havlicek announces Hyundai investment in Nosovice for 21 billion crowns"
+        "cs": "Spor v koalici o zúžení pravomocí odvolacích soudů pokračuje",
+        "en": "Coalition dispute over appellate court jurisdiction reduction continues"
       },
       "summary": {
-        "cs": "Ministr průmyslu Havlíček jednal s vedením Hyundai v Soulu a oznamuje jednu z největších zahraničních investic v Česku.",
-        "en": "Industry Minister Havlíček met with Hyundai leadership in Seoul, announcing one of the largest foreign investments in the Czech Republic."
+        "cs": "Sněmovna přerušila debatu o sporné novele trestního řádu (lex Čapí hnízdo), hlasování se posune na příští měsíce.",
+        "en": "Parliament suspended debate on controversial criminal law amendment limiting appellate court jurisdiction, vote postponed."
       },
-      "url": "https://www.ceskenoviny.cz/zpravy/havlicek-hyundai-investuje-do-zavodu-v-nosovicich-21-miliard-korun/2914060",
+      "url": "https://www.ceskenoviny.cz/zpravy/snemovna-prerusila-debatu-ke-spornemu-zuzeni-pravomoci-odvolacich-soudu/2917318",
+      "date": "2026-12-17"
+    },
+    {
+      "title": {
+        "cs": "Kyberútok na ministerstvo vnitra, systémy jsou zprovozňovány",
+        "en": "Cyber attack on Interior Ministry under investigation"
+      },
+      "summary": {
+        "cs": "Po kyberútoku v pátek ministerstvo vnitra postupně zprovozňuje své systémy, identifikace útočníka zatím není jasná.",
+        "en": "Interior Ministry gradually restores systems after cyber attack; identity of attacker remains unclear."
+      },
+      "url": "https://ct24.ceskatelevize.cz/clanek/media/souhrn-zasadni-udalosti-patku-11-prosince-380401",
       "date": "2026-12-11"
-    },
-    {
-      "title": {
-        "cs": "Havlíček se stane ministrem hospodářství, ministerstvo průmyslu přejmenuje",
-        "en": "Havlíček will become economy minister as industry ministry is renamed"
-      },
-      "summary": {
-        "cs": "Od ledna se obnoví ministerstvo hospodářství, které bude vést Havlíček jako přejmenované ministerstvo průmyslu.",
-        "en": "From January, the economy ministry will be restored under Havlíček as a renamed industry ministry."
-      },
-      "url": "https://www.seznamzpravy.cz/clanek/domaci-politika-vlada-dostane-noveho-ministra-a-zase-to-bude-havlicek-322250",
-      "date": "2026-12-08"
     }
   ]
 }
