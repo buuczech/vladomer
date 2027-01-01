@@ -39482,6 +39482,1478 @@
       "change_en": "no change",
       "sources": [],
       "model": "claude-haiku-4-5-20251001"
+    },
+    {
+      "id": "2.7",
+      "date": "2027-01-01",
+      "status": "broken",
+      "evidence": "Ministryně financí Alena Schillerová (ANO) 21. listopadu 2026 veřejně prohlásila: 'Nepřipravuji zatím snížení korporátní daně' a vláda odkládá snížení daně z příjmu firem z 21 na 19 procent",
+      "evidence_date": "2026-11-21",
+      "unverifiable": false,
+      "comment_cs": "Ne, porušeno. Slibovaný krok: snížit daň z příjmu právnických osob z 21 % na 19 %. Ministryně Schillerová v listopadu 2026 veřejně prohlásila, že snížení se v současnosti nepřipravuje a vláda od slibu ustoupila. Podle ministerstva financí by snížení stálo 20–30 miliard Kč ročně. Vláda místo toho zvažuje zrychlené odpisy.",
+      "comment_en": "No, broken. The promised step: reduce corporate income tax from 21% to 19%. Finance Minister Schillerová publicly stated in November 2026 that the reduction is not being prepared and the government has abandoned the promise. According to the finance ministry, the reduction would cost 20–30 billion CZK annually. The government is considering accelerated depreciation instead.",
+      "change_cs": "Ministryně Schillerová v listopadu 2026 potvrdila, že vláda od slibu ustoupila a snížení daně se nepřipravuje.",
+      "change_en": "Finance Minister Schillerová confirmed in November 2026 that the government has abandoned the promise and the tax reduction is not being prepared.",
+      "sources": [
+        "https://ct24.ceskatelevize.cz/clanek/domaci/vlada-odklada-snizeni-firemnich-dani-378758",
+        "https://www.e15.cz/domaci/politika/babisova-vlada-couva-z-klicoveho-volebniho-slibu-firmam-slibovala-nizsi-dane-ted-meni-plan-1436820"
+      ],
+      "model": "claude-haiku-4-5-20251001"
+    },
+    {
+      "id": "2.8",
+      "date": "2027-01-01",
+      "status": "partial",
+      "evidence": "Zákon č. 180/2026 Sb., vyhlášen 15. října 2026, obnovuje školkovné a slevu na studenta od roku 2027",
+      "evidence_date": "2026-10-15",
+      "unverifiable": false,
+      "comment_cs": "Ano, ale s výhradami. Školkovné (daňová sleva za umístění dítěte v předškolním zařízení) se vrací od roku 2027 v původní podobě, maximálně do výše minimální mzdy (24 900 Kč). Sleva na studenta se vrací ve výši 4 020 Kč ročně. Obě slevy jsou však součástí balíčku EET 2.0 a jejich financování závisí na příjmech z nové evidence tržeb. Slib o vrácení slevy na druhého z manželů nebyl v zákoně zahrnut.",
+      "comment_en": "Yes, but with caveats. Kindergarten allowance (tax deduction for child placement in preschool) returns from 2027 in its original form, up to the minimum wage (24,900 CZK). Student tax relief returns at 4,020 CZK annually. Both deductions are part of the EET 2.0 package and their financing depends on revenue from the new cash register system. The promise to restore the spouse deduction was not included in the law.",
+      "change_cs": "Beze změny.",
+      "change_en": "No change.",
+      "sources": [
+        "https://www.novinky.cz/clanek/ekonomika-deti-snizi-dan-i-v-roce-2027-vraci-se-skolkovne-a-sleva-na-studenta-40604658",
+        "https://tn.nova.cz/zpravodajstvi/clanek/641984-navrat-skolkovneho-i-nizsi-jizdne-pro-studenty-vlada-chce-vratit-nekolik-slev"
+      ],
+      "model": "claude-haiku-4-5-20251001",
+      "original": {
+        "comment_en": "Yes, but with caveats. Kindergarten allowance (tax deduction for child placement in preschool) returns from 2027 in its original form, up to the minimum wage (24,900 CZK). Student tax relief returns at 4,020 CZK annually. Both deductions are part of the EET 2.0 package and their financing depends on revenue from the new cash register evidence. The promise to restore the spouse deduction was not included in the law."
+      },
+      "proofread_model": "claude-sonnet-4-6"
+    },
+    {
+      "id": "2.14",
+      "date": "2027-01-01",
+      "status": "in_progress",
+      "evidence": "",
+      "evidence_date": "",
+      "unverifiable": false,
+      "comment_cs": "Probíhá. Vláda podpořila návrh SPD a Motoristů na zakotvení koruny v Ústavě (26. 10. 2026), který je nyní v Poslanecké sněmovně. Návrh však nemá reálnou šanci na úspěch, protože ústavní změna vyžaduje třípětinovou většinu (120 poslanců) a koalice jí nemá. Bez doložitelného pokroku v legislativním procesu od prosince 2025 zůstává stav „probíhá“.",
+      "comment_en": "In progress. The government supported the SPD and Motoristé proposal to anchor the crown in the Constitution (26 October 2026), which is now in the Chamber of Deputies. However, the proposal has little chance of success because a constitutional amendment requires a three-fifths majority (120 deputies) and the coalition does not have it. Without documented progress in the legislative process since December 2025, the status remains \"in progress\".",
+      "change_cs": "Beze změny.",
+      "change_en": "No change.",
+      "sources": [
+        "https://www.ceskenoviny.cz/zpravy/babis-nebude-motoristum-nabizet-moznosti-na-usporu-v-rozpoctu/2869347"
+      ],
+      "model": "claude-haiku-4-5-20251001",
+      "original": {
+        "comment_cs": "Probíhá. Vláda podpořila návrh SPD a Motoristů na zakotvení koruny v Ústavě (26. 10. 2026), který je nyní v Poslanecké sněmovně. Návrh však nemá reálnou šanci na úspěch, protože ústavní změna vyžaduje třípětinovou většinu (120 poslanců) a koalice jí nemá. Bez doložitelného pokroku v legislativním procesu od prosince 2025 zůstává stav in_progress.",
+        "comment_en": "In progress. The government supported the SPD and Motoristé proposal to anchor the crown in the Constitution (26 October 2026), which is now in the Chamber of Deputies. However, the proposal has little chance of success because a constitutional amendment requires a three-fifths majority (120 deputies) and the coalition does not have it. Without documented progress in the legislative process since December 2025, the status remains in_progress."
+      },
+      "proofread_model": "claude-sonnet-4-6"
+    },
+    {
+      "id": "3.1",
+      "date": "2027-01-01",
+      "status": "partial",
+      "evidence": "Nástupní plat dosáhne 50 tis. Kč do konce volebního období (2029) postupným zvyšováním o 5 % ročně; od ledna 2026 zvýšeny základní tarify o 5 %",
+      "evidence_date": "2026-01-01",
+      "unverifiable": false,
+      "comment_cs": "Vláda schválila postupné zvyšování nástupních platů policistů a hasičů o 5 % ročně s cílem dosáhnout 50 tis. Kč do konce volebního období (2029). Slib je tedy rozložen na tři roky, nikoliv okamžitě splněn. Od ledna 2026 došlo k plošnému zvýšení tarifů o 5 %, což je první krok, ale cílová částka 50 tis. Kč pro nástupní plat po absolvování přípravy bude dosažena až v lednu 2029.",
+      "comment_en": "The government approved gradual increases in starting salaries for police and firefighters by 5% annually, aiming to reach 50,000 CZK by the end of the electoral term (2029). The commitment is thus spread over three years, not immediately fulfilled. From January 2026, a flat 5% increase in tariffs occurred, which is the first step, but the target of 50,000 CZK for starting salary after training completion will be reached only in January 2029.",
+      "change_cs": "Beze změny.",
+      "change_en": "No change.",
+      "sources": [
+        "https://www.denik.cz/ekonomika/cesko-platy-policistu-hasicu-porostou-o-kolik/",
+        "https://www.echo24.cz/a/HMByC/zpravy-ekonomika-babis-slibuje-vyssi-platy-pro-policisty-a-hasice-navyseni-uz-od-ledna"
+      ],
+      "model": "claude-haiku-4-5-20251001"
+    },
+    {
+      "id": "3.2",
+      "date": "2027-01-01",
+      "status": "partial",
+      "evidence": "Příspěvek na bydlení do 6000 Kč existoval již od října 2025 (před nástupem vlády); vláda jej neimplementovala jako nový",
+      "evidence_date": "2025-10-01",
+      "unverifiable": false,
+      "comment_cs": "Příspěvek na bydlení do 6000 Kč nebyl zaveden Babišovou vládou – existoval již od října 2025. Vláda tedy neplní svůj slib zavedení nového příspěvku, nýbrž pouze pokračuje v opatření předchozí vlády. Slib byl formulován jako zavedení nového opatření, nikoliv jako pokračování existujícího.",
+      "comment_en": "The housing allowance up to 6,000 CZK was not introduced by Babiš's government – it already existed from October 2025. The government is thus not fulfilling its promise to introduce a new allowance, but merely continuing the previous government's measure. The promise was formulated as introducing a new measure, not continuing an existing one.",
+      "change_cs": "Beze změny.",
+      "change_en": "No change.",
+      "sources": [
+        "https://www.echo24.cz/a/HMByC/zpravy-ekonomika-babis-slibuje-vyssi-platy-pro-policisty-a-hasice-navyseni-uz-od-ledna"
+      ],
+      "model": "claude-haiku-4-5-20251001"
+    },
+    {
+      "id": "3.4",
+      "date": "2027-01-01",
+      "status": "in_progress",
+      "evidence": "Zákon o kritické infrastruktuře (266/2025 Sb.) vyhlášen 19. 8. 2025 (před nástupem vlády); vláda implementuje: nařízení vlády č. 127/2026 Sb. vyhlášeno 18. 7. 2026, vyhláška č. 122/2026 Sb. vyhlášena 2. 7. 2026",
+      "evidence_date": "2026-07-18",
+      "unverifiable": false,
+      "comment_cs": "Legislativa na ochranu kritické infrastruktury pokročila: zákon o kritické infrastruktuře (266/2025 Sb.) byl vyhlášen před nástupem vlády, ale vláda Babiše jej implementuje prostřednictvím nařízení vlády č. 127/2026 Sb. (účinné od 18. 7. 2026) a vyhlášky č. 122/2026 Sb. (účinné od 1. 8. 2026). Portál kritické infrastruktury byl spuštěn 1. 8. 2026. Proces je v pokročilé fázi implementace.",
+      "comment_en": "Critical infrastructure protection legislation has progressed: the Critical Infrastructure Act (266/2025 Sb.) was enacted before the government took office, but Babiš's government is implementing it through Government Regulation No. 127/2026 Sb. (effective July 18, 2026) and Decree No. 122/2026 Sb. (effective August 1, 2026). The Critical Infrastructure Portal was launched on August 1, 2026. The process is in an advanced implementation phase.",
+      "change_cs": "Beze změny.",
+      "change_en": "No change.",
+      "sources": [
+        "https://ctu.gov.cz/vlada-schvalila-narizeni-k-zakonu-o-kriticke-infrastrukture.-nove-povinnosti-se-dotknou-i",
+        "https://e-sbirka.gov.cz/sb/2026/127/2026-07-18?f=Na%C5%99%C3%ADzen%C3%AD+vl%C3%A1dy+%C4%8D.+127%2F2026+Sb&zalozka=strucnypopis"
+      ],
+      "model": "claude-haiku-4-5-20251001"
+    },
+    {
+      "id": "3.5",
+      "date": "2027-01-01",
+      "status": "declared",
+      "evidence": "Vláda usnesením 16. prosince 2025 odmítla migrační pakt; pakt je právně závazný a vstoupil v platnost 12. června 2026; Česko má výjimku pouze na rok 2026",
+      "evidence_date": "2025-12-16",
+      "unverifiable": false,
+      "comment_cs": "Vláda formálně odmítla migrační pakt usnesením 16. prosince 2025, ale pakt je právně závazný a vstoupil v platnost 12. června 2026. Česko požádalo o výjimku z principu solidarity, kterou dostalo pouze na rok 2026. Odmítnutí paktu nemá právní účinek – závazky z paktu pro Česko zůstávají v platnosti. Vláda se tedy pouze deklarativně vymezila, bez reálného dopadu na právní povinnosti.",
+      "comment_en": "The government formally rejected the migration pact by resolution on December 16, 2025, but the pact is legally binding and entered into force on June 12, 2026. The Czech Republic requested an exemption from the solidarity principle, which it received only for 2026. Rejection of the pact has no legal effect – the pact's obligations for the Czech Republic remain in force. The government thus merely made a declarative statement without real impact on legal obligations.",
+      "change_cs": "Beze změny.",
+      "change_en": "No change.",
+      "sources": [
+        "https://www.novinky.cz/clanek/domaci-babisova-vlada-odmitla-migracni-pakt-40553715?noredirect=1",
+        "https://www.denik.cz/cesko-a-eu/prelomovy-migracni-pakt-cr-ma-v-roce-2026-vyjimku-babisova-vlada-chce-upravu-202.html"
+      ],
+      "model": "claude-haiku-4-5-20251001"
+    },
+    {
+      "id": "3.6",
+      "date": "2027-01-01",
+      "status": "in_progress",
+      "evidence": "Vláda schválila návrh zákona o pobytu cizinců 16. března 2026; návrh předložen Sněmovně 25. března 2026 (tisk 144/0); v červnu 2026 prošel podrobnou rozpravou, pozměňovací návrhy zpracovány jako tisk 144/2",
+      "evidence_date": "2026-03-16",
+      "unverifiable": false,
+      "comment_cs": "Vláda schválila návrh zákona o pobytu cizinců 16. března 2026, který byl předložen Sněmovně 25. března 2026. Návrh prošel v červnu 2026 podrobnou rozpravou, byly podány pozměňovací návrhy. Legislativní proces pokračuje, ale zákon dosud nebyl schválen Sněmovnou ani Senátem. Vláda tak iniciovala legislativu, ale proces není dokončen.",
+      "comment_en": "The government approved the draft law on residence of foreigners on March 16, 2026, which was submitted to the Chamber of Deputies on March 25, 2026. The draft underwent detailed debate in June 2026, and amendments were submitted. The legislative process continues, but the law has not yet been approved by the Chamber or Senate. The government thus initiated legislation, but the process is not complete.",
+      "change_cs": "Beze změny.",
+      "change_en": "No change.",
+      "sources": [
+        "https://public.psp.cz/cgi-bin/win/sqw/historie.sqw?o=10&t=144&snzp=1",
+        "https://vlada.gov.cz/cz/media-centrum/aktualne/vlada-andreje-babise-odsouhlasila-podobu-a-harmonogram-nove-statni-stavebni-spravy-a-navrh-noveho-cizineckeho-zakona-225844/"
+      ],
+      "model": "claude-haiku-4-5-20251001"
+    },
+    {
+      "id": "3.7",
+      "date": "2027-01-01",
+      "status": "declared",
+      "evidence": "Ministr Metnar deklaroval, že nejprve bude nutná analýza stávajících center; konkrétní legislativní nebo exekutivní kroky nejsou doloženy",
+      "evidence_date": "",
+      "unverifiable": false,
+      "comment_cs": "Vláda v programovém prohlášení slíbila připravit projekt sítě jednotných náborových a výcvikových center. Ministr Metnar však deklaroval, že nejprve bude nutná analýza stávajících center a jejich kapacit. Konkrétní legislativní návrh nebo exekutivní opatření nebylo dosud zahájeno. Jedná se pouze o deklaraci záměru bez konkrétních kroků.",
+      "comment_en": "The government promised in its program statement to prepare a project for a network of unified recruitment and training centers. However, Minister Metnar declared that an analysis of existing centers and their capacities would first be necessary. No specific legislative proposal or executive measure has been initiated yet. This is merely a declaration of intent without concrete steps.",
+      "change_cs": "Beze změny.",
+      "change_en": "No change.",
+      "sources": [
+        "https://www.echo24.cz/a/HMByC/zpravy-ekonomika-babis-slibuje-vyssi-platy-pro-policisty-a-hasice-navyseni-uz-od-ledna"
+      ],
+      "model": "claude-haiku-4-5-20251001"
+    },
+    {
+      "id": "3.8",
+      "date": "2027-01-01",
+      "status": "partial",
+      "evidence": "Zvýšeny platy policistů a hasičů (tarifní složka +2400 Kč, celkem 3,6 mld. Kč); zvýšeny rozpočty profesionálních složek (policie +5,8 mld., hasiči +1,3 mld.); modernizace techniky probíhá, ale není doložena konkrétní legislativa",
+      "evidence_date": "2026-01-01",
+      "unverifiable": false,
+      "comment_cs": "Vláda zvýšila platy policistů a hasičů (tarifní složka +2400 Kč, celkem 3,6 mld. Kč) a zvýšila rozpočty profesionálních složek (policie +5,8 mld. Kč, hasiči +1,3 mld. Kč). Modernizace techniky je v procesu, ale konkrétní legislativní rámec nebo seznam konkrétních projektů není doložen. Podpora dobrovolných hasičů je deklarována, ale bez konkrétních opatření. Slib je tedy částečně splněn – platy a rozpočty ano, ale modernizace techniky a podpora JSDH nejsou dostatečně konkretizovány.",
+      "comment_en": "The government increased salaries for police and firefighters (tariff component +2,400 CZK, total 3.6 billion CZK) and increased budgets for professional services (police +5.8 billion CZK, firefighters +1.3 billion CZK). Modernization of equipment is in progress, but a specific legislative framework or list of concrete projects is not documented. Support for volunteer firefighters is declared but without specific measures. The promise is thus partially fulfilled – salaries and budgets yes, but equipment modernization and support for volunteer firefighters are not sufficiently specified.",
+      "change_cs": "Beze změny.",
+      "change_en": "No change.",
+      "sources": [
+        "https://www.echo24.cz/a/HMByC/zpravy-ekonomika-babis-slibuje-vyssi-platy-pro-policisty-a-hasice-navyseni-uz-od-ledna",
+        "https://www.denik.cz/ekonomika/cesko-platy-policistu-hasicu-porostou-o-kolik/"
+      ],
+      "model": "claude-haiku-4-5-20251001"
+    },
+    {
+      "id": "4.1",
+      "date": "2027-01-01",
+      "status": "declared",
+      "evidence": "",
+      "evidence_date": "",
+      "unverifiable": false,
+      "comment_cs": "Ministr Zůna v lednu 2026 zadal přepracování plánu auditu podle programového prohlášení. Audit probíhá kontinuálně, ale bez konkrétních závěrů či opatření. Vláda deklaruje audit hospodaření a akvizic, ale jeho výsledky nejsou veřejně dostupné.",
+      "comment_en": "Minister Zůna ordered audit plan revision in January 2026 according to the government program. Audits are ongoing continuously, but without specific conclusions or measures. The government declares an audit of ministry finances and acquisitions, but its results are not publicly available.",
+      "change_cs": "Beze změny.",
+      "change_en": "No change.",
+      "sources": [
+        "https://www.echo24.cz/a/HN59H/zpravy-domaci-obrana-zuna-uz-resi-audit-vlada-vojenske-zakazky-opozice-se-boji-ruseni",
+        "https://www.echo24.cz/a/HbawT/rozhovor-domaci-ministr-obrany-jaromir-zuna-pro-echo-evropska-spoluprace-vydaje-hdp-nato"
+      ],
+      "model": "claude-haiku-4-5-20251001"
+    },
+    {
+      "id": "4.2",
+      "date": "2027-01-01",
+      "status": "partial",
+      "evidence": "Vláda schválila Koncepci výstavby Armády ČR do roku 2040 (KVAČR 2040) v prosinci 2026",
+      "evidence_date": "2026-12-02",
+      "unverifiable": false,
+      "comment_cs": "Ano, ale s výhradami: Vláda schválila koncepci, ale s horizontem 2040 místo 2035 a s kritickými výhradami. Prezident Pavel koncepci označil za nerealistickou, neboť do roku 2040 neplní základní cíle NATO. Financování je omezeno na 2 % HDP do 2029, což podle expertů neumožní dohnat dluh v modernizaci.",
+      "comment_en": "Yes, but with reservations: The government approved the concept, but with a 2040 horizon instead of 2035 and with critical reservations. President Pavel called the concept unrealistic, as it does not meet NATO's basic goals by 2040. Financing is limited to 2% GDP until 2029, which experts say will not allow catching up on modernization debt.",
+      "change_cs": "Vláda v prosinci 2026 schválila koncepci do roku 2040 místo původně slíbeného roku 2035.",
+      "change_en": "The government approved the concept for 2040 instead of the originally promised 2035 in December 2026.",
+      "sources": [
+        "https://www.novinky.cz/clanek/domaci-vlada-schvalila-koncepci-armady-do-roku-2040-40606160"
+      ],
+      "model": "claude-haiku-4-5-20251001",
+      "original": {
+        "change_cs": "Vláda v prosinci 2026 schválila koncepci do roku 2040 místo původně slibovaného roku 2035."
+      },
+      "proofread_model": "claude-sonnet-4-6"
+    },
+    {
+      "id": "4.4",
+      "date": "2027-01-01",
+      "status": "partial",
+      "evidence": "Česká armáda převzala čtyři baterie systému SPYDER v září 2026 po úspěšném absolvování vojskových zkoušek",
+      "evidence_date": "2026-09-19",
+      "unverifiable": false,
+      "comment_cs": "Ano, ale s výhradami: Armáda převzala čtyři baterie SPYDER v září 2026, které nahradily sovětské systémy ze 70. let. Systém však postrádá klíčovou schopnost – ochranu proti balistickým střelám. Vláda plánuje další nákupy (Spyder All-in-One, Patriot), ale ty nejsou dosud realizovány. Protidronová obrana zůstává nedostatečná.",
+      "comment_en": "Yes, but with reservations: The army took over four SPYDER batteries in September 2026, replacing Soviet systems from the 1970s. However, the system lacks a key capability – protection against ballistic missiles. The government plans further purchases (Spyder All-in-One, Patriot), but these have not yet been implemented. Anti-drone defense remains insufficient.",
+      "change_cs": "Vláda v listopadu 2026 obdržela nabídku na nákup systému Spyder All-in-One a plánuje vypsat veřejnou soutěž na další vrstvy protivzdušné obrany.",
+      "change_en": "The government received an offer in November 2026 to purchase the Spyder All-in-One system and plans to launch a public tender for additional air defense layers.",
+      "sources": [
+        "https://moravskoslezsky.denik.cz/zpravy-region/zuna-system-protivzdusne-obrany-spyder-prosel-vojskovymi-zkouskami/",
+        "https://www.ceskenoviny.cz/zpravy/2903254"
+      ],
+      "model": "claude-haiku-4-5-20251001"
+    },
+    {
+      "id": "4.5",
+      "date": "2027-01-01",
+      "status": "declared",
+      "evidence": "",
+      "evidence_date": "",
+      "unverifiable": false,
+      "comment_cs": "Vláda deklaruje maximální využití domácího průmyslu. České firmy jsou zapojeny do výroby SPYDER (přes 30 %), Tatry slouží jako podvozky, RETIA vyrábí a integruje systém. Bez měřitelného cíle a bez legislativního zakotvení zůstává deklarace bez právní závaznosti.",
+      "comment_en": "The government declares maximum use of domestic industry. Czech companies are involved in SPYDER production (over 30%), Tatras serve as chassis, RETIA manufactures and integrates the system. Without a measurable target and without legislative anchoring, the declaration remains without legal binding.",
+      "change_cs": "Beze změny.",
+      "change_en": "No change.",
+      "sources": [
+        "https://www.denik.cz/veda-a-technika/ceska-protivzdusna-obrana-izraelsky-stit/"
+      ],
+      "model": "claude-haiku-4-5-20251001"
+    },
+    {
+      "id": "4.6",
+      "date": "2027-01-01",
+      "status": "partial",
+      "evidence": "Nařízení vlády č. 211/2025 Sb., vyhlášeno v červnu 2025 (vláda Petra Fialy)",
+      "evidence_date": "",
+      "unverifiable": false,
+      "comment_cs": "Ano, ale s výhradami: Nástupní plat vojáka skutečně dosahuje cca 50 000 Kč hrubého, ale tuto změnu schválila již vláda Petra Fialy v červnu 2025. Babišova vláda tuto změnu pouze převzala a udržuje ji. Není to splnění jejího vlastního závazku, nýbrž pokračování opatření předchozí vlády.",
+      "comment_en": "Yes, but with reservations: The soldier's starting salary actually reaches approximately 50,000 CZK gross, but this change was approved by the Petr Fiala government in June 2025. The Babiš government merely took over and maintains this change. It is not fulfillment of its own commitment, but rather continuation of the previous government's measures.",
+      "change_cs": "Beze změny.",
+      "change_en": "No change.",
+      "sources": [
+        "https://www.ceskenoviny.cz/zpravy/2847769"
+      ],
+      "model": "claude-haiku-4-5-20251001"
+    },
+    {
+      "id": "4.7",
+      "date": "2027-01-01",
+      "status": "in_progress",
+      "evidence": "",
+      "evidence_date": "",
+      "unverifiable": false,
+      "comment_cs": "Ano, ale s výhradami: Nábor probíhá úspěšně – v roce 2026 armáda přijala 3 327 vojáků (148 % plánu). Počet vojáků v aktivní službě roste. Koncepce počítá s 30 000 vojáky z povolání a 10 000 aktivními zálohami do 2030. Proces pokračuje, ale dlouhodobé cíle nejsou dosud dosaženy.",
+      "comment_en": "Yes, but with reservations: Recruitment is proceeding successfully – in 2026 the army accepted 3,327 soldiers (148% of plan). The number of active service soldiers is growing. The concept envisages 30,000 professional soldiers and 10,000 active reserves by 2030. The process continues, but long-term goals have not yet been achieved.",
+      "change_cs": "Beze změny.",
+      "change_en": "No change.",
+      "sources": [
+        "https://www.echo24.cz/a/HbawT/rozhovor-domaci-ministr-obrany-jaromir-zuna-pro-echo-evropska-spoluprace-vydaje-hdp-nato"
+      ],
+      "model": "claude-haiku-4-5-20251001"
+    },
+    {
+      "id": "5.1",
+      "date": "2027-01-01",
+      "status": "partial",
+      "evidence": "Premiéři Česka, Maďarska, Polska a Slovenska se shodli na posílení spolupráce v rámci V4 na schůzce v Gödöllő 23. 6. 2026; Babiš se účastní setkání V4 a deklaruje podporu skupině, ale účast je spíše formální bez konkrétních legislativních či institucionálních změn",
+      "evidence_date": "2026-06-23",
+      "unverifiable": false,
+      "comment_cs": "Vláda aktivně participuje na setkáních V4 a deklaruje podporu obnově skupiny. Premiér Babiš se účastní summitů a schází se s kolegy z Polska, Maďarska a Slovenska. Ale: účast je spíše formální, bez konkrétních legislativních či institucionálních opatření; jde o deklarace a politické gesta bez měřitelného dopadu na strukturu či fungování skupiny.",
+      "comment_en": "The government actively participates in V4 meetings and declares support for the group's revival. PM Babiš attends summits and meets with colleagues from Poland, Hungary, and Slovakia. However: participation is largely formal, without specific legislative or institutional measures; these are declarations and political gestures without measurable impact on the group's structure or functioning.",
+      "change_cs": "Premiéři V4 se shodli na posílení spolupráce na summitu v Gödöllő 23. 6. 2026; Česko převezme předsednictví V4 od 1. 7. 2027.",
+      "change_en": "V4 prime ministers agreed to strengthen cooperation at the Gödöllő summit on June 23, 2026; Czech Republic will assume V4 presidency from July 1, 2027.",
+      "sources": [
+        "https://www.ceskenoviny.cz/zpravy/magyar-oznamil-znovuoziveni-spoluprace-v-ramci-visegradske-skupiny/2833516",
+        "https://ct24.ceskatelevize.cz/tema/zahranicni-politika-9134",
+        "https://vlada.gov.cz/en/media-centrum/aktualne/prime-minister-andrej-babis-held-talks-in-hungary-with-the-leaders-of-the-revived-v4-group-227976"
+      ],
+      "model": "claude-haiku-4-5-20251001"
+    },
+    {
+      "id": "5.2",
+      "date": "2027-01-01",
+      "status": "partial",
+      "evidence": "Ministr Macinka intenzivně vede pracovní návštěvy: návštěva Izraele 13.–14. 7. 2026 s podpisem memoranda o ekonomickém fóru a dohodou o inovačním hubu; schůzka se šéfem Mosadu; účast na Trumpově Radě míru v únoru 2026; slíbil blokaci evropských sankcí vůči Izraeli (20. 1. 2026); iniciuje podnikatelská fóra zaměřená na ekonomickou a obrannou spolupráci",
+      "evidence_date": "2026-07-14",
+      "unverifiable": false,
+      "comment_cs": "Ministr zahraničí Macinka intenzivně vede pracovní návštěvy a iniciuje podnikatelská fóra zaměřená na ekonomickou a obrannou spolupráci. Vláda formálně posílila vztahy s Izraelem (memoranda, ekonomické fórum, schůzka se šéfem Mosadu). Ale: posílení je zatím spíše deklarativní a formální; konkrétní výsledky (přesun ambasády do Jeruzaléma) nejsou realizovány, pouze diskutovány.",
+      "comment_en": "Foreign Minister Macinka actively conducts working visits and initiates business forums focused on economic and defense cooperation. The government has formally strengthened relations with Israel (memoranda, economic forum, Mossad meeting). However: strengthening is so far largely declarative and formal; concrete results (embassy relocation to Jerusalem) are not implemented, only discussed.",
+      "change_cs": "Ministr Macinka navštívil Izrael 13.–14. 7. 2026 a podepsal memoranda o ekonomické spolupráci; slíbil blokaci evropských sankcí vůči Izraeli.",
+      "change_en": "Foreign Minister Macinka visited Israel on July 13–14, 2026 and signed economic cooperation memoranda; promised to block EU sanctions against Israel.",
+      "sources": [
+        "https://www.blesk.cz/clanek/zpravy-politika/843966/darky-do-vezeni-zadni-migranti-a-schuzka-s-sefem-mosadu-jak-vypadala-cesta-ministra-macinky-do-izraele.html",
+        "https://www.blesk.cz/clanek/zpravy-politika/839863/macinka-po-jednani-se-saarem-slibil-blokaci-evropskych-sankci-vuci-izraeli.html",
+        "https://domaci.hn.cz/c1-67845960-macinka-odleti-do-spojenych-statu-jako-pozorovatel-se-zucastni-prvniho-zasedani-trumpovy-rady-miru"
+      ],
+      "model": "claude-haiku-4-5-20251001",
+      "original": {
+        "comment_cs": "Ministr zahraničí Macinka intenzivně vede pracovní návštěvy a iniciuje podnikatelská fóra zaměřená na ekonomickou a obrannou spolupráci. Vláda formálně posílila vztahy s Izraelem (memoranda, ekonomické fórum, schůzka se Mosadu). Ale: posílení je zatím spíše deklarativní a formální; konkrétní výsledky (přesun ambasády do Jeruzaléma) nejsou realizovány, pouze diskutovány."
+      },
+      "proofread_model": "claude-sonnet-4-6"
+    },
+    {
+      "id": "5.3",
+      "date": "2027-01-01",
+      "status": "declared",
+      "evidence": "Vláda deklaruje podporu diplomatickému řešení a potvrzuje roli dalších aktérů. Babiš se účastní diskusí o mírových plánech (summit v Dublinu 12. 11. 2026 se Zelenským); Česko se účastní Trumpovy Rady míru jako pozorovatel (únor 2026); Babiš v prosinci 2026 vyjádřil přání, aby rok 2027 byl rokem míru. Ale: vláda se aktivně nezapojila do vedení mírových jednání; Česko není mezi státy, které Evropu zastupují v mírových rozhovorech (Francie, Německo, Itálie, Polsko, Spojené království)",
+      "evidence_date": "2026-11-12",
+      "unverifiable": false,
+      "comment_cs": "Vláda deklaruje podporu diplomatickému řešení a potvrzuje roli dalších aktérů. Česko se účastní diskusí o mírových plánech a podporuje Ukrajinu. Ale: vláda se aktivně nezapojila do vedení mírových jednání; Česko není mezi státy, které Evropu zastupují v mírových rozhovorech; jde o pasivní účast a deklarace bez aktivní role.",
+      "comment_en": "The government declares support for diplomatic resolution and confirms the role of other actors. Czech Republic participates in discussions about peace plans and supports Ukraine. However: the government has not actively engaged in leading peace negotiations; Czech Republic is not among the states representing Europe in peace talks; this is passive participation and declarations without an active role.",
+      "change_cs": "Babiš jednal se Zelenským v Dublinu 12. 11. 2026 o možnostech ukončení války; Česko není mezi státy, které Evropu zastupují v mírových rozhovorech.",
+      "change_en": "Babiš met with Zelenskyy in Dublin on November 12, 2026 to discuss options for ending the war; Czech Republic is not among the states representing Europe in peace talks.",
+      "sources": [
+        "https://www.blesk.cz/clanek/zpravy-valka-na-ukrajine/852720/jednani-o-miru-na-ukrajine-babis-rekl-kdo-bude-zastupovat-evropu.html",
+        "https://www.forum24.cz/evropa-si-zvolila-sve-vyjednavace-u-mirovych-rozhovoru-o-ukrajine-ji-zastoupi-petice-statu-a-eu",
+        "https://www.echo24.cz/a/HKtmX/zpravy-domov-2027-bude-rok-miru-babis-rekl-ze-jeste-nedavno-se-o-miru-skoro-nesmelo-mluvit"
+      ],
+      "model": "claude-haiku-4-5-20251001"
+    },
+    {
+      "id": "5.4",
+      "date": "2027-01-01",
+      "status": "broken",
+      "evidence": "Babiš na jednání Evropské rady v prosinci 2025 podpořil úvěr 90 miliard eur pro Ukrajinu, ale Česku vyjednal výjimku – ČR za půjčku finančně ručit nebude, stejně jako Maďarsko a Slovensko. Analytici označují postoj za porušení slibu obrany jednomyslnosti a solidarity s Ukrajinou; vláda ustoupila od garancí pro Ukrajinu spolu s Maďarskem a Slovenskem, což je v rozporu se slibem hájit jednomyslnost EU",
+      "evidence_date": "2025-12-15",
+      "unverifiable": false,
+      "comment_cs": "Vláda porušila slib obrany jednomyslnosti a sdílené pozice. Namísto vedení jednotného postupu EU Česko ustoupilo (spolu s Maďarskem a Slovenskem) od garancí pro Ukrajinu. Babiš se přihlásil k pragmatické politice, která upřednostňuje české zájmy před solidaritou s Ukrajinou, což je v rozporu se slibem hájit jednomyslnost.",
+      "comment_en": "The government violated its pledge to defend unanimity and shared positions. Instead of leading a unified EU approach, Czech Republic backed down (together with Hungary and Slovakia) from guarantees for Ukraine. Babiš embraced pragmatic politics prioritizing Czech interests over solidarity with Ukraine, contradicting the pledge to defend unanimity.",
+      "change_cs": "Babiš vyjednal výjimku pro Česko z finančních záruk za úvěr Ukrajině; vláda se přihlásila k pragmatické politice upřednostňující české zájmy.",
+      "change_en": "Babiš negotiated an exemption for Czech Republic from financial guarantees for Ukraine loan; government embraced pragmatic politics prioritizing Czech interests.",
+      "sources": [
+        "https://www.ceskenoviny.cz/zpravy/2762624",
+        "https://www.ceskenoviny.cz/zpravy/2814626"
+      ],
+      "model": "claude-haiku-4-5-20251001"
+    },
+    {
+      "id": "5.5",
+      "date": "2027-01-01",
+      "status": "fulfilled",
+      "evidence": "Vláda skutečně zrušila samostatný post ministra pro evropské záležitosti. Opatření bylo uskutečněno během formování kabinetu v prosinci 2025 a je plně účinné. Agendu převzal premiér, kterému pomáhá ministr zahraničí.",
+      "evidence_date": "2025-12-15",
+      "unverifiable": false,
+      "comment_cs": "Vláda skutečně zrušila samostatný post ministra pro evropské záležitosti. Opatření bylo uskutečněno během formování kabinetu a je plně účinné. Agendu převzal premiér, kterému pomáhá ministr zahraničí. Slib byl splněn bez výhrad.",
+      "comment_en": "The government actually abolished the separate position of minister for European affairs. The measure was implemented during cabinet formation and is fully effective. The agenda was taken over by the prime minister, assisted by the foreign minister. The pledge was fulfilled without reservations.",
+      "change_cs": "beze změny",
+      "change_en": "no change",
+      "sources": [
+        "https://vlada.gov.cz/cz/vlada/programove-prohlaseni/programove-prohlaseni-vlady-224629/"
+      ],
+      "model": "claude-haiku-4-5-20251001"
+    },
+    {
+      "id": "5.6",
+      "date": "2027-01-01",
+      "status": "partial",
+      "evidence": "Vláda formálně iniciovala podporu ekonomické diplomacie a diverzifikace: porady, návštěvy ministrů, podnikatelská fóra, jednání o energetice a zbrojním průmyslu. Ministr Macinka vedl pracovní návštěvy do Izraele (7/2026), USA (2/2026), iniciuje návštěvy do Ázerbájdžánu, Kazachstánu, Uzbekistánu. Babiš v prosinci 2026 vyzdvihl návrat k pragmatické ekonomické diplomacii. Ale: konkrétní výsledky diverzifikace exportu nejsou doloženy; jde spíše o deklarace a iniciace bez měřitelného dopadu",
+      "evidence_date": "2026-12-25",
+      "unverifiable": false,
+      "comment_cs": "Vláda formálně iniciovala podporu ekonomické diplomacie a diverzifikace: porady, návštěvy ministrů, podnikatelská fóra, jednání o energetice a zbrojním průmyslu. Ministr Macinka vede intenzivní pracovní návštěvy. Ale: konkrétní výsledky diverzifikace exportu nejsou doloženy; jde spíše o deklarace a iniciace bez měřitelného dopadu na strukturu či objem exportu.",
+      "comment_en": "The government formally initiated support for economic diplomacy and diversification: meetings, ministerial visits, business forums, discussions on energy and defense industry. Foreign Minister Macinka conducts intensive working visits. However: concrete results of export diversification are not documented; these are rather declarations and initiatives without measurable impact on export structure or volume.",
+      "change_cs": "Babiš v prosinci 2026 vyzdvihl návrat k pragmatické ekonomické diplomacii a podporu tuzemských podniků na zahraničních trzích.",
+      "change_en": "Babiš highlighted in December 2026 the return to pragmatic economic diplomacy and support for domestic businesses on foreign markets.",
+      "sources": [
+        "https://www.echo24.cz/a/HKtmX/zpravy-domov-2027-bude-rok-miru-babis-rekl-ze-jeste-nedavno-se-o-miru-skoro-nesmelo-mluvit",
+        "https://vlada.gov.cz/cz/vlada/programove-prohlaseni/programove-prohlaseni-vlady-224629/",
+        "https://www.blesk.cz/clanek/zpravy-politika/843966/darky-do-vezeni-zadni-migranti-a-schuzka-s-sefem-mosadu-jak-vypadala-cesta-ministra-macinky-do-izraele.html"
+      ],
+      "model": "claude-haiku-4-5-20251001"
+    },
+    {
+      "id": "6.1",
+      "date": "2027-01-01",
+      "status": "in_progress",
+      "evidence": "Vláda 9. února 2026 schválila novelu trestního zákoníku zpřísňující boj proti obchodování s lidmi; ministr Tejc 14. září 2026 deklaroval postoj na nutnost zpřísnění trestů za násilí",
+      "evidence_date": "2026-02-09",
+      "unverifiable": false,
+      "comment_cs": "Ano, ale s výhradami: Vláda schválila novelu trestního zákoníku zaměřenou na ochranu obětí obchodování s lidmi (9. února 2026) a ministr Tejc deklaruje postoj k zpřísnění trestů za násilí na zranitelných skupinách. Legislativní proces však není dokončen – návrh je stále v Poslanecké sněmovně.",
+      "comment_en": "Yes, but with caveats: The government approved an amendment to the Criminal Code focused on protecting trafficking victims (February 9, 2026) and Minister Tejc declares a position on tightening penalties for violence against vulnerable groups. However, the legislative process is not complete – the proposal is still in the Chamber of Deputies.",
+      "change_cs": "Ministr Tejc 17. prosince 2026 navrhuje rozšířit meze nutné obrany při obraně obydlí a ochranu zdravotníků.",
+      "change_en": "Minister Tejc on December 17, 2026 proposes to expand the scope of self-defense when defending a home and protection of healthcare workers.",
+      "sources": [
+        "https://uv.gov.cz/cz/media-centrum/aktualne/vlada-schvalila-navrh-zprisnujici-boj-proti-obchodovani-s-lidmi-225221/",
+        "https://vlada.gov.cz/cz/media-centrum/tiskove-konference/tiskova-konference-po-jednani-vlady--14--zari-2026-228790/",
+        "https://denikn.cz/minuta/2293001"
+      ],
+      "model": "claude-haiku-4-5-20251001"
+    },
+    {
+      "id": "6.2",
+      "date": "2027-01-01",
+      "status": "partial",
+      "evidence": "Zákon č. 270/2025 Sb. vyhlášen 1. ledna 2026, ale nabyl účinnosti 1. července 2025 – je dílem předchozí vlády; nová vláda od 15. prosince 2025 nepřijala vlastní protidrogovou novelu",
+      "evidence_date": "2025-07-01",
+      "unverifiable": false,
+      "comment_cs": "Ne, ale s náznaky: Rozsáhlá protidrogová novela č. 270/2025 Sb. nabyla účinnosti 1. července 2025, tedy před nástupem vlády 15. prosince 2025, a je dílem Fialovy vlády. Nová vláda nepředložila vlastní protidrogovou novelu, pouze deklaruje postoj v programovém prohlášení.",
+      "comment_en": "No, but with hints: The comprehensive drug-related amendment No. 270/2025 Coll. came into effect on July 1, 2025, before the government took office on December 15, 2025, and is the work of the Fiala government. The new government has not submitted its own drug-related amendment, only declaring its position in the program statement.",
+      "change_cs": "Beze změny.",
+      "change_en": "No change.",
+      "sources": [
+        "https://vlada.gov.cz/cz/vlada/programove-prohlaseni/programove-prohlaseni-vlady-224629/"
+      ],
+      "model": "claude-haiku-4-5-20251001"
+    },
+    {
+      "id": "6.3",
+      "date": "2027-01-01",
+      "status": "in_progress",
+      "evidence": "Vláda 2. března 2026 podpořila poslanecký návrh na znovuzavedení trestnosti neplacení výživného; návrh je v legislativním procesu v Poslanecké sněmovně",
+      "evidence_date": "2026-03-02",
+      "unverifiable": false,
+      "comment_cs": "Ano, ale s výhradami: Vláda 2. března 2026 podpořila poslanecký návrh na znovuzavedení trestnosti neplacení výživného (s podmínkou, že trvá déle než 4 měsíce a je úmyslné). Návrh je v legislativním procesu, ale nebyl dosud schválen Sněmovnou – proces není dokončen.",
+      "comment_en": "Yes, but with caveats: The government on March 2, 2026 supported a parliamentary proposal to reintroduce criminal liability for non-payment of maintenance (with the condition that it lasts longer than 4 months and is intentional). The proposal is in the legislative process but has not yet been approved by the Chamber – the process is not complete.",
+      "change_cs": "Beze změny.",
+      "change_en": "No change.",
+      "sources": [
+        "https://vlada.gov.cz/cz/media-centrum/tiskove-konference/tiskova-konference-po-jednani-vlady--2--brezna-2026-225571/",
+        "https://uv.gov.cz/cz/media-centrum/aktualne/vlada-andreje-babise-se-zabyvala-aktualni-situaci-na-blizkem-vychode-a-podporila-navrh-na-zprisneni-trestu-za-umyslne-neplaceni-vyzivneho-225569"
+      ],
+      "model": "claude-haiku-4-5-20251001"
+    },
+    {
+      "id": "6.4",
+      "date": "2027-01-01",
+      "status": "declared",
+      "evidence": "Ministr Tejc 14. září 2026 deklaroval postoj na nutnost jasných pravidel nutné obrany; 17. prosince 2026 navrhuje rozšíření mezí nutné obrany",
+      "evidence_date": "2026-09-14",
+      "unverifiable": false,
+      "comment_cs": "Ne, ale s náznaky: Programové prohlášení slibuje jasná pravidla nutné obrany. Vláda však nepřijala konkrétní legislativní návrh – pouze deklaruje postoj. Ministr Tejc 14. září 2026 zdůrazňuje nutnost dbát na to, aby obránce nebyl dlouhodobě vystaven trestnímu stíhání, a 17. prosince 2026 navrhuje rozšíření mezí nutné obrany.",
+      "comment_en": "No, but with hints: The program statement promises clear self-defense rules. However, the government has not adopted a specific legislative proposal – it only declares its position. Minister Tejc on September 14, 2026 emphasizes the need to ensure that a defender is not long exposed to criminal prosecution, and on December 17, 2026 proposes expanding the scope of self-defense.",
+      "change_cs": "Ministr Tejc 17. prosince 2026 navrhuje konkrétní rozšíření mezí nutné obrany při obraně obydlí.",
+      "change_en": "Minister Tejc on December 17, 2026 proposes specific expansion of self-defense scope when defending a home.",
+      "sources": [
+        "https://vlada.gov.cz/cz/vlada/programove-prohlaseni/programove-prohlaseni-vlady-224629/",
+        "https://vlada.gov.cz/cz/media-centrum/tiskove-konference/tiskova-konference-po-jednani-vlady--14--zari-2026-228790/",
+        "https://denikn.cz/minuta/2293001"
+      ],
+      "model": "claude-haiku-4-5-20251001",
+      "original": {
+        "comment_cs": "Ne, ale s náznaky: Programové prohlášení slibuje jasná pravidla nutné obrany. Vláda však nepřijala konkrétní legislativní návrh – pouze deklaruje postoj. Ministr Tejc 14. září 2026 zdůrazňuje nutnost dbát na to, aby se obránce nebyl dlouhodobě vystaven trestnímu stíhání, a 17. prosince 2026 navrhuje rozšíření mezí nutné obrany."
+      },
+      "proofread_model": "claude-sonnet-4-6"
+    },
+    {
+      "id": "6.5",
+      "date": "2027-01-01",
+      "status": "in_progress",
+      "evidence": "Vláda 26. října 2026 schválila novelu trestního řádu omezující pravomoci odvolacích soudů; návrh novely občanského soudního řádu je v 1. čtení v Poslanecké sněmovně (navržen na pořad 34. schůze od 13. října 2026)",
+      "evidence_date": "2026-10-26",
+      "unverifiable": false,
+      "comment_cs": "Ano, ale s velkými výhradami: Vláda 26. října 2026 schválila novelu trestního řádu omezující pravomoci odvolacích soudů. Návrh novely občanského soudního řádu je v legislativním procesu (1. čtení). Kritici však upozorňují, že novela trestního řádu může nahrávat konkrétní osobě (premiérovi Babišovi v kauze Čapí hnízdo) a omezuje nezávislost justice.",
+      "comment_en": "Yes, but with major caveats: The government on October 26, 2026 approved an amendment to the Criminal Procedure Code limiting the powers of appellate courts. The draft amendment to the Civil Procedure Code is in the legislative process (first reading). However, critics point out that the Criminal Procedure Code amendment may benefit a specific person (Premier Babiš in the Čapí hnízdo case) and limits judicial independence.",
+      "change_cs": "Vláda 26. října 2026 schválila novelu trestního řádu; návrh občanského soudního řádu je v 1. čtení.",
+      "change_en": "The government on October 26, 2026 approved an amendment to the Criminal Procedure Code; the draft Civil Procedure Code is in first reading.",
+      "sources": [
+        "https://www.novinky.cz/clanek/domaci-zadne-dalsi-capi-hnizdo-vlada-omezila-praktiky-odvolacich-soudu-40605011",
+        "https://www.ceskenoviny.cz/zpravy/2892778",
+        "https://www.irozhlas.cz/zpravy-domov/opatreni-zmeny-zakony-ve-prospech-babise-agrofertu-zdravotnictvi-stret-zajmu_2612230500_tec"
+      ],
+      "model": "claude-haiku-4-5-20251001"
+    },
+    {
+      "id": "6.6",
+      "date": "2027-01-01",
+      "status": "broken",
+      "evidence": "Programové prohlášení (5. ledna 2026) slibuje nástupní plat vězeňské služby 50 tisíc Kč; ministr Tejc však deklaruje postoj bez konkrétního legislativního kroku; vláda nenalezla finanční prostředky",
+      "evidence_date": "2026-01-05",
+      "unverifiable": false,
+      "comment_cs": "Ne, slib porušen: Programové prohlášení (5. ledna 2026) slibuje nástupní plat vězeňské služby 50 tisíc Kč. Vláda však nepřijala konkrétní legislativní opatření – pouze deklaruje postoj. Ministr Tejc neuvedl konkrétní termín ani finanční zajištění. Slib zůstává nesplněn.",
+      "comment_en": "No, promise broken: The program statement (January 5, 2026) promises an entry salary for the Prison Service of 50,000 CZK. However, the government has not taken specific legislative action – it only declares its position. Minister Tejc did not specify a timeline or financial provision. The promise remains unfulfilled.",
+      "change_cs": "Beze změny.",
+      "change_en": "No change.",
+      "sources": [
+        "https://vlada.gov.cz/cz/vlada/programove-prohlaseni/programove-prohlaseni-vlady-224629/",
+        "https://www.psp.cz/eknih/2025ps/stenprot/005schuz/bqbs/b01105101.htm"
+      ],
+      "model": "claude-haiku-4-5-20251001",
+      "original": {
+        "comment_cs": "Ne, slib porušen: Programové prohlášení (5. ledna 2026) slibuje nástupní plat vězeňské služby 50 tisíc Kč. Vláda však nepřijala konkrétní legislativní opatření – pouze deklaruje postoj. Ministr Tejc neuvedl konkrétní termín ani finanční zajištění. Slib zůstává neplnění."
+      },
+      "proofread_model": "claude-sonnet-4-6"
+    },
+    {
+      "id": "6.7",
+      "date": "2027-01-01",
+      "status": "partial",
+      "evidence": "Elektronické náramky byly zavedeny již předchozí vládou (spuštění červen 2024); ministr Tejc aktivně prosazuje jejich rozšíření a alternativní tresty; vláda deklaruje postoj v programovém prohlášení",
+      "evidence_date": "2026-01-05",
+      "unverifiable": false,
+      "comment_cs": "Ano, ale s výhradami: Elektronické náramky byly zavedeny již předchozí vládou (spuštění červen 2024), nová vláda je neimplementovala. Ministr Tejc však aktivně prosazuje jejich rozšíření a alternativní tresty. Vláda deklaruje postoj v programovém prohlášení, ale konkrétní legislativní kroky nejsou doloženy.",
+      "comment_en": "Yes, but with caveats: Electronic monitoring bracelets were introduced by the previous government (launched June 2024), the new government did not implement them. However, Minister Tejc actively promotes their expansion and alternative sentences. The government declares its position in the program statement, but specific legislative steps are not documented.",
+      "change_cs": "Ministr Tejc 14. září 2026 deklaruje postoj k rozšíření elektronických náramků a alternativních trestů.",
+      "change_en": "Minister Tejc on September 14, 2026 declares a position on expanding electronic monitoring bracelets and alternative sentences.",
+      "sources": [
+        "https://vlada.gov.cz/cz/vlada/programove-prohlaseni/programove-prohlaseni-vlady-224629/",
+        "https://vlada.gov.cz/cz/media-centrum/tiskove-konference/tiskova-konference-po-jednani-vlady--14--zari-2026-228790/",
+        "https://www.forum24.cz/vlada-urcuje-smer-zalobcum-maji-se-ridit-jejimi-prioritami-rika-tejc"
+      ],
+      "model": "claude-haiku-4-5-20251001",
+      "original": {
+        "change_cs": "Ministr Tejc 14. září 2026 deklaruje postoj na rozšíření elektronických náramků a alternativních trestů."
+      },
+      "proofread_model": "claude-sonnet-4-6"
+    },
+    {
+      "id": "7.1",
+      "date": "2027-01-01",
+      "status": "fulfilled",
+      "evidence": "Vláda schválila usnesení č. 1022/2025 o převzetí poplatků za POZE státem od 1. 1. 2026; Energetický regulační úřad od 1. 1. 2026 snížil částku pro výpočet poplatku POZE na nulu, čímž došlo ke snížení regulované složky ceny elektřiny o 15,1 % u domácností",
+      "evidence_date": "2025-12-15",
+      "unverifiable": false,
+      "comment_cs": "Ano, splněno: Stát převzal poplatky za POZE od 1. 1. 2026, domácnosti a firmy je již neplatí. Regulované ceny elektřiny klesly o 15,1 % u domácností. Opatření bylo schváleno předchozí vládou, ale tato vláda jej potvrdila a pokračuje v něm i pro rok 2027.",
+      "comment_en": "Yes, fulfilled: The state took over POZE fees from 1 January 2026; households and businesses no longer pay them. Regulated electricity prices fell by 15.1% for households. The measure was approved by the previous government but this government confirmed it and continues it for 2027.",
+      "change_cs": "Beze změny.",
+      "change_en": "No change.",
+      "sources": [
+        "https://www.ceskenoviny.cz/zpravy/stat-pristi-rok-opet-prevezme-poplatky-za-poze-zaplati-zhruba-41-miliard-kc/2877544",
+        "https://demagog.cz/vyrok/25056",
+        "https://ct24.ceskatelevize.cz/clanek/domaci/platby-za-obnovitelne-zdroje-se-zcela-presunou-na-stat-368357"
+      ],
+      "model": "claude-haiku-4-5-20251001"
+    },
+    {
+      "id": "7.3",
+      "date": "2027-01-01",
+      "status": "in_progress",
+      "evidence": "",
+      "evidence_date": "",
+      "unverifiable": false,
+      "comment_cs": "Ano, ale s pokrokem: Valná hromada ČEZ schválila 1. 6. 2026 rozdělení firmy na výrobní část (100 % státu) a distribuční dceřinu (51 % ČEZ, 49 % k prodeji). Nová dceřiná společnost ČEZ Energy by měla vzniknout do konce prvního čtvrtletí 2027. Peníze z prodeje 49 % mají financovat výkup akcií od minoritních akcionářů, čímž by stát získal 100 % kontrolu nad výrobou. Proces pokračuje podle harmonogramu.",
+      "comment_en": "Yes, but with progress: ČEZ shareholders approved on 1 June 2026 the split into a production part (100% state) and a distribution subsidiary (51% ČEZ, 49% for sale). The new subsidiary ČEZ Energy should be created by end of Q1 2027. Proceeds from selling 49% are to finance buyout of minority shareholders' shares, giving the state 100% control over production. Process continues on schedule.",
+      "change_cs": "Beze změny.",
+      "change_en": "No change.",
+      "sources": [
+        "https://www.e15.cz/byznys/prumysl-a-energetika/velke-deleni-cez-zacina-nova-dcerina-firma-pro-distribuci-a-prodej-vznikne-v-roce-2027-1432372",
+        "https://www.ceskenoviny.cz/zpravy/energetika-2027-rozdeleni-cez-pokracovani-dukovan-ci-start-novych-povolenek/2921231",
+        "https://ct24.ceskatelevize.cz/clanek/ekonomika/bilance-rozdeleni-cezu-je-vysokou-hrou-o-250-miliard-korun-375574"
+      ],
+      "model": "claude-haiku-4-5-20251001"
+    },
+    {
+      "id": "7.4",
+      "date": "2027-01-01",
+      "status": "in_progress",
+      "evidence": "",
+      "evidence_date": "",
+      "unverifiable": false,
+      "comment_cs": "Ano, ale s dlouhým časovým horizontem: Přípravy stavby Dukovany 5–6 pokračují podle plánu. Geologický průzkum probíhá, stavební povolení se očekává v roce 2027, samotná stavba by měla začít v roce 2029 a první blok by měl být spuštěn v roce 2036. Přípravy Temelín 3–4 nejsou v dostupných zdrojích zmíněny jako aktivní.",
+      "comment_en": "Yes, but with long time horizon: Preparations for Dukovany 5–6 continue on schedule. Geological survey is underway, building permit expected in 2027, construction to start in 2029, first block to run in 2036. Preparations for Temelín 3–4 are not mentioned as active in available sources.",
+      "change_cs": "Beze změny.",
+      "change_en": "No change.",
+      "sources": [
+        "https://www.e15.cz/byznys/prumysl-a-energetika/jake-milniky-cekaji-dostavbu-dukovan-investor-odhalil-plany-objevuji-se-prvni-naznaky-zpozdeni-1438298",
+        "https://ct24.ceskatelevize.cz/clanek/domaci/ministr-havlicek-predstavi-dalsi-kroky-ke-stavbe-novych-bloku-dukovan-370374"
+      ],
+      "model": "claude-haiku-4-5-20251001"
+    },
+    {
+      "id": "7.5",
+      "date": "2027-01-01",
+      "status": "in_progress",
+      "evidence": "",
+      "evidence_date": "",
+      "unverifiable": false,
+      "comment_cs": "Ano, ale v přípravné fázi: Vláda pokračuje v přípravě podmínek pro SMR. Ministr Havlíček podepsal v červenci 2026 memorandum s ČEZ a Rolls-Royce SMR o přípravě lokalit Dětmarovice a Temelín. Legislativní rámec pro SMR se připravuje, ale konkrétní legislativní kroky nejsou v dostupných zdrojích doloženy.",
+      "comment_en": "Yes, but in preparatory phase: Government continues preparing conditions for SMR. Minister Havlíček signed in July 2026 a memorandum with ČEZ and Rolls-Royce SMR on preparing sites Dětmarovice and Temelín. Legislative framework for SMR is being prepared, but specific legislative steps are not documented in available sources.",
+      "change_cs": "Beze změny.",
+      "change_en": "No change.",
+      "sources": [
+        "https://www.ceskenoviny.cz/zpravy/energetika-2027-rozdeleni-cez-pokracovani-dukovan-ci-start-novych-povolenek/2921231"
+      ],
+      "model": "claude-haiku-4-5-20251001"
+    },
+    {
+      "id": "7.6",
+      "date": "2027-01-01",
+      "status": "partial",
+      "evidence": "Vláda schválila opatření obecné povahy (6. srpna 2026) a následně přijala zákon č. 63/2026 Sb. o kapacitních mechanismech; Evropská komise schválila kapacitní mechanismy v červenci 2026",
+      "evidence_date": "2026-08-06",
+      "unverifiable": false,
+      "comment_cs": "Ano, ale s výhradami: Kapacitní mechanismy byly zavedeny opatřením obecné povahy a zákonem č. 63/2026 Sb. Evropská komise je schválila v červenci 2026. Urychlení plynových zdrojů pokračuje, ale konkrétní výsledky v podobě nových kapacit nejsou v dostupných zdrojích doloženy. Opatření je formálně zavedeno, ale reálný dopad na energetickou bezpečnost se teprve projeví.",
+      "comment_en": "Yes, but with reservations: Capacity mechanisms were introduced by general measure and law no. 63/2026 Coll. European Commission approved them in July 2026. Acceleration of gas sources continues, but specific results in new capacities are not documented in available sources. Measure is formally introduced, but real impact on energy security will emerge over time.",
+      "change_cs": "Beze změny.",
+      "change_en": "No change.",
+      "sources": [
+        "https://www.ceskenoviny.cz/zpravy/energetika-2027-rozdeleni-cez-pokracovani-dukovan-ci-start-novych-povolenek/2921231"
+      ],
+      "model": "claude-haiku-4-5-20251001",
+      "original": {
+        "comment_cs": "Ano, ale s výhradami: Kapacitní mechanismy byly zavedeny opatřením obecné povahy a zákonem č. 63/2026 Sb. Evropská komise je schválila v červenci 2026. Urychleníplynových zdrojů pokračuje, ale konkrétní výsledky v podobě nových kapacit nejsou v dostupných zdrojích doloženy. Opatření je formálně zavedeno, ale reálný dopad na energetickou bezpečnost se teprve projeví."
+      },
+      "proofread_model": "claude-sonnet-4-6"
+    },
+    {
+      "id": "7.8",
+      "date": "2027-01-01",
+      "status": "in_progress",
+      "evidence": "",
+      "evidence_date": "",
+      "unverifiable": false,
+      "comment_cs": "Ano, ale s pokrokem: Zákon o podpoře startupů nebyl zahrnut do programového prohlášení vlády jako samostatný bod, ale vláda jej představila 27. srpna 2026 s konkrétním návrhem. Legislativní proces probíhá, ale zákon dosud nebyl schválen Sněmovnou. Vláda deklaruje podporu startupů prostřednictvím systému rychlejších daňových odpisů místo dotací.",
+      "comment_en": "Yes, but with progress: The startup support law was not included in the government's program statement as a separate item, but the government presented it on 27 August 2026 with a specific proposal. Legislative process is ongoing, but the law has not yet been approved by the Chamber. Government declares startup support through faster tax depreciation system instead of subsidies.",
+      "change_cs": "Beze změny.",
+      "change_en": "No change.",
+      "sources": [
+        "https://domaci.hn.cz/c1-67807420-ano-spd-a-motoriste-predstavili-navrh-programoveho-prohlaseni-slibili-zestatnit-vyrobu-cez-a-odmitnout-emisni-povolenky-pro-domacnosti"
+      ],
+      "model": "claude-haiku-4-5-20251001"
+    },
+    {
+      "id": "8.1",
+      "date": "2027-01-01",
+      "status": "in_progress",
+      "evidence": "",
+      "evidence_date": "",
+      "unverifiable": false,
+      "comment_cs": "Stavba D11 Jaroměř–Trutnov (19,6 km za 9,08 mld. Kč) byla zahájena v dubnu 2026 a probíhá podle harmonogramu; hotova má být v září 2029, nikoli do 2029, jak slib slibuje. Úsek Trutnov–Polsko se staví od října 2024 a měl by být hotov v roce 2028. Slib tedy není splněn, ale stavba pokračuje.",
+      "comment_en": "Construction of D11 Jaroměř–Trutnov (19.6 km for CZK 9.08 billion) began in April 2026 and is proceeding on schedule; completion is planned for September 2029, not by 2029 as promised. The Trutnov–Poland section has been under construction since October 2024 and should be completed in 2028. The commitment is not yet fulfilled, but construction continues.",
+      "change_cs": "Beze změny.",
+      "change_en": "No change.",
+      "sources": [
+        "https://krkonossky.denik.cz/zpravy-region/stavba-dalnice-d11-jaromer-trutnov-zacala-odbouchlo-ji-patnact-kladivek/",
+        "https://ct24.ceskatelevize.cz/clanek/regiony/rsd-zahajilo-stavbu-posledniho-useku-d11-372165",
+        "https://nachodsky.denik.cz/z-regionu/stavba-dalnice-d11-jaromer-trutnov-zacala-odbouchlo-ji-patnact-kladivek-20260408.html"
+      ],
+      "model": "claude-haiku-4-5-20251001",
+      "original": {
+        "comment_cs": "Stavba D11 Jaroměř–Trutnov (19,6 km za 9,08 mld. Kč) byla zahájena v dubnu 2026 a probíhá podle harmonogramu; hotova má být v září 2029, nikoli do 2029 jak slib slibuje. Úsek Trutnov–Polsko se staví od října 2024 a měl by být hotov v roce 2028. Slib tedy není splněn, ale stavba pokračuje."
+      },
+      "proofread_model": "claude-sonnet-4-6"
+    },
+    {
+      "id": "8.4",
+      "date": "2027-01-01",
+      "status": "partial",
+      "evidence": "",
+      "evidence_date": "",
+      "unverifiable": false,
+      "comment_cs": "Pendolino jezdí na 200 km/h pouze na dvou úsecích jižního koridoru (Votice–Sudoměřice a Soběslav–Doubí), nikoli na všech koridorech, jak slib slibuje. Slib se týkal zvýšení na koridorech obecně; dosavadní pokrok je omezen na jeden koridor a dva úseky. Další zrychlení se plánují, ale nejsou realizována.",
+      "comment_en": "Pendolino operates at 200 km/h only on two sections of the southern corridor (Votice–Sudoměřice and Soběslav–Doubí), not on all corridors as the commitment suggests. The pledge concerned speed increases on corridors generally; current progress is limited to one corridor and two sections. Further acceleration is planned but not yet implemented.",
+      "change_cs": "Beze změny.",
+      "change_en": "No change.",
+      "sources": [
+        "https://md.gov.cz/Media/Media-a-tiskove-zpravy/Rekordni-sprint-na-jih-Cech-Pendolino-zacalo-jezd",
+        "https://ceskobudejovicky.denik.cz/ctenar-reporter/predvolebni-pendolino-20250930.html",
+        "https://denikn.cz/minuta/1713741/"
+      ],
+      "model": "claude-haiku-4-5-20251001",
+      "original": {
+        "comment_cs": "Pendolino jezdí na 200 km/h pouze na dvou úsecích jižního koridoru (Votice–Sudoměřice a Soběslav–Doubí), nikoli na všech koridorech jak slib slibuje. Slib se týkal zvýšení na koridorech obecně; dosavadní pokrok je omezen na jeden koridor a dva úseky. Další zrychlení se plánují, ale nejsou realizovány."
+      },
+      "proofread_model": "claude-sonnet-4-6"
+    },
+    {
+      "id": "8.5",
+      "date": "2027-01-01",
+      "status": "in_progress",
+      "evidence": "",
+      "evidence_date": "",
+      "unverifiable": false,
+      "comment_cs": "Stavba železnice Praha–Letiště–Kladno pokračuje. Nejdelší etapa (15 km) z Ruzyně do Kladna byla zahájena v dubnu 2026 za 8,279 mld. Kč a měla by být hotova na přelomu 2027/2028. Propojení na letiště se začne stavět v roce 2027 a bude hotovo v roce 2030. Slib slibuje dokončení do 2029, což se nestihne.",
+      "comment_en": "Construction of the Prague–Airport–Kladno railway continues. The longest section (15 km) from Ruzyně to Kladno began in April 2026 for CZK 8.279 billion and should be completed by the end of 2027/beginning of 2028. The airport connection will begin construction in 2027 and be completed in 2030. The commitment promises completion by 2029, which will not be met.",
+      "change_cs": "Beze změny.",
+      "change_en": "No change.",
+      "sources": [
+        "https://www.irozhlas.cz/zpravy-domov/praha-je-zas-o-neco-bliz-k-vlakovemu-spojeni-na-letiste-modernizace-trati-do_2512181250_vdv",
+        "https://md.gov.cz/Media/Media-a-tiskove-zpravy/Podepsano-Stavba-nejdelsi-etapy-zeleznice-Praha-%E2%80%93",
+        "https://zpravy.aktualne.cz/domaci/podzemniho-nadrazi-na-letisti-vaclava-havla-ziskalo-pravomoc/r~69b06bcc8cc511f0ae9c0cc47ab5f122/"
+      ],
+      "model": "claude-haiku-4-5-20251001"
+    },
+    {
+      "id": "8.6",
+      "date": "2027-01-01",
+      "status": "in_progress",
+      "evidence": "",
+      "evidence_date": "",
+      "unverifiable": false,
+      "comment_cs": "Od ledna 2025 běží výhradní provoz ETCS na 622 km tratí (hlavní koridory). Plán počítá s pokrytím tranzitních koridorů a dalších 730 km do roku 2029–2031. Cíl do 2029 je částečně splnitelný, ale není dosud jasné, zda se všechny koridory stihnou.",
+      "comment_en": "Since January 2025, exclusive ETCS operation has been running on 622 km of tracks (main corridors). The plan includes coverage of transit corridors and an additional 730 km by 2029–2031. The 2029 target is partially achievable, but it remains unclear whether all corridors will be completed in time.",
+      "change_cs": "Beze změny.",
+      "change_en": "No change.",
+      "sources": [
+        "https://md.gov.cz/Media/Media-a-tiskove-zpravy/Reditelstvi-silnic-a-dalnic-zahajuje-vystavbu-(6)?returl=/Media"
+      ],
+      "model": "claude-haiku-4-5-20251001"
+    },
+    {
+      "id": "8.7",
+      "date": "2027-01-01",
+      "status": "partial",
+      "evidence": "",
+      "evidence_date": "",
+      "unverifiable": false,
+      "comment_cs": "Vláda deklaruje vrácení 75% slevy na jízdné pro studenty a seniory od 1. července 2027 (původně slibovala od 1. ledna 2027). Bez zajištěného financování v původním rozpočtu. Ministr Bednárik v září 2026 uvedl, že se hledá financování. Slib je tedy deklarován, ale bez právní záruky.",
+      "comment_en": "The government declares the return of 75% discounts on fares for students and seniors from 1 July 2027 (originally promised from 1 January 2027). Financing is not secured in the original budget. Minister Bednárik stated in September 2026 that financing is being sought. The commitment is thus declared but without legal guarantee.",
+      "change_cs": "Beze změny.",
+      "change_en": "No change.",
+      "sources": [],
+      "model": "claude-haiku-4-5-20251001"
+    },
+    {
+      "id": "8.8",
+      "date": "2027-01-01",
+      "status": "declared",
+      "evidence": "",
+      "evidence_date": "",
+      "unverifiable": false,
+      "comment_cs": "Vláda deklaruje odmítnutí zákazu spalovacích motorů od 2035 jako politickou pozici vůči EU. Premiér Babiš a ministr Turek (Motoristé) opakovaně vyjadřují nesouhlas s unijním nařízením. Jedná se však pouze o deklaraci postoje bez legislativního či exekutivního kroku.",
+      "comment_en": "The government declares rejection of the ban on combustion engines from 2035 as a political position toward the EU. Prime Minister Babiš and Minister Turek (Motoristé) repeatedly express disagreement with the EU regulation. However, this is merely a declaration of position without legislative or executive action.",
+      "change_cs": "Beze změny.",
+      "change_en": "No change.",
+      "sources": [],
+      "model": "claude-haiku-4-5-20251001"
+    },
+    {
+      "id": "9.2",
+      "date": "2027-01-01",
+      "status": "partial",
+      "evidence": "Valorizace od 1. 1. 2026 (2 000 Kč nebo 7 %) schválena předchozí vládou; nástupní plat zůstává pod cílem 50 tis. Kč; nové platové tabulky mají platit od 1. 2. 2027",
+      "evidence_date": "2027-02-01",
+      "unverifiable": false,
+      "comment_cs": "Vláda Babiše slibuje nástupní plat 50 tis. Kč do konce volebního období (2029), ale zatím jej nedosáhla. Valorizace od ledna 2026 byla dílem vlády Fialy; nové tabulky se připravují s účinností od února 2027, ale jejich konkrétní výše není dosud známa. Ministr Plaga potvrzuje závazek, ale bez doložitelného zvýšení na slíbený plat jde o částečné splnění.",
+      "comment_en": "The Babiš government promises an entry salary of 50,000 CZK by the end of the term (2029), but has not yet achieved it. The January 2026 raise was the work of the Fiala government; new tables are being prepared effective February 2027, but their specific amount is not yet known. Minister Plaga confirms the commitment, but without a documented increase to the promised salary, this is partial fulfillment.",
+      "change_cs": "Ministr Plaga oznámil, že nové platové tabulky budou platit nejdříve od 1. února 2027 místo původně plánovaného termínu.",
+      "change_en": "Minister Plaga announced that new salary tables will take effect no earlier than February 1, 2027, instead of the originally planned date.",
+      "sources": [
+        "https://m.echo24.cz/a/HGbM5/zpravy-svet-ucitele-dostanou-pridano-senat-se-zvyseni-tabulkove-platy-bude-zabyvat-v-lednu",
+        "https://vlada.gov.cz/cz/vlada/programove-prohlaseni/programove-prohlaseni-vlady-224629/"
+      ],
+      "model": "claude-haiku-4-5-20251001",
+      "original": {
+        "comment_en": "The Babiš government promises an entry salary of 50,000 CZK by the end of the term (2029), but has not yet achieved it. The January 2026 raise was the work of the Fiala government; new tables are being prepared effective February 2027, but their specific amount is not yet known. Minister Plaga confirms the commitment, but without documented increase to the promised salary, this is partial fulfillment."
+      },
+      "proofread_model": "claude-sonnet-4-6"
+    },
+    {
+      "id": "9.4",
+      "date": "2027-01-01",
+      "status": "in_progress",
+      "evidence": "",
+      "evidence_date": "",
+      "unverifiable": false,
+      "comment_cs": "Vláda slibuje zavést kariérní řád pro učitele a ředitele. Ministerstvo školství pod vedením Roberta Plagy připravuje systém profesního a kariérního rozvoje pedagogů, který je součástí priority na roky 2026–2029+. Legislativní proces je v počáteční fázi: první kolo sběru podnětů od pedagogů skončilo 25. listopadu 2026, druhé kolo je plánováno na únor 2027. Věcný záměr zákona o pedagogických pracovnících je plánován na rok 2027. Rozpor: vláda fakticky připravuje systém bez formálních kariérních stupňů a atestací, což se liší od slibovaného kariérního řádu s objektivně měřitelnými kritérii.",
+      "comment_en": "The government promises to introduce a career order for teachers and principals. The Ministry of Education under Robert Plaga is preparing a system of professional and career development for teachers, which is part of the priority for 2026–2029+. The legislative process is in its initial phase: the first round of feedback from teachers ended on 25 November 2026, with the second round planned for February 2027. The substantive proposal for the law on pedagogical workers is planned for 2027. Discrepancy: the government is actually preparing a system without formal career levels and attestations, which differs from the promised career order with objectively measurable criteria.",
+      "change_cs": "Ministerstvo pokračuje v konzultacích s pedagogy; druhé kolo sběru podnětů je plánováno na únor 2027.",
+      "change_en": "The ministry continues consultations with teachers; the second round of feedback collection is planned for February 2027.",
+      "sources": [
+        "https://profesnirozvoj.msmt.gov.cz/",
+        "https://msmt.gov.cz/aktuality/msmt-pripravuje-novy-system-profesniho-a-karierniho-rozvoje-pedagogu",
+        "https://vlada.gov.cz/cz/vlada/programove-prohlaseni/programove-prohlaseni-vlady-224629/"
+      ],
+      "model": "claude-haiku-4-5-20251001"
+    },
+    {
+      "id": "9.5",
+      "date": "2027-01-01",
+      "status": "in_progress",
+      "evidence": "Vláda schválila 19. 10. 2026 novelu o financování asistentů pedagoga; novela čeká na schválení Sněmovny; účinnost od září 2027",
+      "evidence_date": "2026-10-19",
+      "unverifiable": false,
+      "comment_cs": "Vláda schválila novelu zákona o parametrizaci asistentů pedagoga a posílení speciálních tříd. Návrh zavádí zastropování počtu asistentů a jejich přidělování podle potřeb celé školy. Koalice se však neshodla na rozsahu – Motoristé a SPD chtějí radikálnější změny. Novela je v legislativním procesu, účinnost je plánována na září 2027.",
+      "comment_en": "The government approved an amendment on parametrization of teaching assistants and strengthening special classes. The proposal introduces a cap on the number of assistants and their allocation based on school-wide needs. However, the coalition disagreed on scope – Motoristé and SPD want more radical changes. The amendment is in the legislative process, with implementation planned for September 2027.",
+      "change_cs": "Vláda jednomyslně podpořila novelu zákona, která má zastropovat počet asistentů a dát ředitelům větší pravomoci.",
+      "change_en": "The government unanimously supported an amendment to cap the number of assistants and give principals greater authority.",
+      "sources": [
+        "https://archiv.hn.cz/c1-67947390-vlada-schvalila-zmeny-v-inkluzi-pocet-asistentu-se-omezi-prosly-i-navrhy-motoristu-na-posileni-pravomoci-reditelu-skol",
+        "https://www.ceskenoviny.cz/zpravy/zmeny-v-skolske-inkluzi-jdou-podle-spd-a-motoristu-spravnym-smerem/2886573",
+        "https://cnn.iprima.cz/revize-inkluze-startuje-oznamil-plaga-system-asistentu-se-zmeni-experti-zadaji-pojistky-514855"
+      ],
+      "model": "claude-haiku-4-5-20251001"
+    },
+    {
+      "id": "9.6",
+      "date": "2027-01-01",
+      "status": "not_started",
+      "evidence": "",
+      "evidence_date": "",
+      "unverifiable": false,
+      "comment_cs": "Změna přijímaček na střední školy (zavedení testů před přihláškou místo dvoustupňového systému) nebyla iniciována. Ministr Plaga v rozhovorech naznačuje, že systém DiPSy a dvoustupňové přijímačky zůstávají. Žáci stále podávají přihlášky a následně skládají testy. Žádný legislativní ani exekutivní krok nebyl zahájen.",
+      "comment_en": "Changes to secondary school admissions (introducing tests before application instead of a two-stage system) have not been initiated. Minister Plaga suggests in interviews that the DiPSy system and two-stage admissions remain. Students still submit applications and then take tests. No legislative or executive step has been taken.",
+      "change_cs": "beze změny",
+      "change_en": "no change",
+      "sources": [
+        "https://www.denik.cz/skolstvi-a-vzdelavani/prijimacky-na-stredni-skoly-2026-kde-najit-vysledky-body-prijeti/",
+        "https://kromerizsky.denik.cz/zpravy-region/prijimacky-stredni-skoly-zlinsko-2027/",
+        "https://www.seznamzpravy.cz/clanek/kampus-zakladni-vzdelavani-inkluzi-rusit-nebudeme-reformu-vyuky-mozna-odlozime-pripousti-plaga-298714"
+      ],
+      "model": "claude-haiku-4-5-20251001"
+    },
+    {
+      "id": "9.7",
+      "date": "2027-01-01",
+      "status": "in_progress",
+      "evidence": "Duální vzdělávání zavedeno zákonem č. 267/2025 Sb. (účinný od 1. 1. 2026) – dílo předchozí vlády; vláda Babiše jmenovala vládního zmocněnce pro technické vzdělávání",
+      "evidence_date": "2026-01-01",
+      "unverifiable": false,
+      "comment_cs": "Duální vzdělávání bylo zavedeno zákonem předchozí vlády (Fialy) s účinností od 1. 1. 2026. Vláda Babiše v lednu 2026 jmenovala vládního zmocněnce pro technické vzdělávání, což signalizuje pokračování v rozvoji. Konkrétní nové kroky či legislativa od vlády Babiše nejsou doloženy, ale systém je funkční a rozšiřuje se.",
+      "comment_en": "Dual education was introduced by the previous government (Fiala) effective January 1, 2026. The Babiš government appointed a government commissioner for technical education in January 2026, signaling continuation of development. Specific new steps or legislation from the Babiš government are not documented, but the system is functional and expanding.",
+      "change_cs": "beze změny",
+      "change_en": "no change",
+      "sources": [
+        "https://vlada.gov.cz/cz/vlada/programove-prohlaseni/programove-prohlaseni-vlady-224629/"
+      ],
+      "model": "claude-haiku-4-5-20251001"
+    },
+    {
+      "id": "9.8",
+      "date": "2027-01-01",
+      "status": "in_progress",
+      "evidence": "Ministerstvo školství pracuje na věcném záměru nového vysokoškolského zákona; příprava probíhá, věcný záměr měl být předložen do konce roku 2026",
+      "evidence_date": "2026-12-31",
+      "unverifiable": false,
+      "comment_cs": "Vláda zahájila přípravu nového vysokoškolského zákona zaměřeného na zajištění kvality veřejných vysokých škol. Ministerstvo školství pracuje na věcném záměru, který měl být předložen do konce roku 2026. Legislativní proces zatím nezačal, jde o přípravu podkladů.",
+      "comment_en": "The government has begun preparing a new higher education law focused on ensuring quality of public universities. The education ministry is working on a substantive proposal, which was to be submitted by the end of 2026. The legislative process has not yet begun; this is preparation of background materials.",
+      "change_cs": "beze změny",
+      "change_en": "no change",
+      "sources": [
+        "https://vlada.gov.cz/cz/vlada/programove-prohlaseni/programove-prohlaseni-vlady-224629/"
+      ],
+      "model": "claude-haiku-4-5-20251001"
+    },
+    {
+      "id": "10.2",
+      "date": "2027-01-01",
+      "status": "in_progress",
+      "evidence": "",
+      "evidence_date": "",
+      "unverifiable": false,
+      "comment_cs": "Ano, ale s velkým zpožděním: Ministr Juchelka opakovaně potvrdil, že změna valorizačního vzorce z 1/3 na 1/2 růstu reálných mezd bude součástí důchodové novely, ale nejdříve od ledna 2028 se bude projevovat v praxi. Legislativní proces běží, návrh je v přípravě, ale konkrétní termín schválení není znám.",
+      "comment_en": "Yes, but with significant delay: Minister Juchelka repeatedly confirmed that the change in the indexation formula from 1/3 to 1/2 of real wage growth will be part of the pension reform, but will only take effect from January 2028 in practice. The legislative process is ongoing, the proposal is being prepared, but the specific approval date is unknown.",
+      "change_cs": "Ministr Juchelka v září 2026 potvrdil, že valorizace podle nového vzorce se projeví nejdříve v lednu 2028, nikoliv 2027.",
+      "change_en": "Minister Juchelka confirmed in September 2026 that indexation under the new formula will take effect at the earliest in January 2028, not 2027.",
+      "sources": [
+        "https://www.denik.cz/ekonomika/valorizace-duchodu-nova-vlada-penzijni-reforma-seniori-ano-ales-juchelka/",
+        "https://www.e15.cz/finexpert/duchody/rychlejsi-valorizace-se-odklada-duchody-podle-novych-pravidel-porostou-az-v-roce-2028-1432154",
+        "https://www.denik.cz/ekonomika/ekonomika-cesko-duchody-valorizace-zakon-vlada-seniori-mzdy-inflace.html"
+      ],
+      "model": "claude-haiku-4-5-20251001"
+    },
+    {
+      "id": "10.3",
+      "date": "2027-01-01",
+      "status": "in_progress",
+      "evidence": "",
+      "evidence_date": "",
+      "unverifiable": false,
+      "comment_cs": "Ano, ale jen deklarováno a zpožděno: Ministr Juchelka v lednu 2026 oznámil plán věkových valorizací od 80 let (500 Kč, od 85 let 1000 Kč, od 90 let 1500 Kč, od 95 let 2000 Kč). Legislativní proces běží, ale konkrétní termín schválení není znám. Vláda počítá s účinností od ledna 2028.",
+      "comment_en": "Yes, but only declared and delayed: Minister Juchelka announced in January 2026 a plan for age-based indexation from age 80 (500 CZK, from 85 years 1000 CZK, from 90 years 1500 CZK, from 95 years 2000 CZK). The legislative process is ongoing, but the specific approval date is unknown. The government expects implementation from January 2028.",
+      "change_cs": "Ministr Juchelka v září 2026 potvrdil, že věkové valorizace budou součástí důchodové novely s účinností od ledna 2028.",
+      "change_en": "Minister Juchelka confirmed in September 2026 that age-based indexation will be part of the pension reform effective from January 2028.",
+      "sources": [
+        "https://www.denik.cz/ekonomika/ekonomika-cesko-duchody-valorizace-zakon-vlada-seniori-mzdy-inflace.html",
+        "https://www.e15.cz/finexpert/duchody/rychlejsi-valorizace-se-odklada-duchody-podle-novych-pravidel-porostou-az-v-roce-2028-1432154"
+      ],
+      "model": "claude-haiku-4-5-20251001"
+    },
+    {
+      "id": "10.4",
+      "date": "2027-01-01",
+      "status": "fulfilled",
+      "evidence": "Zákon č. 152/2026 Sb., vyhlášen 1. října 2026",
+      "evidence_date": "2026-10-01",
+      "unverifiable": false,
+      "comment_cs": "Splněno. Zákon č. 152/2026 Sb. prošel celým legislativním procesem (Sněmovna 8. července 2026, Senát 9. září 2026, podpis prezidenta) a vyšel ve Sbírce zákonů 1. října 2026. Rodičovský příspěvek se zvyšuje na 400 000 Kč pro děti narozené od 1. ledna 2027.",
+      "comment_en": "Fulfilled. Law No. 152/2026 Coll. passed through the entire legislative process (Chamber of Deputies 8 July 2026, Senate 9 September 2026, presidential signature) and was published in the Collection of Laws on 1 October 2026. Parental allowance increases to 400,000 CZK for children born from 1 January 2027.",
+      "change_cs": "beze změny",
+      "change_en": "no change",
+      "sources": [
+        "https://e-sbirka.gov.cz/sb/2026/152?zalozka=text",
+        "https://mpsv.gov.cz/prehledne-zmeny-z-gesce-mpsv-od-1-ledna-2027-vyssi-rodicovsky-prispevek-rust-duchodu-i-minimalni-mzdy"
+      ],
+      "model": "claude-haiku-4-5-20251001"
+    },
+    {
+      "id": "10.5",
+      "date": "2027-01-01",
+      "status": "partial",
+      "evidence": "Zákon č. 152/2026 Sb., vyhlášen 1. října 2026; změny superdávky od 1. října 2026",
+      "evidence_date": "2026-10-01",
+      "unverifiable": false,
+      "comment_cs": "Ano, ale jen částečně: Přídavky na děti nejsou obnoveny jako samostatná dávka, zůstávají součástí superdávky (bonus na dítě). Vláda schválila úpravy superdávky (zákon č. 152/2026 Sb.), které od října 2026 rozšiřují ochranu samoživitelů a zvyšují životní minimum. Školkovné a slevy na dani pro pečující rodiče nejsou dosud legislativně zavedeny.",
+      "comment_en": "Yes, but only partially: Child allowances are not restored as a separate benefit, they remain part of the universal benefit (child bonus). The government approved amendments to the universal benefit (Law No. 152/2026 Coll.), which from October 2026 expand protection for single parents and increase the living minimum. Kindergarten fees and tax deductions for caring parents have not yet been legislatively introduced.",
+      "change_cs": "beze změny",
+      "change_en": "no change",
+      "sources": [
+        "https://e-sbirka.gov.cz/sb/2026/152?zalozka=text",
+        "https://www.e15.cz/prispevky-a-davky/superdavka"
+      ],
+      "model": "claude-haiku-4-5-20251001"
+    },
+    {
+      "id": "10.6",
+      "date": "2027-01-01",
+      "status": "in_progress",
+      "evidence": "",
+      "evidence_date": "",
+      "unverifiable": false,
+      "comment_cs": "Ano, postupně: Revize superdávky probíhá aktivně. Vláda schválila úpravy (zákon č. 152/2026 Sb.), které od října 2026 rozšiřují ochranu samoživitelů (věková hranice dítěte zvýšena ze 7 na 15 let) a zvyšují životní minimum. Ministr Juchelka avizuje přípravu superdávky 2.0 s cílem více zacílit podporu na rodiny s dětmi, ale konkrétní legislativní návrh není znám.",
+      "comment_en": "Yes, gradually: The review of the universal benefit is proceeding actively. The government approved amendments (Law No. 152/2026 Coll.) that from October 2026 expand protection for single parents (child age threshold increased from 7 to 15 years) and increase the living minimum. Minister Juchelka announced preparation of universal benefit 2.0 aimed at better targeting support to families with children, but the specific legislative proposal is unknown.",
+      "change_cs": "beze změny",
+      "change_en": "no change",
+      "sources": [
+        "https://www.e15.cz/prispevky-a-davky/superdavka",
+        "https://www.echo24.cz/a/HXC7K/zpravy-ekonomika-mpsv-prichysta-superdavka-20-vlada-juchelka-znevyhodnene-rodiny"
+      ],
+      "model": "claude-haiku-4-5-20251001"
+    },
+    {
+      "id": "10.9",
+      "date": "2027-01-01",
+      "status": "not_started",
+      "evidence": "",
+      "evidence_date": "",
+      "unverifiable": false,
+      "comment_cs": "Ne, nezahájeno: Zrušení povinného hlášení a prohlídek u DPP/brigád není v dostupných zdrojích zmíněno. Nenalezeny žádné zprávy o legislativním návrhu nebo vládní iniciativě. Vláda se místo toho zaměřuje na kontrolu agentur práce a boj s nelegálním zaměstnáváním.",
+      "comment_en": "No, not started: The abolition of mandatory reporting and inspections for work contracts and temporary work is not mentioned in available sources. No reports of legislative proposals or government initiatives have been found. The government is instead focusing on labor agency oversight and combating illegal employment.",
+      "change_cs": "beze změny",
+      "change_en": "no change",
+      "sources": [
+        "https://vlada.gov.cz/cz/vlada/programove-prohlaseni/programove-prohlaseni-vlady-224629/",
+        "https://domaci.hn.cz/c1-67807420-ano-spd-a-motoriste-predstavili-navrh-programoveho-prohlaseni-slibili-zestatnit-vyrobu-cez-a-odmitnout-emisni-povolenky-pro-domacnosti"
+      ],
+      "model": "claude-haiku-4-5-20251001"
+    },
+    {
+      "id": "11.2",
+      "date": "2027-01-01",
+      "status": "partial",
+      "evidence": "Vyhláška č. 553/2025 Sb., účinná od 1. 1. 2026; síť funguje s minimálním rozsahem 4 hodin o víkendech a státních svátcích v čase 7–15 hodin",
+      "evidence_date": "2025-12-31",
+      "unverifiable": false,
+      "comment_cs": "Ano, ale s výhradami: Síť stomatologických pohotovostí byla zavedena od 1. 1. 2026 podle vyhlášky č. 553/2025 Sb. Minimální rozsah je 4 hodiny o víkendech a státních svátcích v čase 7–15 hodin. Odpovědnost přešla z krajů na zdravotní pojišťovny, což přineslo organizační změny a v některých regionech obavy z dostupnosti. Systém funguje, ale s omezeným minimálním rozsahem a bez zákonné povinnosti stomatologů se zapojit.",
+      "comment_en": "Yes, but with caveats: A network of dental emergency services was introduced from 1 January 2026 under Regulation No. 553/2025 Coll. The minimum scope is 4 hours on weekends and public holidays between 7–15 hours. Responsibility shifted from regions to health insurers, bringing organizational changes and concerns about accessibility in some regions. The system operates but with limited minimum scope and without legal obligation for dentists to participate.",
+      "change_cs": "Beze změny.",
+      "change_en": "No change.",
+      "sources": [
+        "https://www.ceskenoviny.cz/pr/zpravy/-nova-pravidla-pro-pohotovosti-celkove-anestezie-a-uhrady-stomatologicke-pece-stomatologie-stoji-na-zasadnim-rozcesti/2753059",
+        "https://tn.nova.cz/zpravodajstvi/clanek/636584-pohotovosti-od-ledna-ceka-velka-zmena-v-nekterych-mestech-uplne-zaniknou",
+        "https://denikreferendum.cz/clanek/238335-pohotovosti-pod-zdravotnimi-pojistovnami-riziko-pro-dostupnost-pece"
+      ],
+      "model": "claude-haiku-4-5-20251001"
+    },
+    {
+      "id": "11.3",
+      "date": "2027-01-01",
+      "status": "declared",
+      "evidence": "Ministr Vojtěch deklaruje systém bonusů za preventivní prohlídky a screeningy (500–1500 Kč) pro věkovou skupinu 45–65 let, s účinností od roku 2028; vláda projedná novelu v dubnu 2027",
+      "evidence_date": "2026-09-22",
+      "unverifiable": false,
+      "comment_cs": "Jen deklarováno: Ministr Vojtěch deklaruje systém bonusů za preventivní prohlídky a screeningy (500–1500 Kč) pro věkovou skupinu 45–65 let, s účinností od roku 2028. Novela zákona o veřejném zdravotním pojištění má být projednána vládou v dubnu 2027. Jedná se pouze o deklaraci bez legislativního kroku; zdravotní pojišťovny již nyní nabízejí příspěvky na prevenci, ale nový systém automatických bonusů není zatím zaveden.",
+      "comment_en": "Declared only: Minister Vojtěch declares a system of bonuses for preventive check-ups and screenings (500–1500 CZK) for the age group 45–65 years, effective from 2028. The amendment to the Public Health Insurance Act is to be discussed by the government in April 2027. This is only a declaration without legislative action; health insurers already offer prevention contributions, but the new automatic bonus system is not yet in place.",
+      "change_cs": "Beze změny.",
+      "change_en": "No change.",
+      "sources": [
+        "https://www.irozhlas.cz/zpravy-domov/az-1500-korun-za-splneni-vsech-preventivnich-prohlidek-ministerstvo_2609221002_raf",
+        "https://ct24.ceskatelevize.cz/clanek/domaci/bonus-za-ucast-na-prevenci-a-screeningu-muze-byt-az-1500-korun-377832"
+      ],
+      "model": "claude-haiku-4-5-20251001"
+    },
+    {
+      "id": "11.4",
+      "date": "2027-01-01",
+      "status": "in_progress",
+      "evidence": "Vláda schválila novelu zákona o elektronizaci zdravotnictví (9. 9. 2026); povinné e-žádanky od 1. 7. 2027; eŽádanky fungují od 1. 1. 2026 v pilotním, dobrovolném režimu",
+      "evidence_date": "2026-09-09",
+      "unverifiable": false,
+      "comment_cs": "Ano, ale s výrazným zpožděním: eŽádanky fungují od 1. 1. 2026 v pilotním, dobrovolném režimu. Vláda schválila novelu zákona o elektronizaci zdravotnictví (9. 9. 2026), která zavádí povinné e-žádanky od 1. 7. 2027 a nástroje pro sledování čekacích dob. Legislativní proces běží, ale plné zavedení povinného systému je stále v budoucnosti; bez povinnosti není možné systematicky sledovat čekací doby.",
+      "comment_en": "Yes, but with significant delay: eRequests have been operating since 1 January 2026 in pilot, voluntary mode. The government approved an amendment to the e-Health Act (9 September 2026), introducing mandatory e-requests from 1 July 2027 and tools for monitoring waiting times. The legislative process is ongoing, but full implementation of the mandatory system is still in the future; without obligation, it is not possible to systematically monitor waiting times.",
+      "change_cs": "Vláda schválila novelu zákona o elektronizaci zdravotnictví se zavedením povinných e-žádanek od 1. 7. 2027.",
+      "change_en": "The government approved an amendment to the e-Health Act introducing mandatory e-requests from 1 July 2027.",
+      "sources": [
+        "https://www.irozhlas.cz/zpravy-domov/pouzivani-e-zadanek-na-vysetreni-ma-byt-pro-lekare-povinne-odsouhlasila-vlada_2611091536_lbl"
+      ],
+      "model": "claude-haiku-4-5-20251001"
+    },
+    {
+      "id": "11.5",
+      "date": "2027-01-01",
+      "status": "declared",
+      "evidence": "Vláda deklaruje implementaci Národního onkologického a kardiovaskulárního plánu v programovém prohlášení (5. 1. 2026); Národní onkologické centrum bylo slavnostně otevřeno 9. 9. 2026",
+      "evidence_date": "2026-09-09",
+      "unverifiable": false,
+      "comment_cs": "Jen deklarováno s částečným naplněním: Vláda deklaruje implementaci Národního onkologického a kardiovaskulárního plánu v programovém prohlášení. Národní onkologické centrum bylo slavnostně otevřeno 9. 9. 2026 (projekt předchozí vlády). Ministr Vojtěch deklaruje zaměření na kardiovaskulární onemocnění jako další prioritu. Jedná se o deklarace a jednotlivé projekty, nikoli o systematickou implementaci plánu prostřednictvím legislativy či komplexního programu.",
+      "comment_en": "Declared only with partial implementation: The government declares implementation of the National Oncology and Cardiovascular Plan in its program statement. The National Oncology Center was officially opened on 9 September 2026 (a previous government project). Minister Vojtěch declares focus on cardiovascular disease as the next priority. These are declarations and individual projects, not systematic plan implementation through legislation or comprehensive program.",
+      "change_cs": "Beze změny.",
+      "change_en": "No change.",
+      "sources": [
+        "https://vlada.gov.cz/cz/media-centrum/aktualne/premier-babis-nove-narodni-onkologicke-centrum-potvrzuje--ze-zdravotnictvi-je-jednou-z-klicovych-priorit-vlady-228716/",
+        "https://denikn.cz/minuta/2035077"
+      ],
+      "model": "claude-haiku-4-5-20251001"
+    },
+    {
+      "id": "11.6",
+      "date": "2027-01-01",
+      "status": "in_progress",
+      "evidence": "Vláda jmenovala zmocněnce (16. 2. 2026), oznámila umístění v areálu FN Vinohrady (19. 8. 2026); probíhá příprava výstavby",
+      "evidence_date": "2026-08-19",
+      "unverifiable": false,
+      "comment_cs": "Probíhá: Vláda zahájila přípravu výstavby nové fakultní nemocnice v Praze. Jmenovala zmocněnce (16. 2. 2026), oznámila umístění v areálu FN Vinohrady (19. 8. 2026). Probíhá příprava projektové dokumentace a financování. Jedná se o dlouhodobý projekt v přípravné fázi bez dosud vydaného stavebního povolení.",
+      "comment_en": "In progress: The government initiated preparation for construction of a new university hospital in Prague. It appointed a commissioner (16 February 2026) and announced the location in the FN Vinohrady area (19 August 2026). Project documentation and financing are being prepared. This is a long-term project in the preparatory phase without building permit yet issued.",
+      "change_cs": "Beze změny.",
+      "change_en": "No change.",
+      "sources": [
+        "https://vlada.gov.cz/cz/media-centrum/aktualne/premier-babis-nove-narodni-onkologicke-centrum-potvrzuje--ze-zdravotnictvi-je-jednou-z-klicovych-priorit-vlady-228716/"
+      ],
+      "model": "claude-haiku-4-5-20251001"
+    },
+    {
+      "id": "11.10",
+      "date": "2027-01-01",
+      "status": "in_progress",
+      "evidence": "Vláda obnovila Radu vlády pro duševní zdraví (12. 1. 2026, první jednání 13. 2. 2026); zřídila Oddělení politiky duševního zdraví na Úřadě vlády; schválila Národní akční plán duševního zdraví",
+      "evidence_date": "2026-02-13",
+      "unverifiable": false,
+      "comment_cs": "Probíhá: Vláda obnovila Radu vlády pro duševní zdraví (12. 1. 2026, první jednání 13. 2. 2026) a zřídila Oddělení politiky duševního zdraví na Úřadě vlády. Schválila Národní akční plán duševního zdraví. Jedná se o institucionální kroky a deklarace; reforma péče o duševní zdraví vyžaduje legislativní změny a dlouhodobou implementaci, která teprve probíhá.",
+      "comment_en": "In progress: The government renewed the Government Council for Mental Health (12 January 2026, first meeting 13 February 2026) and established the Mental Health Policy Department at the Office of the Government. It approved the National Mental Health Action Plan. These are institutional steps and declarations; mental health care reform requires legislative changes and long-term implementation that is just beginning.",
+      "change_cs": "Beze změny.",
+      "change_en": "No change.",
+      "sources": [
+        "https://vlada.gov.cz/cz/media-centrum/aktualne/premier-babis-nove-narodni-onkologicke-centrum-potvrzuje--ze-zdravotnictvi-je-jednou-z-klicovych-priorit-vlady-228716/"
+      ],
+      "model": "claude-haiku-4-5-20251001"
+    },
+    {
+      "id": "12.2",
+      "date": "2027-01-01",
+      "status": "fulfilled",
+      "evidence": "Potravinový ombudsman Jindřich Fialka jmenován 26. února 2026, funkce zavedena bez legislativního procesu jako exekutivní opatření",
+      "evidence_date": "2026-02-26",
+      "unverifiable": false,
+      "comment_cs": "Ano, ale s výhradami: Potravinový ombudsman byl skutečně zřízen a funguje jako mediátor v potravinovém řetězci. Jde však o exekutivní opatření bez legislativního procesu – funkce byla přidělena stávajícímu vrchnímu řediteli sekce potravinářství. Monitoring marží a dosledovatelnost původu jsou deklarovány, ale bez měřitelných výsledků.",
+      "comment_en": "Yes, but with caveats: A food ombudsman was indeed established and functions as a mediator in the food chain. However, this is an executive measure without legislative process – the role was assigned to an existing senior official. Margin monitoring and traceability are declared but lack measurable results.",
+      "change_cs": "Beze změny.",
+      "change_en": "No change.",
+      "sources": [
+        "https://ct24.ceskatelevize.cz/clanek/domaci/ministr-sebestyan-predstavi-pozici-potravinoveho-ombudsmana-370731",
+        "https://www.respekt.cz/informacni-servis/cesko-ma-potravinoveho-ombudsmana-podle-malych-zemedelcu-je-to-nesmysl-zato-ti-velci-jako-babisuv-agrofert-ho-vitaji-2026-02-26-10-51"
+      ],
+      "model": "claude-haiku-4-5-20251001"
+    },
+    {
+      "id": "12.5",
+      "date": "2027-01-01",
+      "status": "in_progress",
+      "evidence": "Vláda schválila návrh rozdělení národních dotací pro rok 2027 (9. listopadu 2026) s alokací 3,95 miliard Kč; přesun 2 miliard Kč z ministerstva životního prostředí do zemědělství (24. listopadu 2026)",
+      "evidence_date": "2026-11-24",
+      "unverifiable": false,
+      "comment_cs": "Ano, ale bez komplexní reformy: Vláda přijala exekutivní opatření na podporu aktivní produkce – navýšila rozpočet zemědělství a schválila dotace pro rok 2027. Kritika se však zaměřuje na to, že dotace směřují spíše k velkým podnikům (včetně Agrofertu) než k aktivní produkci malých a středních farem. Reforma dotačního systému není dokončena.",
+      "comment_en": "Yes, but without comprehensive reform: The government adopted executive measures to support active production – increased agriculture budget and approved 2027 subsidies. However, criticism focuses on subsidies flowing to large enterprises (including Agrofert) rather than active production by small and medium farms. Subsidy system reform is incomplete.",
+      "change_cs": "Vláda 24. listopadu 2026 schválila přesun 2 miliard Kč z ministerstva životního prostředí do zemědělství.",
+      "change_en": "On 24 November 2026, the government approved a transfer of 2 billion CZK from the environment ministry to agriculture.",
+      "sources": [
+        "https://denikn.cz/2250849/babisova-vlada-chce-dalsi-ctvrtmiliardu-pro-velkopodniky-z-injekce-muze-tezit-i-agrofert",
+        "https://www.blesk.cz/clanek/zpravy-politika/853378/babisova-koalice-presouva-miliardy-polepsi-si-sport-kultura-i-zemedelstvi-kde-se-ubere.html"
+      ],
+      "model": "claude-haiku-4-5-20251001"
+    },
+    {
+      "id": "12.6",
+      "date": "2027-01-01",
+      "status": "partial",
+      "evidence": "Nařízení vlády č. 23/2026 Sb. (vyhlášeno 1. července 2026) a Vyhláška č. 82/2026 Sb. (vyhlášena 2. června 2026) rozdělují podmínky podle stupně erozního ohrožení; programové prohlášení slibuje zrušit současné vymezení erozních oblastí",
+      "evidence_date": "2026-07-01",
+      "unverifiable": false,
+      "comment_cs": "Ne, ale s částečným krokem: Vláda neslíbila zrušit erozní vyhlášku, ale zmírnit ji. Vydala nové nařízení (23/2026 Sb.) a vyhlášku (82/2026 Sb.), která rozdělují podmínky podle stupně erozního ohrožení (silně, mírně s vyšším/nižším rizikem). Jde o zmírnění, nikoli zrušení současného vymezení, jak slibuje programové prohlášení.",
+      "comment_en": "No, but with partial step: The government did not promise to abolish the erosion regulation but to mitigate it. It issued new regulation (23/2026 Sb.) and decree (82/2026 Sb.) differentiating conditions by erosion risk level. This is mitigation, not abolition of current definitions as promised.",
+      "change_cs": "Beze změny.",
+      "change_en": "No change.",
+      "sources": [
+        "https://e-sbirka.gov.cz/sb/2026/23",
+        "https://vlada.gov.cz/assets/vlada/programove-prohlaseni/programove-prohlaseni-vlady.pdf"
+      ],
+      "model": "claude-haiku-4-5-20251001",
+      "original": {
+        "evidence": "Nařízení vlády č. 23/2026 Sb. (vyhlášeno 1. července 2026) a Vyhláška č. 82/2026 Sb. (vyhlášeno 2. června 2026) rozdělují podmínky podle stupně erozního ohrožení; programové prohlášení slibuje zrušit současné vymezení erozních oblastí"
+      },
+      "proofread_model": "claude-sonnet-4-6"
+    },
+    {
+      "id": "12.7",
+      "date": "2027-01-01",
+      "status": "in_progress",
+      "evidence": "Legislativní proces běží – vláda schválila návrh na zpřísnění trestů za týrání zvířat a nelegální množírny, návrh prošel prvním čtením v Poslanecké sněmovně, ale není dosud finalizován",
+      "evidence_date": "",
+      "unverifiable": false,
+      "comment_cs": "Ano, ale bez finalizace: Legislativní proces běží – vláda schválila návrh na zpřísnění trestů za týrání zvířat a nelegální množírny. Návrh prošel prvním čtením v Poslanecké sněmovně, ale proces není dokončen. Bez dokladu o přijetí v Senátu a podpisu prezidenta nelze stav změnit na splněno.",
+      "comment_en": "Yes, but without finalization: Legislative process is ongoing – the government approved a proposal to increase penalties for animal cruelty and illegal breeding facilities. The proposal passed first reading in the Chamber of Deputies but the process is not complete. Without evidence of Senate approval and presidential signature, status cannot change to fulfilled.",
+      "change_cs": "Beze změny.",
+      "change_en": "No change.",
+      "sources": [
+        "https://www.irozhlas.cz/zpravy-domov/opatreni-zmeny-zakony-ve-prospech-babise-agrofertu-zdravotnictvi-stret-zajmu_2612230500_tec"
+      ],
+      "model": "claude-haiku-4-5-20251001"
+    },
+    {
+      "id": "14.1",
+      "date": "2027-01-01",
+      "status": "partial",
+      "evidence": "Nařízení vlády č. 16/2026 Sb., účinné od 1. 4. 2026; dohoda vlády s odbory ze 22. 1. 2026 o zvýšení tarifů o 9 % + 1 % nadtarifní (celkem 10 %)",
+      "evidence_date": "2026-01-26",
+      "unverifiable": false,
+      "comment_cs": "Vláda schválila zvýšení platů pracovníků v kultuře o 10 % (9 % tarif + 1 % nadtarifní) od dubna 2026, což je reálný krok, ale ministr kultury Klempíř původně požadoval vyšší částku (4 000 Kč). Zvýšení je nižší než slibované \"výrazné\" zvýšení a financování není plně zajištěno v rozpočtech příspěvkových organizací.",
+      "comment_en": "The government approved a 10% salary increase for cultural workers (9% tariff + 1% non-tariff) from April 2026, a concrete step, but Minister Klempíř originally demanded a higher amount (4,000 CZK). The increase is lower than the promised \"significant\" increase and funding is not fully secured in budgets of contributory organizations.",
+      "change_cs": "Beze změny.",
+      "change_en": "No change.",
+      "sources": [
+        "https://vlada.gov.cz/cz/media-centrum/tiskove-konference/tiskova-konference-po-jednani-vlady--26--ledna-2026-225025/",
+        "https://denikreferendum.cz/clanek/238472-platy-vkulture-jsouzalostne-chystane-navyseni-tarifu-nestaci"
+      ],
+      "model": "claude-haiku-4-5-20251001"
+    },
+    {
+      "id": "14.3",
+      "date": "2027-01-01",
+      "status": "in_progress",
+      "evidence": "Rekonstrukce Nové scény ND zahájena 24. března 2026 za 1,8 mld. Kč bez DPH, trvání 2 roky; Janáčkovo centrum v Brně v nadzemní výstavbě; Vltavská filharmonie v přípravě",
+      "evidence_date": "2026-03-24",
+      "unverifiable": false,
+      "comment_cs": "Rekonstrukce Nové scény Národního divadla byla zahájena 24. března 2026 za 1,8 miliardy Kč bez DPH s plánovanou dobou trvání 2 roky (dokončení 2028). Janáčkovo centrum v Brně pokračuje v nadzemní výstavbě. Vltavská filharmonie je v přípravě. Všechny tři projekty jsou v aktivní realizaci, ale nejsou dosud dokončeny.",
+      "comment_en": "The reconstruction of the National Theatre's New Stage began on March 24, 2026, for 1.8 billion CZK excluding VAT with a planned duration of 2 years (completion 2028). The Janáček Cultural Center in Brno continues in above-ground construction. The Vltava Philharmonic is in preparation. All three projects are in active implementation but not yet completed.",
+      "change_cs": "Beze změny.",
+      "change_en": "No change.",
+      "sources": [
+        "https://www.ceskenoviny.cz/zpravy/rekonstrukci-nove-sceny-nd-vlada-vyvraci-ze-skudli-na-kulture-rekl-klempir/2803402",
+        "https://ct24.ceskatelevize.cz/clanek/kultura/zacina-rekonstrukce-nove-sceny-narodni-divadlo-tak-napravuje-kompromis-371629"
+      ],
+      "model": "claude-haiku-4-5-20251001"
+    },
+    {
+      "id": "14.4",
+      "date": "2027-01-01",
+      "status": "in_progress",
+      "evidence": "Návrh zákona na zrušení koncesionářských poplatků prošel prvním čtením Sněmovny v říjnu 2026, je v mediálním výboru; plánované zrušení od roku 2027",
+      "evidence_date": "2026-10-24",
+      "unverifiable": false,
+      "comment_cs": "Vláda schválila zrušení koncesionářských poplatků za ČT a ČRo od roku 2027 s financováním ze státního rozpočtu. Návrh zákona prošel prvním čtením Sněmovny v říjnu 2026, ale legislativní proces není dokončen. Podle oficiálních vyjádření se úplné zrušení reálně očekává nejdříve v první polovině roku 2027, ne od 1. ledna 2027 jak původně slibováno.",
+      "comment_en": "The government approved the abolition of license fees for ČT and ČRo from 2027 with financing from the state budget. The bill passed the first reading in the Chamber of Deputies in October 2026, but the legislative process is not complete. According to official statements, full abolition is realistically expected no earlier than the first half of 2027, not from January 1, 2027 as originally promised.",
+      "change_cs": "Beze změny.",
+      "change_en": "No change.",
+      "sources": [
+        "https://www.blesk.cz/clanek/zpravy-politika/855525/osudny-rok-pro-ct-odchody-moravce-i-znamych-moderatorek-prizrak-4-36-a-ruseni-poplatku.html",
+        "https://www.denik.cz/ekonomika/konec-poplatku-za-ct-a-rozhlas-co-bude-nasledovat-kdy-je-lide-prestanou-platit/"
+      ],
+      "model": "claude-haiku-4-5-20251001"
+    },
+    {
+      "id": "14.5",
+      "date": "2027-01-01",
+      "status": "in_progress",
+      "evidence": "Senátní ústavní novela o rozšíření kontrolních pravomocí NKÚ na ČT a ČRo prošla prvním čtením Sněmovny v červnu 2026, druhým čtením v červenci 2026, je v závěrečném kole schvalování",
+      "evidence_date": "2026-06-03",
+      "unverifiable": false,
+      "comment_cs": "Senátní ústavní novela rozšiřující kontrolní pravomoci NKÚ na ČT a ČRo prošla prvním čtením Sněmovny v červnu 2026 a druhým čtením v červenci 2026. Novela je v závěrečném kole schvalování, ale ještě nebyla definitivně přijata. Legislativní proces pokračuje, ale není dokončen.",
+      "comment_en": "The Senate constitutional amendment expanding NKÚ's control powers over ČT and ČRo passed the first reading in the Chamber of Deputies in June 2026 and the second reading in July 2026. The amendment is in the final round of approval but has not yet been definitively adopted. The legislative process continues but is not complete.",
+      "change_cs": "Beze změny.",
+      "change_en": "No change.",
+      "sources": [
+        "https://www.irozhlas.cz/zpravy-domov/snemovna-projednala-novelu-o-pravu-nku-proverovat-ct-a-cro-poslala-ji-k_2605132045_med",
+        "https://ct24.ceskatelevize.cz/clanek/domaci/snemovna-ma-jednat-i-o-pravomocich-nku-370905"
+      ],
+      "model": "claude-haiku-4-5-20251001"
+    },
+    {
+      "id": "14.6",
+      "date": "2027-01-01",
+      "status": "partial",
+      "evidence": "Vláda zavedla volné vstupy do státních muzeí a galerií každou první neděli v měsíci od září 2026",
+      "evidence_date": "2026-09-01",
+      "unverifiable": false,
+      "comment_cs": "Vláda zavedla volné vstupy do státních muzeí a galerií každou první neděli v měsíci od září 2026. Opatření rozšiřuje původní slib (místo jen vybraných skupin je to pro všechny), ale není omezeno na vybrané skupiny, jak bylo slibováno. Jde o částečné splnění s pozitivní úpravou rozsahu.",
+      "comment_en": "The government introduced free admission to state museums and galleries on the first Sunday of each month from September 2026. The measure expands the original promise (instead of just selected groups, it applies to everyone), but is not limited to selected groups as promised. This is a partial fulfillment with a positive expansion of scope.",
+      "change_cs": "Beze změny.",
+      "change_en": "No change.",
+      "sources": [
+        "https://magazin.aktualne.cz/kultura/ministerstvo-kultury-posili-rozpocet-prispevkovych-organizaci-polepsi-si-divadla-i-muzea/r~aaa294d2fb66a95aa0fcea4ef8ea8e69/"
+      ],
+      "model": "claude-haiku-4-5-20251001",
+      "original": {
+        "comment_cs": "Vláda zavedla volné vstupy do státních muzeí a galerií každou první neděli v měsíci od září 2026. Opatření rozšiřuje původní slib (místo jen vybraných skupin je to pro všechny), ale není omezeno na vybrané skupiny jak bylo slibováno. Jde o částečné splnění s pozitivní úpravou rozsahu."
+      },
+      "proofread_model": "claude-sonnet-4-6"
+    },
+    {
+      "id": "15.2",
+      "date": "2027-01-01",
+      "status": "partial",
+      "evidence": "Technologický bypass digitalizace stavebního řízení do konce roku 2027; nový systém se vyvíjí a testuje v letech 2027–2029, ostrý provoz od roku 2030",
+      "evidence_date": "2025-01-01",
+      "unverifiable": false,
+      "comment_cs": "Ne, ale s náznaky pokroku: Digitalizace stavebního řízení selhala v původní podobě. Nový systém digitalizace stavebního řízení se bude vyvíjet a testovat mezi lety 2027 a 2029, v roce 2030 by pak měl být spuštěn jeho ostrý provoz. Současná vláda ANO, SPD a Motoristů tak podle ministryně stihne digitalizaci stavebního řízení za svého mandátu připravit a zahájit její pilotní testování, které by mělo fungovat minimálně ve třech krajích minimálně v řádu měsíců. Termín se posunul z původního roku 2028.",
+      "comment_en": "No, but with signs of progress: Building permit digitalization failed in its original form. The new system will be developed and tested between 2027 and 2029, with live operation starting in 2030. The current government of ANO, SPD and Motoristé will prepare digitalization and launch pilot testing in at least three regions during its term. The deadline has shifted from the original 2028.",
+      "change_cs": "Vláda posunula spuštění nového systému digitalizace stavebního řízení z roku 2028 na rok 2030.",
+      "change_en": "The government postponed the launch of the new building permit digitalization system from 2028 to 2030.",
+      "sources": [
+        "https://www.ceskenoviny.cz/zpravy/2797716",
+        "https://www.newstream.cz/nazory/michal-nosek-to-neni-reforma-to-je-stavebni-povoleni-na-katasrofu",
+        "https://mmr.gov.cz/cs/ostatni/web/novinky/senat-schvalil-bypass-digitalizace-stavebniho-rize"
+      ],
+      "model": "claude-haiku-4-5-20251001"
+    },
+    {
+      "id": "15.3",
+      "date": "2027-01-01",
+      "status": "declared",
+      "evidence": "",
+      "evidence_date": "",
+      "unverifiable": false,
+      "comment_cs": "Ne, ale s částečnými náznaky: Slib státní podpory hypoték pro mladé rodiny a klíčové profese je v programovém prohlášení, ale plánovaná státní podpora hypoték pro mladé rodiny a potřebné profese se zatím nekoná a v aktuální hospodářské strategii chybí. Vláda chystá zásadní změny ve státní podpoře hypoték od roku 2028, mladší lidé do 36 let mají získat oproti současnosti výhodnější daňové odpočty ze zaplacených hypotečních úroků, konkrétní obrysy tohoto plánu by měla ministryně financí Alena Schillerová předložit vládě do konce června. Legislativní návrh zatím nebyl předložen.",
+      "comment_en": "No, but with partial signs: The promise of state mortgage support for young families and key professions is in the government program, but it is not yet being implemented and is missing from the current economic strategy. The government is preparing significant changes to mortgage support from 2028, with younger people up to 36 years old to receive more favorable tax deductions for paid mortgage interest; the finance minister was to present specific outlines to the government by end of June. No legislative proposal has been submitted yet.",
+      "change_cs": "Vláda odkládá konkrétní legislativní kroky na rok 2028 a zatím pouze připravuje návrh daňových úlev.",
+      "change_en": "The government postpones concrete legislative steps to 2028 and is only preparing a proposal for tax relief.",
+      "sources": [
+        "https://ct24.ceskatelevize.cz/clanek/domaci/vlada-odklada-statni-podporu-hypotek-pro-mlade-rodiny-372259",
+        "https://www.e15.cz/nazory-a-analyzy/mladi-maji-dostat-vetsi-podporu-hypotek-ucet-mohou-zaplatit-bohatsi-a-starsi-1433670",
+        "https://www.echo24.cz/a/Hjc5X/zpravy-ekonomika-hypoteky-jsou-drahe-vlada-babis-ulevy-pro-mlade-razantni-krok-schillerova"
+      ],
+      "model": "claude-haiku-4-5-20251001"
+    },
+    {
+      "id": "15.4",
+      "date": "2027-01-01",
+      "status": "partial",
+      "evidence": "Daňový odpočet pro družstevní bydlení (úroky z úvěru bytového družstva) od 1. ledna 2026; Kompetenční centrum družstevního bydlení otevřeno v roce 2026",
+      "evidence_date": "2026-01-01",
+      "unverifiable": false,
+      "comment_cs": "Ano, ale s výhradami: Nově bude možné uplatnit daňové odpočty nejen na hypotéky, ale i na splátky družstevního podílu. Ministerstvo pro místní rozvoj a Státní fond podpory investic otevírají celorepublikové Kompetenční centrum družstevního bydlení, jehož hlavním cílem je podpora vzniku družstevních bytů. Vládní strategie počítá s tím, že by v režimu dostupného bydlení mělo ročně vznikat až 10 tisíc jednotek, družstevní byty by měly tvořit zhruba desetinu tohoto objemu. Opatření jsou funkční, ale dosud bez měřitelného dopadu na výstavbu.",
+      "comment_en": "Yes, but with caveats: Tax deductions can now be applied not only to mortgages but also to cooperative housing contributions. The Ministry for Regional Development and State Investment Support Fund are opening a national Competence Center for Cooperative Housing to support the creation of cooperative apartments. The government strategy envisages up to 10,000 units annually in affordable housing mode, with cooperative apartments to constitute roughly one-tenth of this volume. Measures are functional but without measurable impact on construction yet.",
+      "change_cs": "Beze změny.",
+      "change_en": "No change.",
+      "sources": [
+        "https://www.e15.cz/finexpert/bydleni/stat-chce-nastartovat-druzstevni-vystavbu-obcim-ma-pomoci-k-tisici-bytum-rocne-1433324",
+        "https://www.denik.cz/podnikani/na-vlastni-byt-rada-cechu-nedosahne-alternativou-muze-byt-druzstevni-bydleni/",
+        "https://www.denik.cz/podnikani/dostupne-bydleni-vystavba/"
+      ],
+      "model": "claude-haiku-4-5-20251001"
+    },
+    {
+      "id": "15.5",
+      "date": "2027-01-01",
+      "status": "declared",
+      "evidence": "",
+      "evidence_date": "",
+      "unverifiable": false,
+      "comment_cs": "Ne, ale s náznaky pokroku: Vláda deklarovala postoj a plán podpory studentských kolejí v programovém prohlášení. Probíhá výstavba na několika místech (např. Mělník, Brumov-Bylnice), ale konkrétní legislativní návrh či vládní usnesení o podpoře studentských kolejí zatím nebyl zveřejněn. Jde o projekty družstevního bydlení, které mohou sloužit i studentům, ale nejde o specifický program na studentské koleje.",
+      "comment_en": "No, but with signs of progress: The government declared its position and plan to support student dormitories in the government program. Construction is underway in several places (e.g., Mělník, Brumov-Bylnice), but no specific legislative proposal or government resolution on student dormitory support has been published. These are cooperative housing projects that may serve students, but not a specific student dormitory program.",
+      "change_cs": "Beze změny.",
+      "change_en": "No change.",
+      "sources": [
+        "https://melnicky.denik.cz/zpravy-region/druzstevni-bydleni-stavba-cena-podminky-zahrady-melnik/",
+        "https://www.irozhlas.cz/zpravy-domov/domy-s-druzstevnimi-byty-postavi-v-brumove-bylnici-57-z-68-jednotek-uz-je_2609181306_jkd"
+      ],
+      "model": "claude-haiku-4-5-20251001",
+      "original": {
+        "comment_cs": "Ne, ale s náznaky pokroku: Vláda deklarovala postoj a plán podpory studentských kolejí v programovém prohlášení. Probíhá výstavba na několika místech (např. Mělník, Brumov-Bylnice), ale konkrétní legislativní návrh či vládní usnesení o podpoře studentských kolejí zatím nebyl zveřejněn. Jde o projekty družstevního bydlení, která mohou sloužit i studentům, ale nejde o specifický program na studentské koleje."
+      },
+      "proofread_model": "claude-sonnet-4-6"
+    },
+    {
+      "id": "15.6",
+      "date": "2027-01-01",
+      "status": "in_progress",
+      "evidence": "Příprava Národního a regionálního partnerského plánu pro čerpání fondů EU v období 2028–2034; dostupné bydlení zařazeno jako priorita",
+      "evidence_date": "2026-03-01",
+      "unverifiable": false,
+      "comment_cs": "Ano, ale s výhradami: Vláda schválila přípravu Národního a regionálního partnerského plánu pro čerpání fondů EU v období 2028–2034 (březen 2026). Dostupné bydlení bylo zařazeno jako priorita. Proces je v přípravné fázi, konkrétní alokace a opatření nejsou zatím finalizovány. Jde o běžný administrativní proces přípravy na nové programovací období EU.",
+      "comment_en": "Yes, but with caveats: The government approved preparation of the National and Regional Partnership Plan for EU fund absorption in 2028–2034 (March 2026). Affordable housing was included as a priority. The process is in the preparation phase; specific allocations and measures have not yet been finalized. This is a routine administrative process for preparing the new EU programming period.",
+      "change_cs": "Beze změny.",
+      "change_en": "No change.",
+      "sources": [
+        "https://mmr.gov.cz/cs/ostatni/web/novinky/senat-schvalil-bypass-digitalizace-stavebniho-rize",
+        "https://www.ceskenoviny.cz/zpravy/2797716"
+      ],
+      "model": "claude-haiku-4-5-20251001"
+    },
+    {
+      "id": "16.2",
+      "date": "2027-01-01",
+      "status": "partial",
+      "evidence": "Dotační výzvy NSA 16/2026 až 20/2026 vyhlášeny v listopadu-prosinci 2025; Nymburk schválen předchozí vládou v září 2024, vláda Babiše pokračuje v jeho financování",
+      "evidence_date": "2025-11-18",
+      "unverifiable": false,
+      "comment_cs": "Vláda pokračuje v dotačních výzvách NSA na obnovu sportovní infrastruktury (výzvy 16–20/2026 s celkovou alokací přes 2 miliardy Kč) a financuje modernizaci Nymburka (800 mil. Kč). Ale: jedná se o pokračování programů z období 2020–2026, nikoliv o nových iniciativách; Nymburk byl schválen již předchozí vládou; není doloženo konkrétní navýšení rozpočtu oproti předchozímu období.",
+      "comment_en": "Government continues NSA grant calls for sports infrastructure renewal (calls 16–20/2026 with total allocation over 2 billion CZK) and funds Nymburk modernization (800 million CZK). However: these are continuations of 2020–2026 programs, not new initiatives; Nymburk was approved by the previous government; no specific budget increase compared to the previous period is documented.",
+      "change_cs": "beze změny",
+      "change_en": "no change",
+      "sources": [
+        "https://nsa.gov.cz/dotace-investicni/",
+        "https://vlada.gov.cz/cz/vlada/programove-prohlaseni/programove-prohlaseni-vlady-224629/",
+        "https://ct24.ceskatelevize.cz/clanek/domaci/velke-investice-do-sportovist-byly-zastaveny-vlada-chce-novou-strategii-371465"
+      ],
+      "model": "claude-haiku-4-5-20251001"
+    },
+    {
+      "id": "16.3",
+      "date": "2027-01-01",
+      "status": "declared",
+      "evidence": "Program Trenéři do škol existuje od roku 2020; vláda jej deklaruje v programovém prohlášení a NSA jej zahrnuje do Akčního plánu 2027; rozšiřuje se na místní úrovni (Pardubice, Ostrava, Mělník, Příbram)",
+      "evidence_date": "2026-01-05",
+      "unverifiable": false,
+      "comment_cs": "Ne, ale s pokrokem: Program Trenéři do škol existuje od roku 2020 a vláda jej deklaruje v programovém prohlášení. Rozšiřuje se na místní úrovni (Pardubice, Ostrava, Mělník, Příbram), ale jde o iniciativy měst a obcí, nikoliv o centrální vládní opatření. NSA jej zahrnuje do Akčního plánu 2027, ale bez legislativního zakotvení či nového financování od vlády se jedná pouze o deklaraci.",
+      "comment_en": "No, but with progress: The 'Coaches in Schools' program has existed since 2020 and the government declares it in its program statement. It is expanding at local level (Pardubice, Ostrava, Mělník, Příbram), but these are city and municipal initiatives, not central government measures. The NSA includes it in the 2027 Action Plan, but without legislative anchoring or new government funding, this remains only a declaration.",
+      "change_cs": "Beze změny.",
+      "change_en": "No change.",
+      "sources": [
+        "https://vlada.gov.cz/cz/vlada/programove-prohlaseni/programove-prohlaseni-vlady-224629/",
+        "https://nsa.gov.cz/wp-content/uploads/2026/09/AKCNI-PLAN-PODPORY-SPORTU-2027.pdf",
+        "https://pardubicky.denik.cz/zpravy-region/pardubicke-skoly-zapojuji-do-telocviku-trenery-nove-se-pridaji-i-treti-tridy/"
+      ],
+      "model": "claude-haiku-4-5-20251001"
+    },
+    {
+      "id": "16.4",
+      "date": "2027-01-01",
+      "status": "in_progress",
+      "evidence": "Strategie SPORT A POHYB 2030+ schválena Radou NSA 11. 6. 2026 a předložena do mezirezortního připomínkového řízení; vláda ji má přijmout",
+      "evidence_date": "2026-06-11",
+      "unverifiable": false,
+      "comment_cs": "Ano, ale s výhradami: Příprava Národní strategie sportu 2026–2030 (Strategie SPORT A POHYB 2030+) pokračuje. Rada NSA ji schválila 11. 6. 2026 a předložila do mezirezortního připomínkového řízení. Vláda ji má přijmout, ale proces není dokončen. Jde o běžící legislativní proces, nikoliv o splnění.",
+      "comment_en": "Yes, but with caveats: Preparation of the National Sports Strategy 2026–2030 (Strategy SPORT AND MOVEMENT 2030+) is ongoing. The NSA Board approved it on 11 June 2026 and submitted it for inter-ministerial consultation. The government is to adopt it, but the process is not complete. This is an ongoing legislative process, not fulfillment.",
+      "change_cs": "Strategie byla předložena do mezirezortního připomínkového řízení.",
+      "change_en": "The strategy was submitted for inter-ministerial consultation.",
+      "sources": [
+        "https://nsa.gov.cz/wp-content/uploads/2026/06/Zapis-c.11-ze-dne-11.6.2026.pdf",
+        "https://nsa.gov.cz/nsa-usporadala-diskuzi-k-priprave-dlouhodobe-strategie-rozvoje-sportu-v-cr/",
+        "https://vlada.gov.cz/cz/vlada/programove-prohlaseni/programove-prohlaseni-vlady-224629/"
+      ],
+      "model": "claude-haiku-4-5-20251001"
+    },
+    {
+      "id": "16.5",
+      "date": "2027-01-01",
+      "status": "in_progress",
+      "evidence": "Vláda schválila návrh novely zákona o podpoře sportu a předložila jej Poslanecké sněmovně 29. 9. 2026 (tisk 322/0); v Sněmovně od 10. 10. 2026",
+      "evidence_date": "2026-09-29",
+      "unverifiable": false,
+      "comment_cs": "Ne, ale s pokrokem: Vláda schválila návrh novely zákona o podpoře sportu a předložila jej Poslanecké sněmovně 29. 9. 2026. Jedná se však o novelu stávajícího zákona, nikoliv o nový komplexní zákon, jak slibuje program. Legislativní proces v Sněmovně probíhá, ale není dokončen. Nový komplexní zákon o sportu je stále v přípravě.",
+      "comment_en": "No, but with progress: The government approved a draft amendment to the Sports Support Act and submitted it to Parliament on 29 September 2026. However, this is an amendment to the existing law, not a new comprehensive sports law as promised. The legislative process in Parliament is ongoing but not complete. A new comprehensive sports law is still in preparation.",
+      "change_cs": "Návrh novely zákona o podpoře sportu je v Poslanecké sněmovně od 10. 10. 2026.",
+      "change_en": "The draft amendment to the Sports Support Act has been in Parliament since 10 October 2026.",
+      "sources": [
+        "https://public.psp.cz/sqw/historie.sqw?o=10&t=322",
+        "https://www.irozhlas.cz/sport/sport-zakon-o-sportu-profesionalni-sportovci-sportovec-sportovni-kariera_2606211116_elev",
+        "https://vlada.gov.cz/cz/vlada/programove-prohlaseni/programove-prohlaseni-vlady-224629/"
+      ],
+      "model": "claude-haiku-4-5-20251001"
+    },
+    {
+      "id": "18.1",
+      "date": "2027-01-01",
+      "status": "declared",
+      "evidence": "",
+      "evidence_date": "",
+      "unverifiable": false,
+      "comment_cs": "Vláda deklarovala princip v programovém prohlášení (5. 1. 2026) a ustavila zmocněnce pro digitalizaci (13. 1. 2026), schválila roadmapu 55 projektů se systémem řízení (25. 5. 2026) a zavedla kontrolu dodržování principu. Princip však nebyl zakotven v zákoně – jde o deklaraci a organizační opatření bez právní normy. Zmocněnec Králíček rezignoval po dvou měsících (březen 2026), nahradil ho Lukáš Klučka.",
+      "comment_en": "The government declared the principle in its program statement (5 January 2026) and appointed a digitalization commissioner (13 January 2026), approved a roadmap of 55 projects with a management system (25 May 2026), and introduced principle compliance controls. However, the principle was not enshrined in law – it remains a declaration and organizational measure without legal force. Commissioner Králíček resigned after two months (March 2026), replaced by Lukáš Klučka.",
+      "change_cs": "Zmocněnec Králíček rezignoval v březnu 2026, nahradil ho náměstek ministra vnitra Lukáš Klučka.",
+      "change_en": "Commissioner Králíček resigned in March 2026, replaced by deputy interior minister Lukáš Klučka.",
+      "sources": [
+        "https://vlada.gov.cz/assets/vlada/programove-prohlaseni/programove-prohlaseni-vlady.pdf",
+        "https://vlada.gov.cz/cz/media-centrum/aktualne/vlada-andreje-babise-zridila-radu-vlady-pro-dusevni-zdravi-a-schvalila-nove-vladni-zmocnence-pro-digitalizaci-a-pro-umelou-inteligenci-224803/",
+        "https://www.irozhlas.cz/zpravy-domov/novym-vladnim-zmocnencem-pro-digitalizaci-je-namestek-vnitra-lukas-klucka_2603231512_med"
+      ],
+      "model": "claude-haiku-4-5-20251001"
+    },
+    {
+      "id": "18.2",
+      "date": "2027-01-01",
+      "status": "in_progress",
+      "evidence": "",
+      "evidence_date": "",
+      "unverifiable": false,
+      "comment_cs": "Vláda si vzala za cíl digitalizovat všechny služby státu do prosince 2026 (výrazné zrychlení oproti harmonogramu předchozího kabinetu). V květnu 2026 schválila roadmapu 55 projektů. Podle DIA bylo v lednu 2026 plně digitalizováno 1723 služeb z cca 6000 digitalizovatelných; pracuje se na dalších 1663. Legislativní proces probíhá (novela zákona o elektronizaci zdravotnictví schválena v listopadu 2026), ale celkové splnění termínu do konce roku 2026 je nyní nereálné.",
+      "comment_en": "The government set a goal to digitalize all state services by December 2026 (a significant acceleration compared to the previous cabinet's schedule). In May 2026, it approved a roadmap of 55 projects. According to DIA, 1,723 services were fully digitalized in January 2026 out of approximately 6,000 digitalizable services; work continues on another 1,663. Legislative processes are ongoing (amendment to the healthcare digitalization law approved in November 2026), but meeting the end-of-year 2026 deadline is now unrealistic.",
+      "change_cs": "Beze změny.",
+      "change_en": "No change.",
+      "sources": [
+        "https://ct24.ceskatelevize.cz/clanek/domaci/vlada-chce-do-roka-digitalizaci-vsech-sluzeb-statu-371264",
+        "https://vlada.gov.cz/cz/media-centrum/aktualne/vlada-predstavila-strategicke-digitalizacni-projekty-227141/",
+        "https://www.ceskenoviny.cz/zpravy/zive-tiskova-konference-po-jednani-vlady/2862220"
+      ],
+      "model": "claude-haiku-4-5-20251001"
+    },
+    {
+      "id": "18.3",
+      "date": "2027-01-01",
+      "status": "in_progress",
+      "evidence": "",
+      "evidence_date": "",
+      "unverifiable": false,
+      "comment_cs": "Vláda se zavázala vytvořit jednotnou digitální bránu se sdíleným přihlášením a průvodci životními situacemi. Projekt je součástí mandátu EU (Single Digital Gateway) a běží podle harmonogramu. Nový portál veřejné správy má být hotov do konce 2028. Autentizační systém CAAIS se zavádí (v dubnu 2026 mělo účet otevřeno 60 % měst a obcí). Projekt pokračuje, ale není dosud dokončen.",
+      "comment_en": "The government committed to creating a unified digital gateway with shared login and life-situation guides. The project is part of the EU mandate (Single Digital Gateway) and is proceeding on schedule. A new public administration portal is to be completed by end of 2028. The CAAIS authentication system is being deployed (60% of municipalities had accounts open in April 2026). The project is ongoing but not yet completed.",
+      "change_cs": "Beze změny.",
+      "change_en": "No change.",
+      "sources": [
+        "https://vlada.gov.cz/cz/vlada/programove-prohlaseni/programove-prohlaseni-vlady-224629/",
+        "https://www.dia.gov.cz/cs/aktuality/dia-predstavuje-priority-digitalizace-na-rok-2026",
+        "https://digitalnicesko.gov.cz/projekty-pred-dokoncenim"
+      ],
+      "model": "claude-haiku-4-5-20251001"
+    },
+    {
+      "id": "18.4",
+      "date": "2027-01-01",
+      "status": "in_progress",
+      "evidence": "",
+      "evidence_date": "",
+      "unverifiable": false,
+      "comment_cs": "Propojený datový ekosystém s otevřenými rozhraními je součástí programu Digitální Česko 2.0 a Národní koncepce informačních technologií. Vláda v květnu 2026 schválila systém řízení strategických projektů. Prezident podepsal 28. dubna 2026 Zákon o správě dat a řízeném přístupu k datům (implementace Data Governance Act). Propojený datový fond se postupně rozšiřuje (2026–2030). Legislativní rámec je na místě, praktická implementace pokračuje.",
+      "comment_en": "The connected data ecosystem with open interfaces is part of the Digital Czechia 2.0 program and the National IT Concept. The government approved a strategic project management system in May 2026. The president signed the Data Management and Controlled Data Access Act on April 28, 2026 (implementing the Data Governance Act). The connected data fund is gradually expanding (2026–2030). The legislative framework is in place; practical implementation is ongoing.",
+      "change_cs": "Beze změny.",
+      "change_en": "No change.",
+      "sources": [
+        "https://vlada.gov.cz/cz/media-centrum/aktualne/vlada-predstavila-strategicke-digitalizacni-projekty-227141/",
+        "https://data.gov.cz/p%C5%99%C3%ADlohy/%C4%8Dl%C3%A1nky/projekt-DIA-pom%C5%AF%C5%BEe-%C3%BA%C5%99ad%C5%AFm-zlep%C5%A1it-spr%C3%A1vu-dat/Strategie%20pro%20spr%C3%A1vu%20dat%20ve%20VS.pdf",
+        "https://data.gov.cz/%C4%8Dl%C3%A1nky/Prezident-podepsal-kl%C3%AD%C4%8Dov%C3%BD-z%C3%A1kon-pro-digit%C3%A1ln%C3%AD-st%C3%A1t"
+      ],
+      "model": "claude-haiku-4-5-20251001"
+    },
+    {
+      "id": "18.5",
+      "date": "2027-01-01",
+      "status": "in_progress",
+      "evidence": "",
+      "evidence_date": "",
+      "unverifiable": false,
+      "comment_cs": "Vláda realizuje implementaci Aktu o AI (EU 2024/1689) s účinností od srpna 2026. V lednu 2026 jmenovala vládního zmocněnce pro AI Lukáše Kačenu. Schválila Radu vlády pro AI (červen 2026). V březnu 2026 zahájila mapování AI aktivit na úřadech. Legislativní a organizační rámec je nastaven, ale konkrétní nasazení AI ve státní správě teprve probíhá.",
+      "comment_en": "The government is implementing the AI Act (EU 2024/1689) effective from August 2026. In January 2026, it appointed a government AI commissioner, Lukáš Kačena. It approved the Government AI Council (June 2026). In March 2026, it began mapping AI activities in offices. The legislative and organizational framework is in place, but concrete AI deployment in public administration is still ongoing.",
+      "change_cs": "Beze změny.",
+      "change_en": "No change.",
+      "sources": [
+        "https://vlada.gov.cz/cz/media-centrum/aktualne/vlada-predstavila-strategicke-digitalizacni-projekty-227141/",
+        "https://archi.gov.cz/_media/znalostni_baze:hospodarska_strategie.pdf"
+      ],
+      "model": "claude-haiku-4-5-20251001"
+    },
+    {
+      "id": "18.6",
+      "date": "2027-01-01",
+      "status": "not_started",
+      "evidence": "",
+      "evidence_date": "",
+      "unverifiable": false,
+      "comment_cs": "Vláda deklarovala cíl auditu státních IT a boje proti vendor lock-inu jako součást systému řízení strategických projektů v květnu 2026. Programové prohlášení obsahuje závazek provést audit státního IT a snížit náklady na provoz. Konkrétní audit však dosud nebyl zahájen; jde zatím pouze o deklaraci a zařazení do roadmapy projektů.",
+      "comment_en": "The government declared the goal of auditing state IT and combating vendor lock-in as part of the strategic project management system in May 2026. The program statement contains a commitment to conduct a state IT audit and reduce operating costs. However, a specific audit has not yet been launched; it remains only a declaration and inclusion in the project roadmap.",
+      "change_cs": "Beze změny.",
+      "change_en": "No change.",
+      "sources": [
+        "https://vlada.gov.cz/cz/media-centrum/aktualne/vlada-predstavila-strategicke-digitalizacni-projekty-227141/",
+        "https://www.psp.cz/eknih/2025ps/stenprot/005schuz/s005018.htm",
+        "https://digitalnicesko.gov.cz/projekty-pred-dokoncenim"
+      ],
+      "model": "claude-haiku-4-5-20251001"
     }
   ]
 }
